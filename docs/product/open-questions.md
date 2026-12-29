@@ -13,4 +13,3 @@
   which Astro pulls in through `svgo`. They only affect the build, which
   processes this repository's own files. The suggested fix downgrades Astro to a
   previous major, so it is not applied. Check again on every Astro update.
-- ESLint 9 is deprecated upstream; it is kept to match the other projects.

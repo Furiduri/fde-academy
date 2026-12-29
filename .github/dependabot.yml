@@ -24,6 +24,10 @@ updates:
       # @types/node follows the runtime Node major (.nvmrc), not the latest.
       - dependency-name: '@types/node'
         update-types: ['version-update:semver-major']
+      # typescript-eslint does not support 6.1 or later yet: see "Known issues"
+      # in docs/product/open-questions.md.
+      - dependency-name: 'typescript'
+        versions: ['>=6.1.0']
 
   - package-ecosystem: github-actions
     directory: /

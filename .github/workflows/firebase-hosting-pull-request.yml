@@ -43,7 +43,7 @@ jobs:
       # Without SITE_URL the preview stays out of search engines.
       - run: npm ci && npm run build
       # Pinned by commit SHA (v0.11.0); firebase-tools pinned too (the action defaults to latest).
-      - uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0.11.0
+      - uses: FirebaseExtended/action-hosting-deploy@29553fc0f0df023a63adbadd02d89f8e4011932a # v0.12.0
         with:
           repoToken: ${{ secrets.GITHUB_TOKEN }}
           firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FDE_ACADEMY_GCTACODE }}

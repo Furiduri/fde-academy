@@ -1,9 +1,8 @@
 # Open questions
 
-| Question                                                 | Effect while open                                            | Since      |
-| -------------------------------------------------------- | ------------------------------------------------------------ | ---------- |
-| DNS record and certificate of `fde-academy.gcatcode.com` | The production build names a domain that does not answer yet | 2026-12-28 |
-| English version                                          | The site is Spanish only                                     | 2026-12-28 |
+| Question        | Effect while open        | Since      |
+| --------------- | ------------------------ | ---------- |
+| English version | The site is Spanish only | 2026-12-28 |
 
 ## Known issues
 

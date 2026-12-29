@@ -91,6 +91,10 @@ preview URL. To undo a deploy, use the release history in the Firebase console.
 | `SITE_URL`                                      | `firebase-hosting-merge.yml` | Enables canonical URLs, sitemap, structured data and indexing |
 | `FIREBASE_SERVICE_ACCOUNT_FDE_ACADEMY_GCTACODE` | GitHub Actions secret        | Lets the workflows deploy                                     |
 
+Keep the `fde-academy` DNS record in Cloudflare as "DNS only". With the proxy on,
+Cloudflare injects its analytics script, which breaks the "no tracking" promise,
+and adds rules to `robots.txt` that block AI assistants.
+
 Never set `SITE_URL` in previews: without it, every page is `noindex`.
 
 To try the hosting rules locally: `npm run build`, then

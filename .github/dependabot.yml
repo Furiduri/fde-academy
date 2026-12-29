@@ -10,8 +10,14 @@ updates:
       prefix-development: chore
       include: scope
     groups:
-      # Minor and patch updates in one PR. Each major update gets its own PR,
-      # so a breaking change can be isolated (grouped majors break npm ci).
+      # A package goes to the first group it matches. The first two include majors:
+      # ESLint packages need each other, and both fonts are reviewed together.
+      eslint:
+        patterns: ['*eslint*']
+      fontsource:
+        patterns: ['@fontsource*']
+      # Every other minor and patch update in one PR. Every other major gets its
+      # own PR, so a breaking change can be isolated.
       npm-minor-patch:
         update-types: [minor, patch]
     ignore:

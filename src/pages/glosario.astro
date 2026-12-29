@@ -1,0 +1,21 @@
+---
+import GlossarySearch from '@/components/labs/GlossarySearch.vue';
+import { glossary } from '@/data/glossary';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Glosario"
+  description="Términos de ventas, RevOps y despliegue en inglés, explicados en español."
+  glossary={false}
+>
+  <section class="themed theme-light py-14 sm:py-20">
+    <div class="wrap">
+      <h1>Glosario</h1>
+      <p class="mt-5 mb-10 max-w-2xl text-xl text-muted">
+        En el trabajo oirás los términos en inglés. Aquí están con su significado en español.
+      </p>
+      <GlossarySearch client:load terms={glossary} />
+    </div>
+  </section>
+</BaseLayout>

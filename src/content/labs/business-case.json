@@ -1,0 +1,58 @@
+{
+  "fields": [
+    {
+      "key": "invoicesPerMonth",
+      "label": "Facturas al mes"
+    },
+    {
+      "key": "minutesPerInvoice",
+      "label": "Minutos por factura"
+    },
+    {
+      "key": "hourlyCostMxn",
+      "label": "Costo por hora",
+      "unit": "$"
+    },
+    {
+      "key": "yearOneCostMxn",
+      "label": "Costo del primer año",
+      "unit": "$",
+      "step": 10000
+    },
+    {
+      "key": "timeSavedPercent",
+      "label": "Tiempo que se ahorra",
+      "unit": "%",
+      "max": 100
+    },
+    {
+      "key": "realizedPercent",
+      "label": "Ahorro que se aprovecha",
+      "unit": "%",
+      "max": 100,
+      "value": 100
+    }
+  ],
+  "readings": {
+    "solid": {
+      "tone": "good",
+      "title": "El caso aguanta",
+      "why": "Aun si solo se aprovecha la mitad de ese ahorro, el retorno es de {worst} %. Puedes enseñarle el escenario malo a finanzas sin que se caiga."
+    },
+    "fragile": {
+      "tone": "partial",
+      "title": "Solo funciona si todo sale bien",
+      "why": "Si se aprovecha la mitad de ese ahorro, el retorno baja a {worst} %. Antes de presentarlo, acuerda con el cliente en qué usará las horas liberadas."
+    },
+    "loss": {
+      "tone": "bad",
+      "title": "No se paga en el primer año",
+      "why": "El ahorro de doce meses no cubre el costo. Reduce el alcance, busca un proceso con más volumen o presenta un plazo mayor, pero no escondas el número."
+    },
+    "nothing": {
+      "tone": "bad",
+      "title": "No hay ahorro que contar",
+      "why": "Alguno de los datos deja el ahorro en cero. Sin un cambio medible, no hay caso de negocio que defender."
+    }
+  }
+}

@@ -1,0 +1,8 @@
+{
+  "company": "Distribuidora Norte",
+  "invoicesPerMonth": 4000,
+  "minutesPerInvoice": 12,
+  "hourlyCostMxn": 180,
+  "timeSavedPercent": 60,
+  "yearOneCostMxn": 600000
+}

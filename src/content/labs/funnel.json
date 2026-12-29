@@ -1,0 +1,87 @@
+{
+  "fields": [
+    {
+      "key": "deals",
+      "label": "Ventas que buscas",
+      "min": 1,
+      "value": 2
+    },
+    {
+      "key": "winRate",
+      "label": "Oportunidad a venta",
+      "unit": "%",
+      "max": 100,
+      "value": 25
+    },
+    {
+      "key": "meetingToOpportunity",
+      "label": "Reunión a oportunidad",
+      "unit": "%",
+      "max": 100,
+      "value": 50
+    },
+    {
+      "key": "replyToMeeting",
+      "label": "Respuesta a reunión",
+      "unit": "%",
+      "max": 100,
+      "value": 40
+    },
+    {
+      "key": "replyRate",
+      "label": "Tasa de respuesta",
+      "unit": "%",
+      "max": 100,
+      "step": 0.05,
+      "value": 4.5
+    },
+    {
+      "key": "messagesPerContact",
+      "label": "Mensajes por persona",
+      "min": 1,
+      "value": 3
+    }
+  ],
+  "units": {
+    "sequence": {
+      "label": "por persona o secuencia",
+      "why": "Cada persona cuenta una vez, aunque reciba varios mensajes. La tasa sale más alta."
+    },
+    "email": {
+      "label": "por correo enviado",
+      "why": "Cada mensaje cuenta por separado. Con las mismas respuestas, la tasa sale más baja."
+    }
+  },
+  "presets": [
+    {
+      "name": "Hunter",
+      "detail": "4.5 % por secuencia",
+      "rate": 4.5,
+      "unit": "sequence"
+    },
+    {
+      "name": "Belkins",
+      "detail": "0.45 % por correo enviado",
+      "rate": 0.45,
+      "unit": "email"
+    }
+  ],
+  "levers": {
+    "winRate": {
+      "name": "oportunidad a venta",
+      "why": "Depende de calificar bien y de demostrar valor. Aquí puedes influir como FDE: un piloto con criterios escritos ayuda a decidir."
+    },
+    "meetingToOpportunity": {
+      "name": "reunión a oportunidad",
+      "why": "Depende de con quién te reúnes. Si pocas reuniones avanzan, revisa tu ICP antes que tu discurso."
+    },
+    "replyToMeeting": {
+      "name": "respuesta a reunión",
+      "why": "Depende de lo que propones después de que contestan: una razón concreta para hablar y un paso pequeño."
+    },
+    "replyRate": {
+      "name": "tasa de respuesta",
+      "why": "Depende de a quién le escribes y de qué le hablas. Una lista mejor elegida rinde más que mandar más correos."
+    }
+  }
+}

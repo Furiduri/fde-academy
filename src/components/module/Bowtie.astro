@@ -1,0 +1,43 @@
+---
+// The seven stages; the height of each bar draws the bowtie shape.
+const stages = [
+  { name: 'Awareness', spanish: 'Te conocen', height: 100 },
+  { name: 'Education', spanish: 'Entienden el problema', height: 74 },
+  { name: 'Selection', spanish: 'Comparan opciones', height: 48 },
+  { name: 'Commit', spanish: 'Se comprometen', height: 24 },
+  { name: 'Onboard', spanish: 'Empiezan a usarlo', height: 48 },
+  { name: 'Impact', spanish: 'Ven resultados', height: 74 },
+  { name: 'Expansion', spanish: 'Crecen contigo', height: 100 },
+];
+---
+
+<ol class="mt-8 grid gap-1 md:grid-cols-7">
+  {stages.map(({ name, spanish, height }) => (
+    <li class="flex items-center gap-4 md:flex-col md:gap-3 md:text-center">
+      <div class="flex h-9 w-32 shrink-0 items-center md:h-40 md:w-full md:justify-center" aria-hidden="true">
+        <div
+          class:list={['bow rounded-sm', name === 'Commit' ? 'bg-brand-base' : 'bg-zinc-800 night:bg-zinc-600']}
+          style={`--size:${height}%`}
+        />
+      </div>
+      <p>
+        <strong class="block">{name}</strong>
+        <span class="text-muted">{spanish}</span>
+      </p>
+    </li>
+  ))}
+</ol>
+
+<style>
+  .bow {
+    width: var(--size);
+    height: 100%;
+  }
+
+  @media (width >= 48rem) {
+    .bow {
+      width: 100%;
+      height: var(--size);
+    }
+  }
+</style>

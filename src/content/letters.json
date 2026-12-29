@@ -1,0 +1,74 @@
+{
+  "metrics": {
+    "mark": "M",
+    "name": "Metrics",
+    "spanish": "Métricas",
+    "meaning": "El impacto económico que el cliente puede medir: cuánto cuesta el problema y cuánto cambia si se resuelve.",
+    "question": "¿Cuántas horas al mes dedican a esto y cuánto les cuesta?",
+    "weak": "«Van a ahorrar mucho tiempo».",
+    "strong": "«Dedican 800 horas al mes; el piloto quitó 60 %». Lo dice el cliente, con su dato."
+  },
+  "economicBuyer": {
+    "mark": "E",
+    "name": "Economic Buyer",
+    "spanish": "Comprador económico",
+    "meaning": "La persona que da el sí final y puede disponer de los fondos a su criterio.",
+    "question": "¿Quién puede aprobar este gasto aunque no esté presupuestado?",
+    "weak": "«El gerente dice que él lo autoriza».",
+    "strong": "Hablaste con esa persona y te dijo qué necesita ver para aprobar."
+  },
+  "decisionCriteria": {
+    "mark": "D",
+    "name": "Decision Criteria",
+    "spanish": "Criterios de decisión",
+    "meaning": "Los requisitos técnicos, de negocio y financieros con los que comparan opciones.",
+    "question": "Si dos opciones funcionan, ¿qué haría que elijan una?",
+    "weak": "«Que sea fácil de usar».",
+    "strong": "Lista escrita y acordada, con umbrales, antes de iniciar el piloto."
+  },
+  "decisionProcess": {
+    "mark": "D",
+    "name": "Decision Process",
+    "spanish": "Proceso de decisión",
+    "meaning": "Los pasos y el calendario para evaluar, elegir y aprobar.",
+    "question": "¿Qué pasa, paso a paso, entre un buen piloto y la decisión?",
+    "weak": "«Lo verán en la junta».",
+    "strong": "Sabes qué comité, qué fecha, quién vota y qué documento revisan."
+  },
+  "paperProcess": {
+    "mark": "P",
+    "name": "Paper Process",
+    "spanish": "Proceso de papeleo",
+    "meaning": "Lo que ocurre entre el sí y la firma: legal, seguridad, compras y orden de compra.",
+    "question": "¿Qué revisiones pidió su última compra de software y cuánto tardaron?",
+    "weak": "«Legal lo revisa rápido».",
+    "strong": "Cada revisión tiene responsable, duración y fecha en el plan compartido."
+  },
+  "identifyPain": {
+    "mark": "I",
+    "name": "Identify Pain",
+    "spanish": "Identificar el dolor",
+    "meaning": "El problema del estado actual y sus consecuencias. Algunas versiones dicen «Implicate»: hacer explícito lo que cuesta no actuar.",
+    "question": "¿Qué pasa si esto sigue igual al cierre del próximo trimestre?",
+    "weak": "«Les interesa la IA».",
+    "strong": "Pagos atrasados a proveedores, con una persona a la que le reclaman por ello."
+  },
+  "champion": {
+    "mark": "C",
+    "name": "Champion",
+    "spanish": "Promotor interno",
+    "meaning": "Alguien con poder e influencia, con interés propio en que ganes y que vende por ti cuando no estás.",
+    "question": "¿Me ayudarías a presentar este resultado a quien aprueba?",
+    "weak": "«Le caemos muy bien».",
+    "strong": "Consiguió la reunión con finanzas y defendió el proyecto sin ti."
+  },
+  "competition": {
+    "mark": "C",
+    "name": "Competition",
+    "spanish": "Competencia",
+    "meaning": "Todo lo que compite por el mismo dinero: rivales, desarrollo interno y no hacer nada.",
+    "question": "Si no avanzan con nosotros, ¿qué harían en su lugar?",
+    "weak": "«No tenemos competencia».",
+    "strong": "Sabes que TI propone hacerlo en casa y cuánto costaría mantenerlo."
+  }
+}

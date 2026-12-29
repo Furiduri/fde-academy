@@ -1,0 +1,98 @@
+{
+  "signals": {
+    "fit": [
+      {
+        "label": "Muchas facturas al mes",
+        "why": "El problema crece con el volumen. Con pocas facturas, nadie paga por resolverlo."
+      },
+      {
+        "label": "Usa un ERP con API",
+        "why": "Sin una forma de conectar el sistema, el piloto empieza con meses de integración."
+      },
+      {
+        "label": "Tiene un equipo que concilia a mano",
+        "why": "Si ya hay personas haciendo el trabajo, existe un costo que puedes medir."
+      }
+    ],
+    "intent": [
+      {
+        "label": "Cambio reciente de dirección",
+        "why": "Quien acaba de llegar suele revisar lo que otros ya daban por normal."
+      },
+      {
+        "label": "Contrata para cuentas por pagar",
+        "why": "Contratar para una tarea manual indica que el proceso ya no aguanta."
+      },
+      {
+        "label": "Respondió o pidió información",
+        "why": "Es la señal más directa, pero pesa poco si la cuenta no encaja."
+      }
+    ]
+  },
+  "advice": {
+    "now": {
+      "tone": "good",
+      "title": "Escríbele esta semana",
+      "why": "Encaja y además algo se está moviendo. Si esperas, el momento se enfría o lo aprovecha otro."
+    },
+    "nurture": {
+      "tone": "partial",
+      "title": "Mantén contacto ligero",
+      "why": "Encaja, pero nada la empuja a cambiar hoy. Comparte algo útil y espera un evento que lo vuelva urgente."
+    },
+    "verify": {
+      "tone": "partial",
+      "title": "Confirma antes de invertir",
+      "why": "Muestra interés, pero no se parece a tus mejores clientes. Una llamada corta te dice si es excepción o distracción."
+    },
+    "skip": {
+      "tone": "bad",
+      "title": "Déjala fuera por ahora",
+      "why": "Ni encaja ni se mueve. Cada hora aquí se la quitas a una cuenta que sí puede avanzar."
+    }
+  },
+  "accounts": [
+    {
+      "id": "norte",
+      "name": "Distribuidora Norte",
+      "summary": "Abarrotes, tres almacenes",
+      "fit": [2, 2, 2],
+      "intent": [2, 2, 1]
+    },
+    {
+      "id": "bajio",
+      "name": "Autopartes del Bajío",
+      "summary": "Proveedor de plantas automotrices",
+      "fit": [2, 2, 1],
+      "intent": [0, 0, 1]
+    },
+    {
+      "id": "faro",
+      "name": "Clínicas Faro",
+      "summary": "Red de consultorios",
+      "fit": [0, 1, 1],
+      "intent": [2, 1, 2]
+    },
+    {
+      "id": "cumbre",
+      "name": "Cumbre Logística",
+      "summary": "Transporte de carga",
+      "fit": [2, 1, 2],
+      "intent": [0, 2, 0]
+    },
+    {
+      "id": "pixel",
+      "name": "Estudio Pixel",
+      "summary": "Agencia de diseño de 12 personas",
+      "fit": [0, 0, 0],
+      "intent": [0, 0, 2]
+    },
+    {
+      "id": "sierra",
+      "name": "Mueblería Sierra",
+      "summary": "Fabricante con venta directa",
+      "fit": [1, 0, 2],
+      "intent": [1, 0, 0]
+    }
+  ]
+}

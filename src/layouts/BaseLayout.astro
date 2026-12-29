@@ -1,0 +1,80 @@
+---
+import '@fontsource-variable/inter';
+import '@fontsource-variable/outfit';
+import '@/styles/global.css';
+import { THEME_KEY, THEMES } from '@/lib/theme';
+import GlossaryDialog from '@/components/labs/GlossaryDialog.vue';
+import Footer from '@/components/ui/Footer.astro';
+import Header from '@/components/ui/Header.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The glossary button. Off on the glossary page itself. */
+  glossary?: boolean;
+}
+
+const { title, description, glossary = true } = Astro.props;
+const fullTitle = `${title} | FDE Academy de GCatcode`;
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+---
+
+<!doctype html>
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_MX" />
+    <meta property="og:site_name" content="FDE Academy" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {canonical ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <meta property="og:url" content={canonical} />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
+    <meta name="theme-color" content="#09090b" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline define:vars={{ THEME_KEY, THEMES }}>
+      // Before the first paint, so the page never flashes in the other mode.
+      try {
+        const saved = localStorage.getItem(THEME_KEY);
+        if (THEMES.includes(saved)) document.documentElement.dataset.theme = saved;
+      } catch {
+        // Storage is blocked: the system decides.
+      }
+    </script>
+    <noscript>
+      <style is:inline>
+        [data-static] {
+          display: block !important;
+        }
+        [data-needs-js] {
+          display: none !important;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body>
+    <a
+      href="#contenido"
+      class="btn btn-main sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:px-5"
+    >
+      Saltar al contenido
+    </a>
+    <Header />
+    <main id="contenido" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    {glossary && <GlossaryDialog client:load />}
+  </body>
+</html>

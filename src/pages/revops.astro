@@ -1,0 +1,164 @@
+---
+import SortLab from '@/components/labs/SortLab.vue';
+import RevenueLab from '@/components/labs/RevenueLab.vue';
+import Bowtie from '@/components/module/Bowtie.astro';
+import Cite from '@/components/module/Cite.astro';
+import Lesson from '@/components/module/Lesson.astro';
+import TableScroll from '@/components/ui/TableScroll.astro';
+import { opsLab, revenueLab } from '@/data/labs';
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+
+const slug = 'revops';
+---
+
+<ModuleLayout
+  slug={slug}
+  caseTitle="Lo que se perdió entre ventas y despliegue"
+  labTitle="Laboratorio: tareas y números"
+  labIntro="Reparte responsabilidades y luego mueve las palancas de cada métrica."
+>
+  <Lesson in={slug} id="sales-ops">
+    <p>
+      Según un relato de Neil Rackham en Harvard Business Review, Xerox formó en los años 70 un grupo para la
+      planeación, la compensación, el pronóstico y los territorios. Su líder, J. Patrick Kelly, decía que hacían todo lo
+      numérico y desagradable que nadie más quería
+      <Cite in={slug} ids={['hbr-sales-ops']} />.
+    </p>
+    <p>La idea sigue en pie: quitarle trabajo administrativo al vendedor para que venda.</p>
+  </Lesson>
+
+  <Lesson in={slug} id="comparar">
+    <p>
+      RevOps amplía esa idea. Forrester la define como principios operativos compartidos entre ventas, marketing,
+      enablement y Customer Success
+      <Cite in={slug} ids={['forrester-revops']} />.
+    </p>
+    <TableScroll slot="wide" label="Sales Ops y RevOps">
+      <table class="prose-table mt-6">
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col">Sales Ops</th>
+            <th scope="col">RevOps</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Alcance</th>
+            <td>Eficiencia del equipo de ventas</td>
+            <td>Marketing, ventas, servicio y Customer Success</td>
+          </tr>
+          <tr>
+            <th scope="row">Tareas</th>
+            <td>Territorios, pronóstico, herramientas, inducción</td>
+            <td>Procesos entre equipos, datos, gobierno del CRM</td>
+          </tr>
+          <tr>
+            <th scope="row">Reporta a</th>
+            <td>Dirección de ventas o CRO</td>
+            <td>A menudo CFO o CRO</td>
+          </tr>
+          <tr>
+            <th scope="row">Mide</th>
+            <td>Indicadores de ventas, leads, compensación</td>
+            <td>Adquisición, cancelación, satisfacción</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="mt-3 text-muted">
+        Adaptado de TechTarget
+        <Cite in={slug} ids={['techtarget-revops']} />.
+      </p>
+    </TableScroll>
+    <p slot="why">
+      RevOps suele ser quien te da acceso a los datos y quien decide si tu piloto aparece en el pronóstico. Conviene
+      conocerlos pronto.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="cuando">
+    <p>
+      <strong>Sales Ops</strong> hace falta cuando los vendedores pasan más tiempo en datos y planeación que vendiendo.{' '}
+      <strong>RevOps</strong>, cuando los procesos quedaron viejos, no se ve qué inversión funciona o las herramientas
+      están desaprovechadas
+      <Cite in={slug} ids={['techtarget-revops']} />.
+    </p>
+    <p>
+      Vas a leer que «75 % de las empresas de mayor crecimiento usa RevOps». Era una predicción de Gartner, publicada
+      para 2025 en una página y para 2026 en otra
+      <Cite in={slug} ids={['gartner-2025', 'gartner-2026']} />. No la uses como hecho.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="bowtie">
+    <p>
+      El embudo termina en la venta. En una suscripción, ahí apenas empieza el ingreso. El modelo bowtie sigue hasta la
+      expansión
+      <Cite in={slug} ids={['wbd-bowtie']} />.
+    </p>
+    <Bowtie slot="wide" />
+    <p slot="why">
+      El FDE trabaja a ambos lados del nudo: ayuda a que se comprometan y después a que vean impacto. Pocos puestos ven
+      los dos.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="metricas">
+    <ul>
+      <li>
+        <strong>Velocidad del pipeline:</strong> cuánto ingreso genera por día
+        <Cite in={slug} ids={['outreach-velocity']} />.
+      </li>
+      <li>
+        <strong>Cobertura:</strong> pipeline entre meta. El mínimo depende de tu tasa de cierre
+        <Cite in={slug} ids={['outreach-coverage']} />.
+      </li>
+      <li>
+        <strong>CAC y LTV:</strong> cuánto cuesta un cliente y cuánto margen deja. Una guía común pide un LTV mayor a
+        tres veces el CAC
+        <Cite in={slug} ids={['skok-metrics']} />.
+      </li>
+      <li>
+        <strong>CAC payback:</strong> meses para recuperarlo. Doce o menos suele verse sano en SaaS; en ventas
+        empresariales se acepta más
+        <Cite in={slug} ids={['stripe-payback']} />.
+      </li>
+      <li>
+        <strong>NRR y GRR:</strong> cuánto ingreso conservas, con y sin expansión
+        <Cite in={slug} ids={['stripe-nrr']} />.
+      </li>
+      <li>
+        <strong>Precisión del pronóstico:</strong> qué tan lejos quedó lo real. La fórmula viene de planeación de
+        demanda
+        <Cite in={slug} ids={['netsuite-forecast']} /> y, como todo error porcentual, falla cuando lo real es cero o
+        casi
+        <Cite in={slug} ids={['hyndman-forecast']} />.
+      </li>
+    </ul>
+    <p>
+      Antes de comparar un <strong>win rate</strong>, pregunta la fórmula. Unos dividen entre oportunidades creadas y
+      otros entre las ya cerradas; el mismo equipo puede tener dos números.
+    </p>
+  </Lesson>
+
+  <Fragment slot="case">
+    <p>
+      Ventas marcó la oportunidad de Distribuidora Norte como «piloto de conciliación». En la nota final decía que el
+      cliente esperaba también notas de crédito. Nadie la leyó.
+    </p>
+    <p>
+      El FDE llegó con un alcance y Mariana con otro. <strong>La primera semana se fue en renegociar.</strong>
+    </p>
+    <p>
+      RevOps no lo resolvió con otra junta. Agregó al CRM un campo obligatorio, «qué queda fuera del alcance», y ninguna
+      oportunidad pasa a despliegue sin él. Es una regla pequeña entre dos equipos: justo lo que Sales Ops, por sí sola,
+      no suele poder imponer.
+    </p>
+  </Fragment>
+
+  {/* Grid gap, not margins: islands are display: contents and ignore them. */}
+  <div slot="lab" class="grid grid-cols-[minmax(0,1fr)] gap-8">
+    <SortLab client:visible lab={opsLab} />
+    <RevenueLab client:visible lab={revenueLab} />
+  </div>
+</ModuleLayout>

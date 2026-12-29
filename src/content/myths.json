@@ -1,0 +1,38 @@
+[
+  {
+    "id": "gartner",
+    "claim": "«El 75 % de las empresas de mayor crecimiento ya usa RevOps».",
+    "reality": "Era una predicción. Gartner la publicó con dos fechas, 2025 y 2026, y no encontramos una medición posterior.",
+    "sourceIds": ["gartner-2025", "gartner-2026"]
+  },
+  {
+    "id": "ptc",
+    "claim": "«MEDDIC llevó a PTC a mil millones de dólares».",
+    "reality": "PTC pasó de 267 millones en el año fiscal 1994 a 1,018 en 1998, pero ese último año incluye la fusión con Computervision. Nada demuestra que el marco fuera la causa.",
+    "sourceIds": ["sec-ptc-1995", "sec-ptc-1998"]
+  },
+  {
+    "id": "autor",
+    "claim": "«MEDDIC lo creó una sola persona en 1996».",
+    "reality": "MEDDICC acredita a Dick Dunkel; Salesforce, a Jack Napoli. Un tribunal lo describe como prácticas que el equipo de ventas de PTC destiló en los 90.",
+    "sourceIds": ["meddicc-origin", "salesforce-meddic", "court-meddpicc"]
+  },
+  {
+    "id": "bant",
+    "claim": "«IBM inventó BANT en los años 50».",
+    "reality": "Hay prueba de que IBM lo usaba con sus socios en 2012. No encontramos un documento que confirme el origen ni la década.",
+    "sourceIds": ["ibm-bant"]
+  },
+  {
+    "id": "cobertura",
+    "claim": "«Necesitas 3x de cobertura».",
+    "reality": "Es una regla general. La cobertura mínima depende de tu tasa de cierre: con 25 % son 4x.",
+    "sourceIds": ["outreach-coverage"]
+  },
+  {
+    "id": "respuesta",
+    "claim": "«Una buena tasa de respuesta en frío es de 8 a 10 %».",
+    "reality": "Es el resultado histórico de Predictable Revenue. Los informes de 2025 publican cifras mucho menores y con denominadores distintos entre sí.",
+    "sourceIds": ["skok-predictable", "belkins", "hunter"]
+  }
+]

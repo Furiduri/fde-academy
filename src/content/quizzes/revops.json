@@ -1,0 +1,122 @@
+[
+  {
+    "id": "rev-alcance",
+    "prompt": "¿Qué distingue a RevOps de Sales Ops?",
+    "options": [
+      {
+        "text": "RevOps usa herramientas más modernas.",
+        "why": "Pueden usar el mismo CRM. Cambia el alcance."
+      },
+      {
+        "text": "RevOps es el nombre nuevo de Sales Ops.",
+        "why": "Es el error más común: cambiar el nombre sin cambiar el alcance."
+      },
+      {
+        "text": "RevOps abarca también marketing, servicio y Customer Success.",
+        "why": "Cuida el ingreso completo, no solo la eficiencia de ventas.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["techtarget-revops"]
+  },
+  {
+    "id": "rev-gartner",
+    "prompt": "Alguien dice: «El 75 % de las empresas de mayor crecimiento ya usa RevOps, según Gartner». ¿Qué respondes?",
+    "options": [
+      {
+        "text": "Era una predicción, y Gartner la publicó con dos fechas distintas.",
+        "why": "No encontramos una medición que confirme que se cumplió.",
+        "correct": true
+      },
+      {
+        "text": "Es correcto y basta para justificar la inversión.",
+        "why": "Tratar una predicción como hecho debilita tu caso."
+      },
+      {
+        "text": "Es falso: Gartner nunca lo dijo.",
+        "why": "Sí lo publicó, como predicción."
+      }
+    ],
+    "sourceIds": ["gartner-2025", "gartner-2026"]
+  },
+  {
+    "id": "rev-nrr",
+    "prompt": "Empiezas con 100,000. Pierdes 5,000 por bajas y 2,000 por reducciones, y ganas 8,000 por expansión. ¿Cuánto es el NRR?",
+    "options": [
+      {
+        "text": "93 %",
+        "why": "Ese es el GRR: no cuenta la expansión."
+      },
+      {
+        "text": "101 %",
+        "why": "(100,000 − 5,000 − 2,000 + 8,000) ÷ 100,000.",
+        "correct": true
+      },
+      {
+        "text": "108 %",
+        "why": "Sumaste la expansión, pero olvidaste restar las pérdidas."
+      }
+    ],
+    "sourceIds": ["stripe-nrr"]
+  },
+  {
+    "id": "rev-cobertura",
+    "prompt": "Tu equipo gana una de cada cinco oportunidades. ¿Cuánta cobertura necesita como mínimo?",
+    "options": [
+      {
+        "text": "3x, como dice la regla.",
+        "why": "Con 20 % de cierre, 3x llega solo a 60 % de la meta."
+      },
+      {
+        "text": "5x",
+        "why": "100 ÷ 20 = 5.",
+        "correct": true
+      },
+      {
+        "text": "20x",
+        "why": "Confundiste la tasa de cierre con el múltiplo."
+      }
+    ],
+    "sourceIds": ["outreach-coverage"]
+  },
+  {
+    "id": "rev-velocidad",
+    "prompt": "¿Cuál de estas acciones de un FDE sube la velocidad del pipeline de forma directa?",
+    "options": [
+      {
+        "text": "Un cuestionario de seguridad ya contestado que acorta el ciclo.",
+        "why": "El ciclo está en el denominador: menos días, más velocidad.",
+        "correct": true
+      },
+      {
+        "text": "Mejorar la documentación interna del equipo.",
+        "why": "Útil, pero no toca ninguna de las cuatro palancas."
+      },
+      {
+        "text": "Aceptar más pilotos sin calificar.",
+        "why": "Suben las oportunidades y baja la tasa de cierre. Suele empeorar."
+      }
+    ],
+    "sourceIds": ["outreach-velocity"]
+  },
+  {
+    "id": "rev-forecast",
+    "prompt": "Pronosticaste 100,000 y vendiste 90,000. ¿Cuál fue la precisión del pronóstico?",
+    "options": [
+      {
+        "text": "90 %",
+        "why": "Dividiste entre lo pronosticado. La fórmula divide entre lo real."
+      },
+      {
+        "text": "111 %",
+        "why": "Es pronóstico entre real. La precisión no pasa de 100 %."
+      },
+      {
+        "text": "88.9 %",
+        "why": "100 % − 10,000 ÷ 90,000.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["netsuite-forecast"]
+  }
+]

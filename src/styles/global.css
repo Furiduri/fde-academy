@@ -1,0 +1,352 @@
+@import 'tailwindcss';
+
+/*
+ * GCatcode tokens. Colors that change with the section live in the theme
+ * classes below; components only use the semantic names (surface, panel, fg,
+ * muted, line, accent), so any island works on any background.
+ * Small text never uses brand-base: on zinc-950 its contrast is too low.
+ */
+@theme {
+  --color-brand-base: #00bf63;
+  --color-brand-neon: #7ed957;
+  --color-brand-deep: #008a47;
+  --color-brand-ink: #00733b;
+  --color-warn: #f87171;
+  --color-warn-ink: #b91c1c;
+  --color-half: #fbbf24;
+  --color-half-ink: #945a00;
+  --font-sans: 'Inter Variable', sans-serif;
+  --font-heading: 'Outfit Variable', sans-serif;
+
+  /* Feedback motion: only ever a reply to something the person did. */
+  --animate-pop: pop 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  --animate-draw: draw 0.4s 0.12s ease-out backwards;
+  --animate-shake: shake 0.4s ease-in-out;
+  --animate-reveal: reveal 0.3s ease-out;
+
+  @keyframes pop {
+    from {
+      transform: scale(0.4);
+    }
+  }
+  @keyframes draw {
+    from {
+      stroke-dashoffset: 1;
+    }
+  }
+  @keyframes shake {
+    20%,
+    60% {
+      transform: translateX(-5px);
+    }
+    40%,
+    80% {
+      transform: translateX(5px);
+    }
+  }
+  @keyframes reveal {
+    from {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+}
+
+/* Applies when the page is in dark mode, whatever the section. */
+@custom-variant night {
+  &:where([data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:where(:root:not([data-theme='light']) *) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-error: var(--error);
+  --color-tone: var(--tone);
+}
+
+@layer base {
+  /*
+   * Light or dark comes from color-scheme: the system decides unless the
+   * person chose one (ThemeToggle.astro). light-dark() picks the value.
+   */
+  :root {
+    color-scheme: light dark;
+  }
+
+  :root[data-theme='light'] {
+    color-scheme: light;
+  }
+
+  :root[data-theme='dark'] {
+    color-scheme: dark;
+  }
+
+  /* Dark in both modes. */
+  .theme-dark {
+    color-scheme: dark;
+  }
+
+  :root,
+  .theme-dark {
+    --surface: var(--color-zinc-950);
+    --panel: #17171a;
+    --fg: var(--color-zinc-50);
+    --muted: var(--color-zinc-300);
+    --line: var(--color-zinc-500);
+    --accent: var(--color-brand-neon);
+    --on-accent: var(--color-zinc-950);
+    --error: var(--color-warn);
+    --partial: var(--color-half);
+    --grid: rgb(255 255 255 / 4%);
+  }
+
+  .theme-light {
+    --surface: light-dark(var(--color-zinc-100), #1c1c20);
+    --panel: light-dark(#fff, #26262b);
+    --fg: light-dark(var(--color-zinc-950), var(--color-zinc-200));
+    --muted: light-dark(var(--color-zinc-600), var(--color-zinc-300));
+    --line: var(--color-zinc-500);
+    --accent: light-dark(var(--color-brand-ink), var(--color-brand-neon));
+    --on-accent: light-dark(#fff, var(--color-zinc-950));
+    --error: light-dark(var(--color-warn-ink), var(--color-warn));
+    --partial: light-dark(var(--color-half-ink), var(--color-half));
+    --grid: light-dark(rgb(9 9 11 / 4%), rgb(255 255 255 / 3%));
+  }
+
+  .theme-green {
+    --surface: light-dark(var(--color-brand-base), #0c3a24);
+    --panel: light-dark(rgb(255 255 255 / 22%), rgb(255 255 255 / 8%));
+    --fg: light-dark(var(--color-zinc-950), var(--color-zinc-100));
+    --muted: var(--fg);
+    --line: light-dark(rgb(9 9 11 / 45%), rgb(255 255 255 / 45%));
+    --accent: light-dark(var(--color-zinc-950), var(--color-brand-neon));
+    --on-accent: light-dark(var(--color-zinc-50), var(--color-zinc-950));
+    --error: var(--fg);
+    --partial: var(--fg);
+    --grid: light-dark(rgb(9 9 11 / 4%), rgb(255 255 255 / 3%));
+    --glow-from: light-dark(#8be36a, #14532d);
+    --glow-to: light-dark(#00ad5a, #082a1a);
+  }
+
+  /* Sets the color of an answer; use it through the "tone" color. */
+  [data-verdict='good'] {
+    --tone: var(--accent);
+  }
+
+  [data-verdict='partial'] {
+    --tone: var(--partial);
+  }
+
+  [data-verdict='bad'] {
+    --tone: var(--error);
+  }
+
+  [data-verdict='tip'] {
+    --tone: var(--muted);
+  }
+
+  html {
+    scroll-padding-top: 5.5rem;
+    scrollbar-gutter: stable;
+  }
+
+  /* The page behind a dialog stays exactly where it was. */
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+
+  body {
+    @apply bg-surface font-sans leading-relaxed text-fg antialiased;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading text-balance;
+    letter-spacing: -0.02em;
+  }
+
+  h1 {
+    @apply text-4xl leading-[1.05] font-black sm:text-6xl;
+  }
+
+  h2 {
+    @apply text-3xl leading-tight font-extrabold sm:text-4xl;
+  }
+
+  h3 {
+    @apply text-xl leading-snug font-bold sm:text-2xl;
+  }
+
+  p,
+  li {
+    @apply text-pretty;
+  }
+
+  :focus-visible {
+    @apply rounded-sm outline-3 outline-offset-3 outline-accent;
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  .themed {
+    @apply bg-surface text-fg;
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 54px 54px;
+  }
+
+  .themed.theme-green {
+    background-image:
+      linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px),
+      linear-gradient(160deg, var(--glow-from) 0%, var(--surface) 60%, var(--glow-to) 100%);
+    background-size:
+      54px 54px,
+      54px 54px,
+      auto;
+  }
+
+  .link {
+    @apply font-semibold text-accent underline decoration-1 underline-offset-4 hover:decoration-2;
+  }
+
+  /* A glossary term: quieter than a link, it keeps the color of its text. */
+  .term {
+    @apply cursor-pointer underline decoration-accent decoration-dotted decoration-2 underline-offset-4 hover:decoration-solid;
+  }
+
+  .btn {
+    @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-line px-5 py-2 text-center font-heading font-bold text-fg transition-colors hover:border-accent hover:text-accent disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-main {
+    @apply border-transparent bg-brand-neon text-zinc-950 hover:border-transparent hover:bg-brand-base hover:text-zinc-950;
+  }
+
+  .theme-green .btn-main {
+    @apply bg-accent text-on-accent hover:bg-accent/85 hover:text-on-accent;
+  }
+
+  .panel {
+    @apply rounded-2xl border border-line/50 bg-panel p-5 sm:p-7;
+  }
+
+  .field {
+    @apply min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base text-fg;
+  }
+
+  /* Radio or button that behaves as one option of a group. */
+  .choice {
+    @apply flex min-h-11 w-full cursor-pointer items-start gap-3 rounded-lg border border-line px-4 py-3 text-left text-fg transition-colors hover:border-accent;
+  }
+
+  .segment {
+    @apply inline-flex min-h-11 min-w-11 cursor-pointer items-center justify-center rounded-lg border border-line px-3 text-center font-semibold text-fg transition-colors hover:border-accent aria-pressed:border-transparent aria-pressed:bg-accent aria-pressed:text-on-accent disabled:cursor-default;
+  }
+
+  .choice[data-verdict],
+  .themed .segment[data-verdict] {
+    @apply border-tone text-fg;
+    background-color: color-mix(in oklab, var(--tone) 12%, var(--panel));
+  }
+
+  :is(.choice, .segment)[data-verdict] svg {
+    @apply text-tone;
+  }
+
+  .segment[data-verdict][aria-pressed='true'] svg {
+    @apply text-surface;
+  }
+
+  .themed .segment[data-verdict][aria-pressed='true'] {
+    @apply bg-tone text-surface;
+  }
+
+  .verdict-box {
+    @apply animate-reveal rounded-lg border-l-4 border-tone p-4 sm:p-5;
+    background-color: color-mix(in oklab, var(--tone) 8%, var(--panel));
+  }
+
+  .prose-table {
+    @apply w-full min-w-xl border-collapse text-left;
+  }
+
+  .prose-table :is(th, td) {
+    @apply border-b border-line/50 py-3 pr-5 align-top;
+  }
+
+  .prose-table thead th {
+    @apply font-heading text-lg font-bold;
+  }
+}
+
+@media print {
+  :root {
+    color-scheme: light !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+
+  .themed,
+  .panel {
+    --surface: #fff;
+    --panel: #fff;
+    --fg: #000;
+    --muted: #333;
+    --accent: #000;
+    background-image: none !important;
+  }
+
+  /* The scorecard page prints only the scorecard. */
+  body:has([data-print]) [data-print-hide] {
+    display: none !important;
+  }
+
+  body:has([data-print]) :is(.themed, .wrap) {
+    max-width: none;
+    padding: 0;
+  }
+
+  body {
+    background: #fff;
+  }
+}

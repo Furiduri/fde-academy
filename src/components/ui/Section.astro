@@ -1,0 +1,21 @@
+---
+interface Props {
+  theme: 'dark' | 'light' | 'green';
+  id?: string;
+  title?: string;
+  intro?: string;
+  printHide?: boolean;
+}
+
+const { theme, id, title, intro, printHide = true } = Astro.props;
+---
+
+<section id={id} class:list={['themed py-16 sm:py-24', `theme-${theme}`]} data-print-hide={printHide ? '' : undefined}>
+  <div class="wrap">
+    {title && <h2 class:list={['max-w-3xl', !printHide && 'no-print']}>{title}</h2>}
+    {intro && <p class:list={['mt-4 max-w-2xl text-lg text-muted', !printHide && 'no-print']}>{intro}</p>}
+    <div class:list={[title && 'mt-10', !printHide && 'print:mt-0']}>
+      <slot />
+    </div>
+  </div>
+</section>

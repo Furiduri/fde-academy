@@ -1,0 +1,29 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    labels: ['type:chore']
+    commit-message:
+      prefix: chore
+      prefix-development: chore
+      include: scope
+    groups:
+      # Minor and patch updates in one PR. Each major update gets its own PR,
+      # so a breaking change can be isolated (grouped majors break npm ci).
+      npm-minor-patch:
+        update-types: [minor, patch]
+    ignore:
+      # @types/node follows the runtime Node major (.nvmrc), not the latest.
+      - dependency-name: '@types/node'
+        update-types: ['version-update:semver-major']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    labels: ['type:ci']
+    commit-message:
+      prefix: ci
+      include: scope

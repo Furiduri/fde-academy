@@ -1,0 +1,65 @@
+[
+  {
+    "id": "prospeccion",
+    "name": "Prospección",
+    "owner": "SDR o BDR",
+    "fde": "Traduce un problema técnico real en una hipótesis que el cliente reconozca como suya.",
+    "artifact": "Lista de cuentas priorizada y primer mensaje",
+    "letters": ["identifyPain"],
+    "module": "prospeccion"
+  },
+  {
+    "id": "discovery",
+    "name": "Discovery",
+    "owner": "Account Executive",
+    "fde": "Observa cómo se hace el trabajo hoy y pone número al costo de seguir igual.",
+    "artifact": "Mapa del proceso actual con su línea base",
+    "letters": ["metrics", "identifyPain", "champion"],
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "piloto",
+    "name": "Piloto",
+    "owner": "FDE",
+    "fde": "Construye sobre datos reales y mide contra criterios escritos antes de empezar.",
+    "artifact": "Criterios de éxito y evaluación del piloto",
+    "letters": ["decisionCriteria", "metrics", "competition"],
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "decision",
+    "name": "Decisión",
+    "owner": "Account Executive",
+    "fde": "Presenta el resultado en términos de negocio ante quien controla el dinero.",
+    "artifact": "Caso de negocio con retorno y riesgos",
+    "letters": ["economicBuyer", "decisionProcess", "champion"],
+    "module": "meddpicc"
+  },
+  {
+    "id": "papeleo",
+    "name": "Papeleo",
+    "owner": "Legal y Compras del cliente",
+    "fde": "Responde la revisión de seguridad y delimita el alcance técnico del contrato.",
+    "artifact": "Cuestionario de seguridad, DPA y SOW",
+    "letters": ["paperProcess"],
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "go-live",
+    "name": "Go-live",
+    "owner": "FDE y Customer Success",
+    "fde": "Pone el sistema en producción, vigila la calidad y logra que la gente lo use.",
+    "artifact": "Plan de salida, monitoreo y tablero de adopción",
+    "letters": ["metrics"],
+    "module": "rol-fde"
+  },
+  {
+    "id": "expansion",
+    "name": "Expansión",
+    "owner": "Customer Success o Account Manager",
+    "fde": "Detecta el siguiente flujo que vale la pena y devuelve lo aprendido al producto.",
+    "artifact": "Resultado medido y propuesta del siguiente flujo",
+    "letters": ["identifyPain", "metrics", "champion"],
+    "module": "revops"
+  }
+]

@@ -1,0 +1,27 @@
+---
+import { ACCESSED } from '@/data/sources';
+
+const checked = new Date(`${ACCESSED}T12:00:00`).toLocaleDateString('es-MX', { dateStyle: 'long' });
+---
+
+<footer class="theme-dark no-print border-t border-white/10 bg-surface pt-12 pb-28 text-muted" data-print-hide>
+  <div class="wrap grid gap-6 md:grid-cols-[2fr_1fr]">
+    <div class="max-w-prose space-y-2">
+      <p>
+        Distribuidora Norte, sus personas y sus cifras son ficticias. Las afirmaciones sobre el mundo real llevan su
+        fuente, consultada el {checked}.
+      </p>
+      <p>Tu avance se guarda solo en este navegador. No hay cuentas ni rastreo.</p>
+    </div>
+    <p class="md:text-right">
+      <a class="link inline-flex min-h-11 items-center" href="/recursos/#fuentes">
+        Ver todas las fuentes
+      </a>
+      <br />
+      Un proyecto de{' '}
+      <a class="link inline-flex min-h-11 items-center" href="https://gcatcode.com">
+        GCatcode
+      </a>
+    </p>
+  </div>
+</footer>

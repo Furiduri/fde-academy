@@ -1,0 +1,36 @@
+---
+import TermLinks from '@/components/ui/TermLinks.astro';
+import { letters } from '@/data/meddpicc';
+import { LETTER_IDS } from '@/lib/meddpicc';
+---
+
+<ol class="mt-8 divide-y divide-line/50">
+  {LETTER_IDS.map((id) => {
+    const letter = letters[id];
+    return (
+      <li class="grid grid-cols-[3.25rem_minmax(0,1fr)] gap-4 py-7 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-6">
+        <span aria-hidden="true" class="font-heading text-6xl leading-none font-black text-accent sm:text-7xl">
+          {letter.mark}
+        </span>
+        <div>
+          <h4 class="text-2xl font-bold">
+            {letter.name} <span class="font-normal text-muted">({letter.spanish.toLowerCase()})</span>
+          </h4>
+          <p class="mt-2 max-w-[68ch] text-lg">
+            <TermLinks>{letter.meaning}</TermLinks>
+          </p>
+          <dl class="mt-3 grid gap-3 md:grid-cols-2 md:gap-8">
+            <div>
+              <dt class="font-bold">Suena bien, pero no prueba nada</dt>
+              <dd class="text-muted">{letter.weak}</dd>
+            </div>
+            <div>
+              <dt class="font-bold">Evidencia</dt>
+              <dd class="text-muted">{letter.strong}</dd>
+            </div>
+          </dl>
+        </div>
+      </li>
+    );
+  })}
+</ol>

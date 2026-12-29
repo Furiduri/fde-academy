@@ -1,0 +1,85 @@
+{
+  "slug": "meddpicc",
+  "name": "MEDDPICC",
+  "headline": "MEDDPICC: qué sabes y qué solo supones",
+  "summary": "Ocho preguntas para revisar una venta compleja. No predice si vas a ganar: te muestra qué te falta averiguar.",
+  "outcomes": [
+    "Explicar cada letra con un ejemplo propio.",
+    "Distinguir evidencia de opinión en una oportunidad.",
+    "Diferenciar a un champion de un coach."
+  ],
+  "lessons": [
+    {
+      "id": "origen",
+      "title": "De PTC a todo el software empresarial"
+    },
+    {
+      "id": "letras",
+      "title": "Las ocho letras"
+    },
+    {
+      "id": "variantes",
+      "title": "MEDDIC, MEDDICC o MEDDPICC"
+    },
+    {
+      "id": "champion",
+      "title": "Champion no es quien te cae bien"
+    },
+    {
+      "id": "limites",
+      "title": "Cuándo sobra"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Who gives the final approval for a purchase like this?",
+      "es": "¿Quién da la aprobación final para una compra así?"
+    },
+    {
+      "en": "How will you decide between the options?",
+      "es": "¿Cómo van a decidir entre las opciones?"
+    },
+    {
+      "en": "What steps are there between a yes and a signed contract?",
+      "es": "¿Qué pasos hay entre un sí y un contrato firmado?"
+    },
+    {
+      "en": "Would you be willing to introduce me to your finance director?",
+      "es": "¿Me presentarías con tu director de finanzas?"
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Llenar los ocho campos después de la primera llamada.",
+      "better": "Dejar huecos honestos. Un «no sé» dice cuál es tu siguiente pregunta."
+    },
+    {
+      "wrong": "Interrogar al cliente letra por letra.",
+      "better": "Conversar y completar la tarjeta después, a solas."
+    },
+    {
+      "wrong": "Llamar champion a quien solo te responde rápido.",
+      "better": "Pedirle algo que le cueste y observar si lo hace."
+    }
+  ],
+  "practice": {
+    "title": "Califica una decisión que ya viviste",
+    "steps": [
+      "Elige una compra o un proyecto de tu trabajo actual que se aprobó o se cayó.",
+      "Llena la tarjeta con lo que se sabía a la mitad del camino.",
+      "Encuentra la letra que explicó el resultado.",
+      "Escribe la pregunta que lo habría revelado un mes antes."
+    ]
+  },
+  "sourceIds": [
+    "court-meddpicc",
+    "meddicc-origin",
+    "salesforce-meddic",
+    "gitlab",
+    "hubspot-meddpicc",
+    "meddicc-method",
+    "meddicc-champion",
+    "sec-ptc-1995",
+    "sec-ptc-1998"
+  ]
+}

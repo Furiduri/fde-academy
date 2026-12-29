@@ -1,0 +1,21 @@
+---
+import { TRUST_LABELS, type Trust } from '@/data/sources';
+
+interface Props {
+  trust: Trust;
+}
+
+const { trust } = Astro.props;
+---
+
+<span
+  title={TRUST_LABELS[trust].meaning}
+  class:list={[
+    'inline-block rounded border px-2 text-sm font-semibold',
+    trust === 'official' && 'border-accent text-accent',
+    trust === 'reference' && 'border-line text-fg',
+    trust === 'vendor' && 'border-dashed border-line text-muted',
+  ]}
+>
+  {TRUST_LABELS[trust].label}
+</span>

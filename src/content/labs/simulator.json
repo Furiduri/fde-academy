@@ -1,0 +1,420 @@
+{
+  "first": "respuesta",
+  "verdicts": {
+    "good": "Buena decisión",
+    "partial": "A medias",
+    "bad": "No ayudó"
+  },
+  "outcomes": {
+    "signed": {
+      "title": "Distribuidora Norte firmó",
+      "text": "Llegaste con evidencia y con gente que confía en ti. El papeleo avanzó porque nadie se llevó una sorpresa."
+    },
+    "stalled": {
+      "title": "El deal se quedó en pausa",
+      "text": "Nadie dijo que no, pero nadie firma. Suele pasar cuando falta evidencia o confianza."
+    },
+    "lost": {
+      "title": "Perdiste el deal",
+      "text": "La confianza llegó a cero. Los resultados técnicos no alcanzan si el cliente deja de creerte."
+    }
+  },
+  "scenes": [
+    {
+      "id": "respuesta",
+      "stage": "Primer contacto",
+      "speaker": "Mariana, gerente de cuentas por pagar",
+      "situation": "Escribiste a Distribuidora Norte por una vacante que publicaron. Mariana contesta el mismo día.",
+      "line": "Hola, suena interesante. ¿Me mandas una demo y precios?",
+      "choices": [
+        {
+          "text": "Decir que con gusto y pedir antes 20 minutos para ver cómo concilian hoy.",
+          "verdict": "good",
+          "feedback": "Acepta. Cambiaste una petición de folleto por una conversación sobre su trabajo.",
+          "why": "Una demo genérica la obliga a imaginar si le sirve. Si primero ves su proceso, la demo podrá hablar de su problema.",
+          "trust": 1,
+          "letters": {
+            "identifyPain": 1
+          },
+          "next": "discovery"
+        },
+        {
+          "text": "Enviar la demo y los precios el mismo día, para no enfriar el interés.",
+          "verdict": "bad",
+          "feedback": "Le diste lo que pidió y te quedaste sin saber por qué lo pidió.",
+          "why": "Responder rápido está bien; responder sin preguntar, no. Un precio sin problema al lado solo se puede comparar con otro precio, y ya no tiene motivo para hablar contigo.",
+          "next": "silencio"
+        },
+        {
+          "text": "Preguntar qué presupuesto tienen y quién firma, para no perder el tiempo de nadie.",
+          "verdict": "bad",
+          "feedback": "Contesta con evasivas. Se sintió filtrada en el primer mensaje.",
+          "why": "Son datos que vas a necesitar, pero el orden importa: todavía no le diste nada a cambio. Primero entiende el problema; después, preguntar por dinero suena lógico.",
+          "trust": -1,
+          "next": "discovery"
+        }
+      ]
+    },
+    {
+      "id": "silencio",
+      "stage": "Seguimiento",
+      "speaker": "Sin respuesta desde hace una semana",
+      "situation": "Mariana abrió el video, pero no volvió a escribir.",
+      "line": "…",
+      "choices": [
+        {
+          "text": "Dar seguimiento: «¿Pudiste ver la demo? Quedo atento a cualquier duda que tengas tú o tu equipo».",
+          "verdict": "bad",
+          "feedback": "Contesta por cortesía: «Sí, gracias, lo reviso». La conversación sigue tratando de tu producto.",
+          "why": "El mensaje le pide trabajo a ella y no le aporta nada nuevo. Un seguimiento útil trae una idea sobre su problema, no un recordatorio del tuyo.",
+          "trust": -1,
+          "next": "aliado"
+        },
+        {
+          "text": "Compartir una hipótesis: «Con tres almacenes, supongo que lo más lento son las notas de crédito. ¿Me equivoco?».",
+          "verdict": "good",
+          "feedback": "Te corrige: lo lento es todo. Calcula que su equipo dedica 800 horas al mes.",
+          "why": "Corregir una hipótesis concreta cuesta menos que contestar una pregunta abierta. Además demuestra que pensaste en su operación, y por eso te regala el dato.",
+          "trust": 1,
+          "letters": {
+            "identifyPain": 1,
+            "metrics": 1
+          },
+          "next": "aliado"
+        },
+        {
+          "text": "Pedirle que te presente a la persona de su equipo que concilia las facturas todos los días.",
+          "verdict": "partial",
+          "feedback": "Hablas con un analista. Te cuenta que los proveedores reclaman pagos atrasados.",
+          "why": "Llegaste al dolor real, y eso vale. Pero nadie le puso número, y Mariana quedó fuera de la conversación justo cuando la necesitas dentro.",
+          "letters": {
+            "identifyPain": 1
+          },
+          "next": "aliado"
+        }
+      ]
+    },
+    {
+      "id": "discovery",
+      "stage": "Discovery",
+      "speaker": "Mariana, gerente de cuentas por pagar",
+      "situation": "Te comparte pantalla: compara facturas contra pedidos en dos ventanas del ERP.",
+      "line": "La verdad, tardamos muchísimo en conciliar.",
+      "choices": [
+        {
+          "text": "Mostrarle cómo un asistente resolvería justo ese paso, ahora que lo tienen a la vista.",
+          "verdict": "bad",
+          "feedback": "Asiente y dice que se ve bien. Todavía no sabes si «muchísimo» son dos horas o doscientas.",
+          "why": "Propusiste antes de medir. Sin saber cuánto pesa el problema, no puedes explicar cuánto vale resolverlo, y más adelante alguien te lo va a preguntar.",
+          "trust": -1,
+          "next": "aliado"
+        },
+        {
+          "text": "Preguntar qué pasaría si siguen conciliando así hasta el cierre del año.",
+          "verdict": "partial",
+          "feedback": "Aparece la consecuencia: dos proveedores amenazan con quitarles el crédito.",
+          "why": "Es una gran pregunta para encontrar el dolor y la urgencia. Falta la otra mitad: «muchísimo» sigue sin número, y finanzas decide con números.",
+          "trust": 1,
+          "letters": {
+            "identifyPain": 2
+          },
+          "next": "aliado"
+        },
+        {
+          "text": "Proponerle que cronometren juntos diez facturas, tal como las hacen hoy.",
+          "verdict": "good",
+          "feedback": "Salen 12 minutos por factura. Con 4,000 al mes son 800 horas.",
+          "why": "Convertiste un adjetivo en una línea base, y el dato es suyo, no tuyo. Con él podrás calcular el costo, fijar la meta del piloto y defender el resultado.",
+          "trust": 1,
+          "letters": {
+            "metrics": 2,
+            "identifyPain": 1
+          },
+          "next": "aliado"
+        }
+      ]
+    },
+    {
+      "id": "aliado",
+      "stage": "Aliado interno",
+      "speaker": "Mariana, gerente de cuentas por pagar",
+      "situation": "Mariana está convencida y quiere ayudarte.",
+      "line": "Yo lo empujo por dentro, no te preocupes.",
+      "choices": [
+        {
+          "text": "Darle una buena presentación y dejar que lo mueva a su ritmo, sin presionarla.",
+          "verdict": "partial",
+          "feedback": "Lo presenta en una junta a la que no vas. No sabes qué dijo ni quién la escuchó.",
+          "why": "Darle material ayuda, pero entusiasmo no es influencia. Mientras no le pidas algo que le cueste, no sabrás si es champion o solo le caes bien.",
+          "next": "alcance"
+        },
+        {
+          "text": "Preguntarle qué gana ella y pedirle que te lleve con el director de finanzas.",
+          "verdict": "good",
+          "feedback": "Quiere dejar de disculparse con proveedores. Consigue la reunión y la preparan juntos.",
+          "why": "Probaste las dos cosas que definen a un champion: interés propio e influencia. Pedir una reunión es la prueba; que la consiga es la evidencia.",
+          "trust": 1,
+          "letters": {
+            "champion": 2,
+            "economicBuyer": 1
+          },
+          "next": "finanzas"
+        },
+        {
+          "text": "Escribir tú al director de finanzas, para no cargarle a ella el trabajo político.",
+          "verdict": "bad",
+          "feedback": "Conseguiste la reunión y perdiste a tu aliada. Se enteró por él.",
+          "why": "Llegar al comprador económico era correcto; el camino no. Al saltártela le quitaste el mérito y a la única persona que te defendía cuando no estás.",
+          "trust": -2,
+          "letters": {
+            "economicBuyer": 1
+          },
+          "next": "finanzas"
+        }
+      ]
+    },
+    {
+      "id": "finanzas",
+      "stage": "Comprador económico",
+      "speaker": "Esteban, director de finanzas",
+      "situation": "Tienes quince minutos con quien aprueba el gasto.",
+      "line": "Llevamos diez años haciéndolo así. ¿Por qué cambiar ahora?",
+      "choices": [
+        {
+          "text": "Mostrar cuánto cuesta al mes seguir igual y preguntar qué resultado justificaría cambiar.",
+          "verdict": "good",
+          "feedback": "Reconoce las 800 horas porque son de su equipo, y él mismo pone la vara: bajar a la mitad.",
+          "why": "Tu rival aquí es no hacer nada. Al ponerle costo dejó de ser gratis, y al preguntarle por la meta, el criterio de éxito pasó a ser suyo.",
+          "trust": 1,
+          "letters": {
+            "metrics": 1,
+            "economicBuyer": 1,
+            "competition": 1
+          },
+          "needs": {
+            "letter": "metrics",
+            "otherwise": {
+              "verdict": "partial",
+              "feedback": "Pregunta de dónde sale el costo. No lo mediste: hablas de «mucho tiempo» y él pide un dato.",
+              "why": "La jugada era correcta, pero te faltaba la evidencia. El número se consigue antes, con quien hace el trabajo. Frente a finanzas ya es tarde para buscarlo.",
+              "trust": -1,
+              "letters": {
+                "competition": 1
+              }
+            }
+          },
+          "next": "alcance"
+        },
+        {
+          "text": "Proponer un precio especial si deciden este mes, para que el cambio le cueste menos.",
+          "verdict": "bad",
+          "feedback": "Anota el descuento y no contesta. Ahora sospecha que el precio estaba inflado.",
+          "why": "Preguntó por valor y le contestaste con precio. Bajar el costo no ayuda si todavía no cree que haya un beneficio, y ya cediste sin recibir nada.",
+          "trust": -1,
+          "next": "alcance"
+        },
+        {
+          "text": "Enseñar la precisión del modelo y compararla con la de las otras herramientas del mercado.",
+          "verdict": "bad",
+          "feedback": "Mira el reloj a la mitad de la explicación.",
+          "why": "La precisión le importa a quien va a operar el sistema. Él preguntó por qué moverse, y lo estás comparando con rivales que no estaba considerando.",
+          "trust": -1,
+          "next": "alcance"
+        }
+      ]
+    },
+    {
+      "id": "alcance",
+      "stage": "Alcance del piloto",
+      "speaker": "Paula, líder de TI",
+      "situation": "Aprueban un piloto de conciliación de facturas. Toca definirlo.",
+      "line": "Ya que estamos, que también lea contratos, notas de crédito y correos.",
+      "choices": [
+        {
+          "text": "Aceptar los cuatro flujos: entre más valor vean en el piloto, más fácil será que compren.",
+          "verdict": "bad",
+          "feedback": "Todos salen contentos y nadie sabe cómo se verá el éxito.",
+          "why": "Más alcance no es más valor: es más riesgo con el mismo tiempo. Un piloto existe para responder una pregunta, y acabas de hacer cuatro a la vez.",
+          "next": "desborde"
+        },
+        {
+          "text": "Quedarse en facturas y ofrecerlo gratis, sin fecha límite, para quitarles presión.",
+          "verdict": "bad",
+          "feedback": "Aceptan enseguida. Nadie anota qué resultado esperan ni cuándo lo van a revisar.",
+          "why": "Acotar el flujo fue correcto. Pero sin criterios ni fecha, un piloto gratis es fácil de aceptar y fácil de olvidar: aunque salga bien, nada obliga a decidir.",
+          "next": "incidente"
+        },
+        {
+          "text": "Quedarse en facturas, con tres criterios escritos y una fecha para decidir.",
+          "verdict": "good",
+          "feedback": "Paula anota lo demás para una segunda fase y firma los criterios.",
+          "why": "Con criterios y fecha acordados antes de empezar, un buen resultado lleva a una decisión. Y decir «después» con un plan cuida la relación mejor que un sí que no podrás cumplir.",
+          "trust": 1,
+          "letters": {
+            "decisionCriteria": 2,
+            "decisionProcess": 1
+          },
+          "next": "incidente"
+        }
+      ]
+    },
+    {
+      "id": "desborde",
+      "stage": "Semana tres del piloto",
+      "speaker": "Paula, líder de TI",
+      "situation": "Hay cuatro flujos a medias y ninguno terminado.",
+      "line": "Ah, y Compras pregunta si también puede predecir la demanda.",
+      "choices": [
+        {
+          "text": "Mostrar el avance real y pedirles que elijan un solo flujo, con criterios.",
+          "verdict": "good",
+          "feedback": "Es incómodo y llega tarde, pero eligen facturas. Paula agradece la claridad.",
+          "why": "Renegociar el alcance cuesta menos que fallar en silencio. Además, al elegir ellos el flujo, por fin sabes qué les importa más.",
+          "trust": 1,
+          "letters": {
+            "decisionCriteria": 1,
+            "decisionProcess": 1
+          },
+          "next": "competencia"
+        },
+        {
+          "text": "Cumplir lo prometido y cerrar los cuatro flujos, aunque toque trabajar de noche.",
+          "verdict": "bad",
+          "feedback": "Entregas cuatro flujos frágiles. El error que más se nota es el que recuerdan.",
+          "why": "Cumplir es valioso cuando la promesa era correcta. Aquí el esfuerzo extra tapa un problema de alcance, y el cliente juzga el resultado, no tus desvelos.",
+          "trust": -1,
+          "next": "competencia"
+        },
+        {
+          "text": "Decir que la demanda queda para después y seguir con los cuatro flujos acordados.",
+          "verdict": "partial",
+          "feedback": "Frenas lo nuevo. Los cuatro flujos siguen a medias.",
+          "why": "Pusiste un límite, y hacía falta. Pero el problema no era la quinta petición: era que nadie había definido cuál de las cuatro importa ni cómo medirla.",
+          "next": "competencia"
+        }
+      ]
+    },
+    {
+      "id": "incidente",
+      "stage": "Incidente en el piloto",
+      "speaker": "Tu monitoreo",
+      "situation": "El asistente concilió mal 40 facturas con notas de crédito. Nadie lo ha notado.",
+      "line": "40 conciliaciones no coinciden con el ERP.",
+      "choices": [
+        {
+          "text": "Corregirlo hoy mismo e incluirlo en el reporte de fin de mes, ya con la solución puesta.",
+          "verdict": "bad",
+          "feedback": "Un proveedor llama por un pago equivocado antes de que salga el reporte.",
+          "why": "Querías llegar con la solución, pero ellos ya estaban pagando con datos malos. El error era perdonable; enterarse por un proveedor, mucho menos.",
+          "trust": -2,
+          "next": "competencia"
+        },
+        {
+          "text": "Avisar hoy con la causa y pasar las notas de crédito a revisión humana.",
+          "verdict": "good",
+          "feedback": "Detienen los pagos a tiempo. Mariana usa tu reporte para defender el proyecto.",
+          "why": "Avisar pronto les deja actuar, y la revisión humana limita el daño mientras corriges. Mostrar cómo fallas y qué haces después da más confianza que parecer perfecto.",
+          "trust": 1,
+          "letters": {
+            "champion": 1
+          },
+          "next": "competencia"
+        },
+        {
+          "text": "Avisar hoy y aclarar que el origen son datos mal capturados en el ERP, no el asistente.",
+          "verdict": "partial",
+          "feedback": "Detienen los pagos, pero Paula queda mal frente a su director.",
+          "why": "Avisar a tiempo fue correcto. Señalar culpables no: aunque sea cierto, el cliente necesita saber qué vas a hacer tú, y acabas de incomodar a quien cuida el ERP.",
+          "trust": -1,
+          "next": "competencia"
+        }
+      ]
+    },
+    {
+      "id": "competencia",
+      "stage": "Competencia",
+      "speaker": "Paula, líder de TI",
+      "situation": "Los resultados son buenos. Surge otra idea.",
+      "line": "Mi equipo cree que podríamos construirlo nosotros.",
+      "choices": [
+        {
+          "text": "Ayudarles a comparar ambas opciones con los criterios del piloto y el costo de mantenerla.",
+          "verdict": "good",
+          "feedback": "Paula agrega guardias, evaluación y cambios del ERP a su cuenta. La comparación se vuelve seria.",
+          "why": "Construirlo en casa es una alternativa legítima. Si la tratas así, la conversación pasa de orgullo a criterios, y ahí el costo de mantenerlo pesa por sí solo.",
+          "trust": 1,
+          "letters": {
+            "competition": 2,
+            "decisionCriteria": 1
+          },
+          "needs": {
+            "letter": "decisionCriteria",
+            "otherwise": {
+              "verdict": "partial",
+              "feedback": "No hay criterios acordados. Cada área trae los suyos y la reunión termina en opiniones.",
+              "why": "La jugada era correcta, pero se apoyaba en criterios que nunca se escribieron. Se acuerdan al definir el piloto, cuando todavía nadie defiende una opción.",
+              "letters": {
+                "competition": 1
+              }
+            }
+          },
+          "next": "papeleo"
+        },
+        {
+          "text": "Explicar, con ejemplos de otros proyectos, por qué construirlo es más difícil de lo que parece.",
+          "verdict": "bad",
+          "feedback": "Paula se pone a la defensiva y enumera lo que su equipo ya ha construido.",
+          "why": "Aunque tengas razón, dudaste de su equipo delante de ella. Una objeción se resuelve mejor con preguntas que la dejen llegar sola a la conclusión.",
+          "trust": -1,
+          "letters": {
+            "competition": 1
+          },
+          "next": "papeleo"
+        },
+        {
+          "text": "No entrar en esa discusión y dejar que los buenos resultados hablen por sí solos.",
+          "verdict": "bad",
+          "feedback": "La idea sigue circulando en reuniones a las que no te invitan.",
+          "why": "Los resultados prueban que el problema tiene solución, no que deban comprarla. Si no participas en la comparación, la hacen sin ti y sin el costo de mantenerla.",
+          "next": "papeleo"
+        }
+      ]
+    },
+    {
+      "id": "papeleo",
+      "stage": "Del sí a la firma",
+      "speaker": "Esteban, director de finanzas",
+      "situation": "Revisan los resultados del piloto.",
+      "line": "Me convence. Avancemos.",
+      "choices": [
+        {
+          "text": "Agradecer y mandarle el contrato esa misma tarde, para aprovechar el impulso.",
+          "verdict": "bad",
+          "feedback": "El contrato entra a Legal y nadie sabe cuándo sale. Seguridad se entera un mes después.",
+          "why": "Un sí no es una firma. Entre los dos están legal, seguridad y compras, y cada revisión que descubres tarde empieza desde cero.",
+          "next": "end"
+        },
+        {
+          "text": "Acordar con él que firman antes de fin de mes y dar seguimiento cada semana.",
+          "verdict": "bad",
+          "feedback": "Acepta por cortesía. La fecha llega y Legal todavía no abre el documento.",
+          "why": "Pusiste una fecha sin conocer los pasos, y salió de tu calendario, no del suyo. Presionar a quien ya dijo que sí no acelera a quienes faltan por revisar.",
+          "trust": -1,
+          "next": "end"
+        },
+        {
+          "text": "Preguntar qué falta hasta la firma y armar un plan con fechas y responsables.",
+          "verdict": "good",
+          "feedback": "Salen a la luz la revisión de seguridad y el alta de proveedor. Arrancan en paralelo.",
+          "why": "El papeleo solo sorprende a quien no preguntó. Con los pasos a la vista pueden avanzar a la vez, y cada retraso tiene un responsable con nombre.",
+          "trust": 1,
+          "letters": {
+            "paperProcess": 2,
+            "decisionProcess": 1
+          },
+          "next": "end"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+{
+  "slug": "del-piloto-al-contrato",
+  "name": "Del piloto al contrato",
+  "headline": "Del piloto al contrato firmado",
+  "summary": "Aquí el FDE pesa más que nadie: un buen piloto mal acordado se queda en demostración. Uno bien acordado se vuelve contrato.",
+  "outcomes": [
+    "Llevar un discovery que termine con un número.",
+    "Escribir criterios de éxito antes de programar.",
+    "Anticipar seguridad, legal y compras en un plan compartido.",
+    "Armar un caso de negocio que finanzas pueda revisar."
+  ],
+  "lessons": [
+    {
+      "id": "discovery",
+      "title": "Discovery: mira el trabajo, no el organigrama"
+    },
+    {
+      "id": "poc-piloto",
+      "title": "POC y piloto responden preguntas distintas"
+    },
+    {
+      "id": "plan",
+      "title": "El plan de acción mutuo"
+    },
+    {
+      "id": "papeleo",
+      "title": "El papeleo, traducido"
+    },
+    {
+      "id": "negocio",
+      "title": "El caso de negocio"
+    },
+    {
+      "id": "expandir",
+      "title": "Entrar pequeño y crecer"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Before we build anything, let us agree on what success looks like.",
+      "es": "Antes de construir, acordemos cómo se ve el éxito."
+    },
+    {
+      "en": "If the pilot meets these criteria, what happens next?",
+      "es": "Si el piloto cumple estos criterios, ¿qué sigue?"
+    },
+    {
+      "en": "That is a good idea for phase two. Let us write it down.",
+      "es": "Es buena idea para la segunda fase. Anotémosla."
+    },
+    {
+      "en": "We found an error in the results. Here is what happened and how we fixed it.",
+      "es": "Encontramos un error en los resultados. Esto pasó y así lo corregimos."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Empezar el piloto sin fecha de decisión.",
+      "better": "Acordar el día en que se revisan los resultados y quién estará en la sala."
+    },
+    {
+      "wrong": "Aceptar cada petición nueva durante el piloto.",
+      "better": "Anotarla para la siguiente fase y proteger los criterios firmados."
+    },
+    {
+      "wrong": "Avisar a Seguridad cuando ya hay un sí.",
+      "better": "Pedir el cuestionario al iniciar el piloto y contestarlo en paralelo."
+    }
+  ],
+  "practice": {
+    "title": "Escribe el acuerdo de un piloto de una página",
+    "steps": [
+      "Elige un proceso manual que conozcas y mide su línea base una semana.",
+      "Escribe tres criterios con umbral y uno que obligue a detenerse.",
+      "Agrega fecha de decisión, responsables y lo que queda fuera.",
+      "Pide a alguien que no sea técnico que te lo explique de vuelta."
+    ]
+  },
+  "sourceIds": [
+    "gitlab",
+    "palantir-strategist",
+    "aws-poc",
+    "hubspot-pilot",
+    "salesforce-map",
+    "techtarget-soc2",
+    "dpc-dpa",
+    "ironclad-msa",
+    "forrester-tei",
+    "hubspot-land"
+  ]
+}

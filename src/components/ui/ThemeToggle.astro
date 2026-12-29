@@ -1,0 +1,79 @@
+---
+// Switches between light and dark. BaseLayout applies a saved choice before
+// the first paint; without one, the CSS follows the system.
+interface Props {
+  class?: string;
+}
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  data-needs-js
+  aria-label="Cambiar entre modo claro y oscuro"
+  title="Cambiar entre modo claro y oscuro"
+  class:list={[
+    'inline-flex size-11 shrink-0 cursor-pointer items-center justify-center rounded-lg text-fg hover:text-accent',
+    Astro.props.class,
+  ]}
+>
+  <svg
+    aria-hidden="true"
+    viewBox="0 0 24 24"
+    class="size-6"
+    fill="none"
+    stroke="currentColor"
+    stroke-width="2"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  >
+    <path class="night:hidden" d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"></path>
+    <path
+      class="hidden night:inline"
+      d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"
+    ></path>
+  </svg>
+</button>
+
+<script>
+  import { parseTheme, THEME_KEY, toggleTheme, type Theme } from '@/lib/theme';
+
+  const root = document.documentElement;
+  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const system = (): Theme => (prefersDark.matches ? 'dark' : 'light');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
+
+  function describe(): void {
+    const isDark = (parseTheme(root.dataset.theme) ?? system()) === 'dark';
+    const label = isDark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro';
+    buttons.forEach((button) => {
+      button.setAttribute('aria-label', label);
+      button.title = label;
+    });
+  }
+
+  function apply(choice: Theme | null): void {
+    if (choice) root.dataset.theme = choice;
+    else delete root.dataset.theme;
+    describe();
+  }
+
+  buttons.forEach((button) =>
+    button.addEventListener('click', () => {
+      const choice = toggleTheme(parseTheme(root.dataset.theme), system());
+      apply(choice);
+      try {
+        if (choice) localStorage.setItem(THEME_KEY, choice);
+        else localStorage.removeItem(THEME_KEY);
+      } catch {
+        // Saving is blocked: the choice lasts until the page closes.
+      }
+    }),
+  );
+  prefersDark.addEventListener('change', describe);
+  // Another tab changed it.
+  window.addEventListener('storage', (event) => {
+    if (event.key === THEME_KEY) apply(parseTheme(event.newValue));
+  });
+  describe();
+</script>

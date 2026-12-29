@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pil-poc",
+    "prompt": "Aún no sabes si los datos del cliente alcanzan para entrenar o evaluar el asistente. ¿Qué haces primero?",
+    "options": [
+      {
+        "text": "Un piloto con treinta usuarios.",
+        "why": "Si los datos no sirven, treinta personas lo descubren al mismo tiempo."
+      },
+      {
+        "text": "Un POC.",
+        "why": "Valida valor, datos, viabilidad técnica y riesgos antes de exponer a usuarios.",
+        "correct": true
+      },
+      {
+        "text": "El contrato completo, con cláusula de salida.",
+        "why": "Compromete a todos con la duda principal sin resolver."
+      }
+    ],
+    "sourceIds": ["aws-poc"]
+  },
+  {
+    "id": "pil-criterio",
+    "prompt": "¿Cuál es un buen criterio de éxito para un piloto?",
+    "options": [
+      {
+        "text": "Que el equipo quede satisfecho.",
+        "why": "Nadie puede decir si se cumplió."
+      },
+      {
+        "text": "Que el modelo sea el más preciso del mercado.",
+        "why": "No se puede comprobar y no habla del trabajo del cliente."
+      },
+      {
+        "text": "Bajar de 12 a 5 minutos por factura, medido en 500 facturas reales.",
+        "why": "Tiene línea base, umbral y método.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["hubspot-pilot"]
+  },
+  {
+    "id": "pil-soc",
+    "prompt": "Seguridad pide pruebas de que tus controles funcionaron durante el año. ¿Qué informe responde a eso?",
+    "options": [
+      {
+        "text": "SOC 2 tipo 2.",
+        "why": "Evalúa la eficacia de los controles a lo largo de un periodo.",
+        "correct": true
+      },
+      {
+        "text": "SOC 2 tipo 1.",
+        "why": "Es una foto de un momento."
+      },
+      {
+        "text": "Un DPA.",
+        "why": "Es un contrato sobre tratamiento de datos, no un informe de controles."
+      }
+    ],
+    "sourceIds": ["techtarget-soc2"]
+  },
+  {
+    "id": "pil-sow",
+    "prompt": "Quieres dejar por escrito que las notas de crédito quedan fuera de la primera fase. ¿Dónde va?",
+    "options": [
+      {
+        "text": "En el MSA.",
+        "why": "Ahí van las reglas generales de la relación."
+      },
+      {
+        "text": "En el SOW.",
+        "why": "Describe el proyecto concreto, incluido lo que no abarca.",
+        "correct": true
+      },
+      {
+        "text": "En un correo a Mariana.",
+        "why": "Ayuda a la memoria, pero no delimita el contrato."
+      }
+    ],
+    "sourceIds": ["ironclad-msa"]
+  },
+  {
+    "id": "pil-map",
+    "prompt": "¿A qué fecha conviene anclar un plan de acción mutuo?",
+    "options": [
+      {
+        "text": "Al cierre de tu trimestre.",
+        "why": "Le importa a tu empresa, no al cliente."
+      },
+      {
+        "text": "A la primera fecha libre en el calendario.",
+        "why": "Sin un motivo detrás, la fecha se mueve."
+      },
+      {
+        "text": "A un evento del cliente, como su cierre de año.",
+        "why": "Si la fecha es suya, él la defiende.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["salesforce-map"]
+  },
+  {
+    "id": "pil-roi",
+    "prompt": "Los beneficios del primer año son 150 y los costos, 100. ¿Cuál es el ROI?",
+    "options": [
+      {
+        "text": "50 %",
+        "why": "(150 − 100) ÷ 100.",
+        "correct": true
+      },
+      {
+        "text": "150 %",
+        "why": "Dividiste beneficios entre costos sin restar la inversión."
+      },
+      {
+        "text": "33 %",
+        "why": "Dividiste la ganancia entre los beneficios. Va entre los costos."
+      }
+    ],
+    "sourceIds": ["forrester-tei"]
+  }
+]

@@ -1,0 +1,177 @@
+---
+import RoiCalculator from '@/components/labs/RoiCalculator.vue';
+import Cite from '@/components/module/Cite.astro';
+import Lesson from '@/components/module/Lesson.astro';
+import TableScroll from '@/components/ui/TableScroll.astro';
+import { caseFacts, caseTotals } from '@/data/case';
+import { businessCaseLab } from '@/data/labs';
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+import { formatMxn, formatNumber } from '@/lib/format';
+
+const slug = 'del-piloto-al-contrato';
+const plan = [
+  { when: 'Semana 1', what: 'Medir la línea base en 500 facturas', who: 'Mariana y el FDE' },
+  { when: 'Semana 1', what: 'Entregar el cuestionario de seguridad', who: 'Paula' },
+  { when: 'Semanas 2 a 5', what: 'Operar el piloto con revisión humana', who: 'FDE y tres analistas' },
+  { when: 'Semana 4', what: 'Iniciar el alta de proveedor y la revisión legal', who: 'Compras y ventas' },
+  { when: 'Semana 6', what: 'Revisar resultados y decidir', who: 'Esteban' },
+  { when: 'Semana 8', what: 'Firmar, antes del cierre de año', who: 'Ambas empresas' },
+];
+---
+
+<ModuleLayout
+  slug={slug}
+  caseTitle="El acuerdo del piloto con Distribuidora Norte"
+  labTitle="Laboratorio: el caso de negocio"
+  labIntro="Cambia los supuestos como lo haría un director de finanzas y mira si el caso se sostiene."
+>
+  <Lesson in={slug} id="discovery">
+    <p>
+      Pide que te muestren el trabajo, no que te lo cuenten. Un Deployment Strategist de Palantir describe un día en que
+      integra el ERP de un cliente para resolver diferencias en envíos
+      <Cite in={slug} ids={['palantir-strategist']} />: ese es el nivel de detalle que buscas.
+    </p>
+    <p>Sal de cada discovery con cuatro cosas:</p>
+    <ol>
+      <li>Los pasos de hoy, vistos en pantalla.</li>
+      <li>
+        Un número: cuánto tarda o cuánto cuesta, y cómo lo cuantifican ellos
+        <Cite in={slug} ids={['gitlab']} />.
+      </li>
+      <li>La consecuencia de no hacer nada.</li>
+      <li>La siguiente reunión, con fecha y con alguien más en la sala.</li>
+    </ol>
+    <p slot="why">Es el momento en que tu experiencia técnica vale más: detectas lo que el cliente ya da por normal.</p>
+  </Lesson>
+
+  <Lesson in={slug} id="poc-piloto">
+    <p>
+      Un <strong>POC</strong> pregunta «¿se puede y vale la pena?». AWS lo plantea como un experimento riguroso que
+      valida valor de negocio, datos, viabilidad técnica y riesgos
+      <Cite in={slug} ids={['aws-poc']} />.
+    </p>
+    <p>
+      Un <strong>piloto</strong> pregunta «¿la gente lo usa y mejora su trabajo?». HubSpot recomienda definir antes de
+      empezar criterios medibles, como adopción, tiempo por tarea y exactitud de los datos, y vigilar señales para no
+      seguir
+      <Cite in={slug} ids={['hubspot-pilot']} />.
+    </p>
+    <p>
+      Nuestra regla práctica: si no logran acordar los criterios, no inicies. Lo que no pudieron definir antes tampoco
+      lo podrán juzgar después.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="plan">
+    <p>
+      El <strong>mutual action plan</strong> es un documento compartido con objetivo, responsables, entregables y fechas
+      ancladas a un evento del comprador
+      <Cite in={slug} ids={['salesforce-map']} />.
+    </p>
+    <TableScroll slot="wide" label="Plan de acción mutuo de ejemplo">
+      <table class="prose-table mt-6">
+        <caption class="mb-2 text-left text-muted">Plan ficticio con Distribuidora Norte</caption>
+        <thead>
+          <tr>
+            <th scope="col">Cuándo</th>
+            <th scope="col">Qué</th>
+            <th scope="col">Quién</th>
+          </tr>
+        </thead>
+        <tbody>
+          {plan.map(({ when, what, who }) => (
+            <tr>
+              <th scope="row" class="whitespace-nowrap">
+                {when}
+              </th>
+              <td>{what}</td>
+              <td>{who}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </TableScroll>
+    <p slot="why">Si solo tú editas el plan, no es mutuo. Esa es la señal temprana de que el deal está frío.</p>
+  </Lesson>
+
+  <Lesson in={slug} id="papeleo">
+    <dl class="space-y-4">
+      <div>
+        <dt class="font-bold">SOC 2</dt>
+        <dd>
+          Informe de un contador público sobre tus controles. El tipo 1 mira un momento; el tipo 2, un periodo
+          <Cite in={slug} ids={['techtarget-soc2']} />.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-bold">DPA</dt>
+        <dd>
+          Contrato para cuando tratas datos personales por cuenta del cliente. En Europa lo exige el artículo 28 del
+          RGPD
+          <Cite in={slug} ids={['dpc-dpa']} />.
+        </dd>
+      </div>
+      <div>
+        <dt class="font-bold">MSA y SOW</dt>
+        <dd>
+          El MSA fija las reglas de la relación; el SOW, un proyecto concreto
+          <Cite in={slug} ids={['ironclad-msa']} />.
+        </dd>
+      </div>
+    </dl>
+    <p>
+      El FDE no negocia cláusulas, pero sí contesta por dónde pasan los datos, quién accede, qué se guarda y qué queda
+      fuera del SOW. Es información general, no asesoría legal.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="negocio">
+    <p>
+      <strong>ROI = (beneficios − costos) ÷ costos.</strong> Los estudios TEI de Forrester lo acompañan con valor
+      presente, tiempo de recuperación y riesgo
+      <Cite in={slug} ids={['forrester-tei']} />.
+    </p>
+    <p>
+      Tres hábitos hacen creíble un caso: usa los datos del cliente, muestra los supuestos y calcula un escenario malo.
+    </p>
+    <p slot="why">
+      Cuidado con «horas ahorradas». Si nadie cambia lo que hace con ellas, finanzas no verá el dinero. Pregunta en qué
+      se usarán.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="expandir">
+    <p>
+      <strong>Land and expand</strong>: un contrato inicial pequeño y crecimiento posterior dentro de la cuenta
+      <Cite in={slug} ids={['hubspot-land']} />. Entre uno y otro tiene que haber un resultado que alguien del cliente
+      cuente con orgullo.
+    </p>
+    <p>
+      Lo que quedó fuera del SOW es tu primera lista de expansión. Por eso conviene anotarlo en lugar de solo negarlo.
+    </p>
+  </Lesson>
+
+  <Fragment slot="case">
+    <p>
+      <strong>Flujo:</strong> conciliar facturas contra pedidos. Las notas de crédito pasan siempre por una persona.
+    </p>
+    <p>
+      <strong>Se aprueba si:</strong> el tiempo baja de {caseFacts.minutesPerInvoice} a 5 minutos por factura, al menos
+      98 % de las conciliaciones aceptadas es correcto y las tres analistas lo usan a diario en la última semana.
+    </p>
+    <p>
+      <strong>Se detiene si:</strong> un pago equivocado llega a un proveedor.
+    </p>
+    <p>
+      <strong>Decide:</strong> Esteban, en la semana 6, con Mariana y Paula presentes.
+    </p>
+    <p>
+      <strong>Resultado:</strong> el tiempo manual bajó {caseFacts.timeSavedPercent} %. Eso equivale a{' '}
+      {formatMxn(caseTotals.monthlySavingMxn)} al mes. Contra un primer año de {formatMxn(caseFacts.yearOneCostMxn)}, el
+      retorno es de {formatNumber(caseTotals.roiPercent)} % y la inversión se recupera en unos{' '}
+      {formatNumber(caseTotals.paybackMonths)} meses.
+    </p>
+  </Fragment>
+
+  <RoiCalculator slot="lab" client:visible lab={businessCaseLab} />
+</ModuleLayout>

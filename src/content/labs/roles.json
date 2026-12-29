@@ -1,0 +1,79 @@
+{
+  "note": "Es nuestro criterio. En una empresa pequeña, una sola persona puede cubrir varios puestos. El Product Manager es quien decide qué se construye para todos los clientes.",
+  "labels": {
+    "fde": "FDE",
+    "se": "Sales Engineer",
+    "cs": "Customer Success",
+    "product": "Product Manager"
+  },
+  "tasks": [
+    {
+      "id": "demo",
+      "text": "Mostrar el producto estándar a cinco personas que aún lo están conociendo",
+      "answer": "se",
+      "why": {
+        "fde": "Podría hacerlo bien, pero no hay nada que construir ni datos del cliente que entender. Aquí sale caro.",
+        "se": "Es una demostración sin trabajo a la medida: justo lo que un Sales Engineer hace todos los días.",
+        "cs": "Customer Success entra cuando ya son clientes. Estas personas todavía deciden si les interesa.",
+        "product": "Su trabajo es decidir qué se construye para todos. Si se dedica a dar demos, nadie hace ese trabajo."
+      }
+    },
+    {
+      "id": "erp",
+      "text": "Conectar el asistente a una tabla poco documentada del ERP y dejarlo en producción",
+      "answer": "fde",
+      "why": {
+        "fde": "Código de producción en el entorno del cliente, con incertidumbre: el centro del puesto.",
+        "se": "Puede armar una prueba para convencer. Pero aquí el código se queda, y alguien debe responder por él.",
+        "cs": "Notará si la conexión falla y avisará. Construirla pide programar dentro del sistema del cliente.",
+        "product": "Es la tabla de un solo cliente. El Product Manager entra si el mismo caso se repite en varios."
+      }
+    },
+    {
+      "id": "renovar",
+      "text": "Revisar cada trimestre el uso y preparar la renovación",
+      "answer": "cs",
+      "why": {
+        "fde": "Puede aportar datos de uso, no llevar la relación. Si se queda aquí, no empieza el siguiente despliegue.",
+        "se": "Su trabajo se concentra antes de la firma. La renovación depende de lo que pasó después.",
+        "cs": "Es una relación continua y repetible, y su meta es que el cliente siga obteniendo valor.",
+        "product": "Le sirve ver los datos de uso de todos los clientes, pero no negocia la renovación de uno."
+      }
+    },
+    {
+      "id": "patron",
+      "text": "Decidir si las notas de crédito deben resolverse para todos los clientes",
+      "answer": "product",
+      "near": ["fde"],
+      "why": {
+        "fde": "Tú llevas la evidencia: qué viste, cuántas veces y cuánto costó. Decidir por todos los clientes ya no es tuyo.",
+        "se": "Sabe qué piden los prospectos, y eso ayuda. Pero prometer una función no es decidir construirla.",
+        "cs": "Sabe qué les duele a los clientes actuales. Es una voz más en la decisión, no quien la toma.",
+        "product": "Compara este problema con todo lo demás que podría construirse. El FDE le lleva la evidencia de campo."
+      }
+    },
+    {
+      "id": "adopcion",
+      "text": "Averiguar, a mitad del despliegue, por qué dos analistas volvieron a la hoja de cálculo",
+      "answer": "fde",
+      "near": ["cs"],
+      "why": {
+        "fde": "Durante el despliegue, la adopción es tu resultado. La causa puede estar en el diseño, y puedes corregirlo.",
+        "se": "Ya cumplió su parte: ayudó a que eligieran el producto. Ahora el problema es que lo usen.",
+        "cs": "Sería suyo con el sistema ya estable. A mitad del despliegue, la causa puede estar en lo que construyó el FDE.",
+        "product": "Le interesará si pasa en muchos clientes. Primero alguien tiene que sentarse con esos dos analistas."
+      }
+    },
+    {
+      "id": "rfp",
+      "text": "Contestar las preguntas técnicas de una licitación con respuestas ya documentadas",
+      "answer": "se",
+      "why": {
+        "fde": "Las respuestas ya existen. Llámalo solo si preguntan por algo que nunca se ha hecho.",
+        "se": "Es preventa con material conocido: sabe qué responder y qué le importa a quien evalúa.",
+        "cs": "Todavía no hay cliente al que acompañar. Una licitación ocurre antes de la firma.",
+        "product": "Escribió parte de esa documentación, pero contestar cada licitación lo sacaría de decidir el producto."
+      }
+    }
+  ]
+}

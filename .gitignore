@@ -1,0 +1,11 @@
+dist/
+.astro/
+node_modules/
+*.log
+.env
+.env.*
+.DS_Store
+.idea/
+.firebase/
+.atl/
+.claude/settings.local.json

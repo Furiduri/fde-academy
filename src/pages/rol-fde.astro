@@ -1,0 +1,139 @@
+---
+import Cite from '@/components/module/Cite.astro';
+import Lesson from '@/components/module/Lesson.astro';
+import SortLab from '@/components/labs/SortLab.vue';
+import TableScroll from '@/components/ui/TableScroll.astro';
+import { rolesLab } from '@/data/labs';
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+
+const slug = 'rol-fde';
+---
+
+<ModuleLayout
+  slug={slug}
+  caseTitle="Un martes en Distribuidora Norte"
+  labTitle="Laboratorio: ¿a quién le toca?"
+  labIntro="Seis situaciones de la misma cuenta. Decide qué puesto debería tomarla."
+>
+  <Lesson in={slug} id="origen">
+    <p>
+      Palantir creó el puesto a inicios de los años 2010, y hasta cerca de 2016 tuvo más FDE que ingenieros de software
+      <Cite in={slug} ids={['pragmatic-fde']} />. Por dentro los llama Delta y los distingue así: un Dev construye una
+      capacidad para muchos clientes; un Delta, muchas capacidades para un cliente
+      <Cite in={slug} ids={['palantir-dev-delta']} />.
+    </p>
+    <p>
+      Los Deltas trabajan con los Echo, o Deployment Strategists, más cercanos a la operación del cliente. Los dos roles
+      se traslapan mucho
+      <Cite in={slug} ids={['palantir-strategist']} />. Un Delta pasa un par de días por semana con el cliente y el
+      resto programando, revisando código y definiendo alcance
+      <Cite in={slug} ids={['palantir-dev-delta']} />.
+    </p>
+    <p slot="why">
+      Cada empresa adapta el título. Conocer el origen te ayuda a preguntar qué versión del puesto te están ofreciendo.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="diferencias">
+    <p>Una prueba rápida: ¿quién escribe código que se queda en producción y quién responde si nadie lo usa?</p>
+    <TableScroll slot="wide" label="Comparación de puestos">
+      <table class="prose-table mt-6">
+        <thead>
+          <tr>
+            <th scope="col">Puesto</th>
+            <th scope="col">Qué hace</th>
+            <th scope="col">En qué cambia el FDE</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Consultor</th>
+            <td>
+              Ejecuta la especificación que trae el cliente
+              <Cite in={slug} ids={['svpg-fde']} />
+            </td>
+            <td>Descubre la solución y responde por el resultado</td>
+          </tr>
+          <tr>
+            <th scope="row">Solutions Architect</th>
+            <td>
+              Asesora; en OpenAI rara vez programa en la infraestructura del cliente
+              <Cite in={slug} ids={['pragmatic-fde']} />
+            </td>
+            <td>Programa ahí mismo</td>
+          </tr>
+          <tr>
+            <th scope="row">Sales Engineer</th>
+            <td>
+              Demuestra el producto y ayuda a cerrar
+              <Cite in={slug} ids={['firstround-fde']} />
+            </td>
+            <td>Escribe y depura código de producción</td>
+          </tr>
+          <tr>
+            <th scope="row">Customer Success o implementación</th>
+            <td>
+              Encaja mejor cuando el despliegue ya es repetible
+              <Cite in={slug} ids={['firstround-fde']} />
+            </td>
+            <td>Entra cuando todavía no lo es</td>
+          </tr>
+        </tbody>
+      </table>
+    </TableScroll>
+  </Lesson>
+
+  <Lesson in={slug} id="ciclo">
+    <p>
+      Depende de la empresa. En Ramp participan a veces en preventa y después construyen integraciones
+      <Cite in={slug} ids={['pragmatic-fde']} />. En Looker hacían pruebas y demos para cerrar cuentas grandes; en
+      Ironclad, implementaban contratos ya firmados
+      <Cite in={slug} ids={['firstround-fde']} />.
+    </p>
+    <p slot="why">
+      Si entras antes de la firma, necesitas leer una venta: quién decide, con qué criterios y qué falta. De eso tratan
+      los siguientes módulos.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="exito">
+    <p>
+      Palantir habla de impacto en el objetivo del cliente
+      <Cite in={slug} ids={['palantir-dev-delta']} />. OpenAI pide adopción en producción, impacto medible en el flujo
+      de trabajo y retroalimentación basada en evaluaciones
+      <Cite in={slug} ids={['openai-fde-job']} />. Ninguna menciona cuántas funciones entregaste.
+    </p>
+    <p>Una buena medida responde tres preguntas: cómo estaba antes, cómo está ahora y cuánta gente trabaja distinto.</p>
+  </Lesson>
+
+  <Lesson in={slug} id="limites">
+    <p>
+      Hay una apuesta económica detrás. a16z defiende aceptar menos margen al inicio para integrarse a fondo con el
+      cliente
+      <Cite in={slug} ids={['a16z-margin']} />, y también advierte del riesgo: acumular proyectos a la medida y terminar
+      como consultora
+      <Cite in={slug} ids={['a16z-palantirization']} />. Ambos textos son opinión.
+    </p>
+    <p slot="why">
+      Tu trabajo vale el doble cuando lo aprendido vuelve al producto. Pregunta en la entrevista cómo ocurre eso.
+    </p>
+  </Lesson>
+
+  <Fragment slot="case">
+    <p>
+      <strong>Por la mañana</strong>, el FDE se sienta con el equipo de Mariana y ve que las notas de crédito rompen la
+      conciliación. No estaba en ninguna especificación.
+    </p>
+    <p>
+      <strong>Por la tarde</strong>, agrega esos casos a la evaluación, ajusta el asistente y pide a Paula acceso a una
+      tabla del ERP.
+    </p>
+    <p>
+      <strong>Antes de irse</strong>, escribe al equipo de producto: otros dos clientes tienen el mismo problema con las
+      notas de crédito. Quizá no debería resolverse a la medida.
+    </p>
+    <p>Descubrir, construir y devolver lo aprendido: el puesto completo en un día.</p>
+  </Fragment>
+
+  <SortLab slot="lab" client:visible lab={rolesLab} />
+</ModuleLayout>

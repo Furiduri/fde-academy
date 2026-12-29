@@ -1,0 +1,115 @@
+---
+import Section from '@/components/ui/Section.astro';
+import SourceItem from '@/components/ui/SourceItem.astro';
+import TrustTag from '@/components/ui/TrustTag.astro';
+import { myths, resources } from '@/data/resources';
+import { getSource, sources, TRUST_LABELS, type SourceId, type Trust } from '@/data/sources';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+const trusts = Object.keys(TRUST_LABELS) as Trust[];
+const ids = Object.keys(sources) as SourceId[];
+const GROUP_TITLES: Record<Trust, string> = {
+  official: 'Oficiales',
+  reference: 'De referencia',
+  vendor: 'De proveedores',
+};
+---
+
+<BaseLayout
+  title="Recursos y fuentes"
+  description="Libros, cursos y guías para seguir aprendiendo, datos disputados y todas las fuentes del sitio con su nivel de confianza."
+>
+  <section class="themed theme-dark py-14 sm:py-20">
+    <div class="wrap">
+      <h1>Recursos y fuentes</h1>
+      <p class="mt-5 max-w-2xl text-xl text-muted">
+        Qué leer después, qué frases famosas no se sostienen y de dónde sale cada dato del sitio.
+      </p>
+    </div>
+  </section>
+
+  <Section theme="light" title="Para seguir aprendiendo">
+    <ul class="divide-y divide-line/50 border-y border-line/50">
+      {resources.map((item) => (
+        <li class="grid gap-1 py-5 md:grid-cols-[1.2fr_1.4fr_1fr] md:gap-8">
+          <div>
+            <a class="link text-lg" href={item.url} rel="noopener">
+              {item.title}
+            </a>
+            <p class="text-muted">{item.author}</p>
+          </div>
+          <p>{item.why}</p>
+          <p class="text-muted">
+            {item.format} en {item.language.toLowerCase()}. {item.cost}.
+          </p>
+        </li>
+      ))}
+    </ul>
+  </Section>
+
+  <Section
+    theme="dark"
+    id="mitos"
+    title="Mitos y datos disputados"
+    intro="Los vas a oír en reuniones y entrevistas. Esto es lo que encontramos al buscar el origen."
+  >
+    <dl class="max-w-4xl divide-y divide-line/50">
+      {myths.map((myth) => (
+        <div class="py-6">
+          <dt class="font-heading text-xl font-bold">{myth.claim}</dt>
+          <dd class="mt-2">
+            <p class="text-lg text-muted">{myth.reality}</p>
+            <p class="mt-1 flex flex-wrap gap-x-5">
+              {myth.sourceIds.map((id) => (
+                <a class="link inline-flex min-h-11 items-center" href={`#fuente-${id}`}>
+                  {getSource(id).publisher}
+                </a>
+              ))}
+            </p>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </Section>
+
+  <Section
+    theme="light"
+    id="criterios"
+    title="Cómo clasificamos las fuentes"
+    intro="Abrimos y leímos cada página antes de citarla. Descartamos sitios anónimos y blogs que repiten datos sin origen."
+  >
+    <dl class="max-w-3xl space-y-5">
+      {trusts.map((trust) => (
+        <div class="grid gap-2 sm:grid-cols-[8rem_1fr]">
+          <dt>
+            <TrustTag trust={trust} />
+          </dt>
+          <dd>{TRUST_LABELS[trust].meaning}</dd>
+        </div>
+      ))}
+    </dl>
+    <p class="mt-6 max-w-3xl text-muted">
+      Una fuente primaria habla de algo propio; una secundaria cuenta lo de otros. Marcamos como disputado lo que tiene
+      versiones que se contradicen.
+    </p>
+  </Section>
+
+  <Section theme="dark" id="fuentes" title={`Las ${ids.length} fuentes`}>
+    <div class="space-y-12">
+      {trusts.map((trust) => (
+        <div>
+          <h3>{GROUP_TITLES[trust]}</h3>
+          <ul class="mt-5 grid gap-x-14 gap-y-6 md:grid-cols-2">
+            {ids
+              .filter((id) => getSource(id).trust === trust)
+              .map((id) => (
+                <li id={`fuente-${id}`} class="target:outline-2 target:outline-offset-8 target:outline-accent">
+                  <SourceItem id={id} />
+                </li>
+              ))}
+          </ul>
+        </div>
+      ))}
+    </div>
+  </Section>
+</BaseLayout>

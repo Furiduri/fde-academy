@@ -1,0 +1,117 @@
+---
+import ChampionTest from '@/components/labs/ChampionTest.vue';
+import DealScorecard from '@/components/labs/DealScorecard.vue';
+import Cite from '@/components/module/Cite.astro';
+import Lesson from '@/components/module/Lesson.astro';
+import LetterList from '@/components/module/LetterList.astro';
+import { caseFacts, caseTotals } from '@/data/case';
+import { championLab, scorecardLab } from '@/data/labs';
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+import { formatMxn, formatNumber } from '@/lib/format';
+
+const slug = 'meddpicc';
+---
+
+<ModuleLayout
+  slug={slug}
+  caseTitle="La tarjeta de Distribuidora Norte a mitad del piloto"
+  labTitle="Laboratorio: tu tarjeta de calificación"
+  labIntro="Úsala con una venta real o con el caso. Un puntaje sin evidencia escrita cuenta como cero."
+>
+  <Lesson in={slug} id="origen">
+    <p>
+      El equipo de ventas de PTC destiló sus prácticas a prueba y error durante los años 90. En 2005, personas que
+      habían trabajado ahí acuñaron MEDDPICC. Lo relata un tribunal federal de Estados Unidos, que en 2026 consideró
+      genérico el término y ordenó cancelar su registro como marca
+      <Cite in={slug} ids={['court-meddpicc']} />.
+    </p>
+    <p>
+      La autoría se disputa: MEDDICC acredita a Dick Dunkel, bajo la dirección de John McMahon
+      <Cite in={slug} ids={['meddicc-origin']} />; Salesforce, a Jack Napoli
+      <Cite in={slug} ids={['salesforce-meddic']} />.
+    </p>
+    <p>
+      También oirás que MEDDIC llevó a PTC a mil millones de dólares. Sus informes muestran 267 millones en el año
+      fiscal 1994
+      <Cite in={slug} ids={['sec-ptc-1995']} /> y 1,018 en 1998, con una fusión de por medio
+      <Cite in={slug} ids={['sec-ptc-1998']} />. El crecimiento es real; la causa no está demostrada.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="letras">
+    <p>
+      Cada letra es una pregunta que debes poder contestar con algo que dijo o hizo el cliente
+      <Cite in={slug} ids={['gitlab', 'hubspot-meddpicc', 'meddicc-method']} />.
+    </p>
+    <LetterList slot="wide" />
+    <p slot="why">
+      Tú consigues la mitad de esta evidencia sin proponértelo: la línea base, los criterios técnicos, el dolor visto en
+      vivo. Anótala y compártela con ventas.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="variantes">
+    <ul>
+      <li>
+        <strong>MEDDIC</strong>, seis letras: la versión original.
+      </li>
+      <li>
+        <strong>MEDDICC</strong> agrega Competition.
+      </li>
+      <li>
+        <strong>MEDDPICC</strong> agrega también Paper Process.
+      </li>
+    </ul>
+    <p>
+      Hay más. GitLab usa MEDDPPICC, con una P extra de Partner
+      <Cite in={slug} ids={['gitlab']} />. Usa la que use tu equipo. Si puedes elegir y vendes a empresas con legal y
+      compras, conserva Paper Process.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="champion">
+    <p>
+      MEDDICC lo separa por tres rasgos
+      <Cite in={slug} ids={['meddicc-champion']} />. Un <strong>champion</strong> tiene poder o influencia, un interés
+      propio en que ganes y vende por ti cuando no estás. Un <strong>coach</strong> tiene los dos últimos, pero no el
+      primero. Quien no los cumple es, por ahora, un contacto.
+    </p>
+    <ChampionTest slot="wide" client:visible lab={championLab} />
+  </Lesson>
+
+  <Lesson in={slug} id="limites">
+    <p>
+      Averiguar ocho puntos cuesta tiempo. HubSpot sugiere algo más ligero, como BANT, por debajo de unos 10,000
+      dólares, y reserva MEDDPICC para ventas de más de 50,000 con ciclos largos
+      <Cite in={slug} ids={['hubspot-meddpicc']} />. Son referencias de una empresa, no fronteras exactas.
+    </p>
+    <p>
+      Tampoco es un guion ni un pronóstico. Nuestra opinión: si el equipo castiga los huecos, la gente los llena con
+      inventos y la herramienta deja de servir.
+    </p>
+  </Lesson>
+
+  <Fragment slot="case">
+    <p>
+      <strong>Metrics, demostrado.</strong> Mariana midió {caseFacts.minutesPerInvoice} minutos por factura:{' '}
+      {formatNumber(caseTotals.hoursPerMonth)} horas y {formatMxn(caseTotals.monthlyCostMxn)} al mes.
+    </p>
+    <p>
+      <strong>Champion, confirmado.</strong> Consiguió quince minutos con Esteban y presentó ella los datos.
+    </p>
+    <p>
+      <strong>Economic Buyer, confirmado.</strong> Esteban aprueba y dijo qué necesita ver: menos pagos atrasados.
+    </p>
+    <p>
+      <strong>Competition, indicio.</strong> Paula comentó que su equipo podría construirlo. Nadie ha preguntado cómo
+      compararían.
+    </p>
+    <p>
+      <strong>Paper Process, no sabemos.</strong> Todos hablan de «firmar en diciembre» y nadie sabe cuánto tarda el
+      alta de proveedor.
+    </p>
+    <p>La siguiente acción sale sola: hablar con Compras esta semana, no cuando termine el piloto.</p>
+  </Fragment>
+
+  <DealScorecard slot="lab" client:load lab={scorecardLab} />
+</ModuleLayout>

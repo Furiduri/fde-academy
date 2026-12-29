@@ -1,0 +1,102 @@
+{
+  "slug": "prospeccion",
+  "name": "Prospección",
+  "headline": "Encontrar a quien de verdad tiene el problema",
+  "summary": "Prospectar no es mandar más correos. Es decidir a quién sí, a quién todavía no y con qué hipótesis tocas la puerta.",
+  "outcomes": [
+    "Separar el perfil de cliente ideal de la persona con la que hablas.",
+    "Elegir un marco de calificación según la venta.",
+    "Calcular cuántos contactos necesita una meta y leer un benchmark con cuidado."
+  ],
+  "lessons": [
+    {
+      "id": "icp",
+      "title": "Primero la empresa, después la persona"
+    },
+    {
+      "id": "metodos",
+      "title": "Cinco formas de llegar a un cliente"
+    },
+    {
+      "id": "roles",
+      "title": "Quién prospecta y quién cierra"
+    },
+    {
+      "id": "senales",
+      "title": "El momento importa tanto como el encaje"
+    },
+    {
+      "id": "calificar",
+      "title": "Marcos para calificar"
+    },
+    {
+      "id": "benchmarks",
+      "title": "Cómo leer una tasa de respuesta"
+    },
+    {
+      "id": "reglas",
+      "title": "Reglas del correo y de los datos personales"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "I noticed you are hiring for accounts payable. Is invoice matching still manual?",
+      "es": "Vi que contratan para cuentas por pagar. ¿Siguen conciliando facturas a mano?"
+    },
+    {
+      "en": "What happens if this is not solved by the end of the quarter?",
+      "es": "¿Qué pasa si no se resuelve antes de que termine el trimestre?"
+    },
+    {
+      "en": "Who else feels this problem?",
+      "es": "¿Quién más sufre este problema?"
+    },
+    {
+      "en": "It sounds like this is not a priority right now. Is that fair?",
+      "es": "Parece que ahora no es prioridad. ¿Es correcto?"
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Escribir un ICP tan amplio que nadie queda fuera.",
+      "better": "Un buen ICP dice también a quién no le vendes."
+    },
+    {
+      "wrong": "Abrir con tu producto: «Somos una plataforma de IA que…».",
+      "better": "Abrir con una observación sobre su operación y una pregunta que puedan contestar en una línea."
+    },
+    {
+      "wrong": "Comparar tu tasa de respuesta con la primera cifra que aparece en internet.",
+      "better": "Revisar qué divide a qué, quién publica el dato y qué vende."
+    }
+  ],
+  "practice": {
+    "title": "Prospecta diez empresas reales, sin escribirles todavía",
+    "steps": [
+      "Escribe un ICP de tres condiciones y una exclusión.",
+      "Encuentra diez empresas que lo cumplan y anota la prueba de cada condición.",
+      "Busca un evento reciente en cada una.",
+      "Redacta el primer mensaje para las dos mejores: una observación, una hipótesis y una pregunta."
+    ]
+  },
+  "sourceIds": [
+    "close-icp",
+    "salesforce-inbound",
+    "pendo-plg",
+    "techtarget-abm",
+    "skok-predictable",
+    "hubspot-triggers",
+    "ibm-bant",
+    "trailhead-qualification",
+    "hubspot-qualification",
+    "hubspot-gpct",
+    "wbd-spiced",
+    "routledge-spin",
+    "gitlab",
+    "belkins",
+    "hunter",
+    "gmail-senders",
+    "yahoo-senders",
+    "lfpdppp"
+  ]
+}

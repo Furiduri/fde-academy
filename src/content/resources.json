@@ -1,0 +1,137 @@
+[
+  {
+    "title": "Forward Deployed Engineers",
+    "author": "The Pragmatic Engineer",
+    "url": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers",
+    "format": "Artículo",
+    "language": "Inglés",
+    "cost": "Puede tener una parte de pago",
+    "why": "El mejor panorama del rol y de cómo cambia entre empresas."
+  },
+  {
+    "title": "Forward Deployed Engineers",
+    "author": "Marty Cagan, SVPG",
+    "url": "https://www.svpg.com/forward-deployed-engineers/",
+    "format": "Artículo",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "Explica la diferencia con consultoría desde producto."
+  },
+  {
+    "title": "FDE: how to do the job right",
+    "author": "Vinoo Ganesh, Latent Space",
+    "url": "https://latent.space/p/forward-deployed-engineer-best-practices",
+    "format": "Artículo",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "Consejos de alguien que hizo el trabajo."
+  },
+  {
+    "title": "Trading Margin for Moat",
+    "author": "Joe Schmidt, a16z",
+    "url": "https://a16z.com/services-led-growth/",
+    "format": "Artículo",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "Por qué una empresa acepta el costo de tener FDE."
+  },
+  {
+    "title": "Certificación de ventas inbound",
+    "author": "HubSpot Academy",
+    "url": "https://academy.hubspot.com/es/courses/inbound-sales",
+    "format": "Curso",
+    "language": "Español",
+    "cost": "Gratis",
+    "why": "Buen primer curso de ventas, en español."
+  },
+  {
+    "title": "Strategic Prospecting",
+    "author": "Salesforce Trailhead",
+    "url": "https://trailhead.salesforce.com/content/learn/modules/prospecting-strategies",
+    "format": "Curso",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "Módulo corto para fijar el vocabulario."
+  },
+  {
+    "title": "Revenue Operations Certification",
+    "author": "HubSpot Academy",
+    "url": "https://academy.hubspot.com/courses/revenue-operations",
+    "format": "Curso",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "Recorre RevOps de principio a fin."
+  },
+  {
+    "title": "SaaS Metrics 2.0",
+    "author": "David Skok",
+    "url": "https://www.forentrepreneurs.com/saas-metrics-2/",
+    "format": "Artículo",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "Las métricas de suscripción, con el razonamiento completo."
+  },
+  {
+    "title": "The Bowtie",
+    "author": "Winning by Design",
+    "url": "https://winningbydesign.com/bowtie/",
+    "format": "Guía",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "El modelo explicado por quienes lo difundieron."
+  },
+  {
+    "title": "MEDDPPICC",
+    "author": "GitLab",
+    "url": "https://handbook.gitlab.com/handbook/sales/meddppicc/",
+    "format": "Guía",
+    "language": "Inglés",
+    "cost": "Gratis",
+    "why": "Un manual interno real, con preguntas por letra."
+  },
+  {
+    "title": "Predictable Revenue Podcast",
+    "author": "Collin Stewart",
+    "url": "https://predictablerevenue.com/podcasts/",
+    "format": "Podcast",
+    "language": "Inglés",
+    "cost": "Gratis en Spotify y YouTube",
+    "why": "Prospección contada por quienes la hacen. Sirve para afinar el oído en inglés."
+  },
+  {
+    "title": "MEDDICC",
+    "author": "Andy Whyte",
+    "url": "https://meddicc.com/books/meddicc",
+    "format": "Libro",
+    "language": "Inglés",
+    "cost": "De pago",
+    "why": "La referencia más completa del marco."
+  },
+  {
+    "title": "The Qualified Sales Leader",
+    "author": "John McMahon",
+    "url": "https://store.bookbaby.com/book/the-qualified-sales-leader",
+    "format": "Libro",
+    "language": "Inglés",
+    "cost": "De pago",
+    "why": "La mirada de un líder de ventas empresariales."
+  },
+  {
+    "title": "SPIN Selling",
+    "author": "Neil Rackham",
+    "url": "https://www.routledge.com/SPIN-Selling/Rackham/p/book/9780566076893",
+    "format": "Libro",
+    "language": "Inglés",
+    "cost": "De pago",
+    "why": "El clásico sobre hacer buenas preguntas."
+  },
+  {
+    "title": "The Mom Test",
+    "author": "Rob Fitzpatrick",
+    "url": "https://www.momtestbook.com/",
+    "format": "Libro",
+    "language": "Inglés, con edición en español",
+    "cost": "De pago",
+    "why": "Cómo preguntar sin que te digan lo que quieres oír. Ideal para discovery."
+  }
+]

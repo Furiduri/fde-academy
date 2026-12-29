@@ -1,0 +1,122 @@
+[
+  {
+    "id": "med-letras",
+    "prompt": "¿Qué agrega MEDDPICC a MEDDIC?",
+    "options": [
+      {
+        "text": "Paper Process y Competition.",
+        "why": "MEDDICC suma Competition; MEDDPICC suma también Paper Process.",
+        "correct": true
+      },
+      {
+        "text": "Pain y Champion.",
+        "why": "Esas dos ya estaban en MEDDIC."
+      },
+      {
+        "text": "Partner y Contract.",
+        "why": "Partner aparece en la versión de GitLab, MEDDPPICC. Contract no es una letra."
+      }
+    ],
+    "sourceIds": ["hubspot-meddpicc", "gitlab"]
+  },
+  {
+    "id": "med-champion",
+    "prompt": "Una analista te cuenta todo, quiere que ganes y habla bien de ti. Nadie le pide opinión para decidir. Es…",
+    "options": [
+      {
+        "text": "Tu champion.",
+        "why": "Le falta poder o influencia."
+      },
+      {
+        "text": "La compradora económica.",
+        "why": "No controla los fondos."
+      },
+      {
+        "text": "Una coach.",
+        "why": "Tiene interés y te apoya, pero no influye. Pídele que te acerque a quien sí.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["meddicc-champion"]
+  },
+  {
+    "id": "med-evidencia",
+    "prompt": "¿Cuál es evidencia sólida de Metrics?",
+    "options": [
+      {
+        "text": "«La IA reduce costos 40 % en el sector».",
+        "why": "Es un dato ajeno. No habla de este cliente."
+      },
+      {
+        "text": "La gerente midió 12 minutos por factura y calculó el costo mensual.",
+        "why": "Es su dato, con su método. Lo defenderá frente a finanzas.",
+        "correct": true
+      },
+      {
+        "text": "«Nos encantó la demo».",
+        "why": "Es entusiasmo, no impacto."
+      }
+    ],
+    "sourceIds": ["gitlab"]
+  },
+  {
+    "id": "med-competencia",
+    "prompt": "El cliente dice que no evalúa a nadie más. ¿Qué anotas en Competition?",
+    "options": [
+      {
+        "text": "Seguir como están y desarrollarlo en casa, hasta comprobar lo contrario.",
+        "why": "No hacer nada también compite por el dinero y la atención.",
+        "correct": true
+      },
+      {
+        "text": "«Sin competencia».",
+        "why": "Siempre existe la opción de no comprar."
+      },
+      {
+        "text": "Nada: la letra no aplica.",
+        "why": "Aplica en todas las ventas, aunque no haya un rival con nombre."
+      }
+    ],
+    "sourceIds": ["meddicc-method"]
+  },
+  {
+    "id": "med-ptc",
+    "prompt": "«MEDDIC llevó a PTC de 300 a 1,000 millones de dólares». ¿Qué tan firme es la frase?",
+    "options": [
+      {
+        "text": "Firme: lo confirman sus informes a la SEC.",
+        "why": "Los informes confirman las ventas, no la causa."
+      },
+      {
+        "text": "Inventada: PTC nunca vendió tanto.",
+        "why": "Sí superó los mil millones en el año fiscal 1998."
+      },
+      {
+        "text": "El crecimiento es real; la causa no está demostrada, y hubo una fusión de por medio.",
+        "why": "El año fiscal 1998 incluye la fusión con Computervision.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["sec-ptc-1995", "sec-ptc-1998"]
+  },
+  {
+    "id": "med-cuando",
+    "prompt": "Vendes una suscripción de bajo costo que se contrata en línea el mismo día. ¿Usas MEDDPICC?",
+    "options": [
+      {
+        "text": "Sí: más rigor siempre ayuda.",
+        "why": "El costo de averiguar ocho puntos supera el valor de la venta."
+      },
+      {
+        "text": "No: conviene algo ligero, como BANT.",
+        "why": "HubSpot sugiere un marco breve para ventas pequeñas y MEDDPICC para las grandes y largas.",
+        "correct": true
+      },
+      {
+        "text": "Solo las letras que ya conoces.",
+        "why": "Elegir por comodidad deja fuera justo lo que no sabes."
+      }
+    ],
+    "sourceIds": ["hubspot-meddpicc"]
+  }
+]

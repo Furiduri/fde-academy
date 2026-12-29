@@ -1,0 +1,102 @@
+[
+  {
+    "id": "fde-delta",
+    "prompt": "Palantir resume la diferencia entre Dev y Delta así:",
+    "options": [
+      {
+        "text": "Dev programa y Delta vende.",
+        "why": "Los dos programan. Cambia para quién."
+      },
+      {
+        "text": "Dev hace una capacidad para muchos clientes; Delta, muchas capacidades para un cliente.",
+        "why": "Esa es la distinción: amplitud de clientes contra amplitud de capacidades.",
+        "correct": true
+      },
+      {
+        "text": "Dev es un puesto con más antigüedad que Delta.",
+        "why": "No es una escala de niveles, son trabajos distintos."
+      }
+    ],
+    "sourceIds": ["palantir-dev-delta"]
+  },
+  {
+    "id": "fde-consultor",
+    "prompt": "Un cliente te entrega una especificación cerrada. ¿Qué hace un FDE que un consultor podría no hacer?",
+    "options": [
+      {
+        "text": "Cuestiona si la especificación resuelve el problema y responde por el resultado.",
+        "why": "Según Marty Cagan, de Silicon Valley Product Group (SVPG), el consultor ejecuta lo pedido; el FDE descubre la solución.",
+        "correct": true
+      },
+      {
+        "text": "La implementa tal cual, pero más rápido.",
+        "why": "La velocidad no cambia el rol: sigues ejecutando una lista ajena."
+      },
+      {
+        "text": "La rechaza: un FDE no trabaja con especificaciones.",
+        "why": "Sí las usa, como punto de partida para entender el problema."
+      }
+    ],
+    "sourceIds": ["svpg-fde"]
+  },
+  {
+    "id": "fde-vacante",
+    "prompt": "Una vacante FDE pide demos, propuestas y cuota de ventas. No menciona código en producción. ¿Qué describe?",
+    "options": [
+      {
+        "text": "Un FDE con experiencia comercial.",
+        "why": "Sin código de producción falta la mitad que define el rol."
+      },
+      {
+        "text": "Un puesto de Customer Success.",
+        "why": "Customer Success trabaja después de la venta y no suele llevar demos con cuota."
+      },
+      {
+        "text": "Un puesto más cercano a preventa o Sales Engineer.",
+        "why": "First Round marca justo ese límite: si solo cierra ventas o hace demos, se acerca a ventas.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["firstround-fde"]
+  },
+  {
+    "id": "fde-exito",
+    "prompt": "¿Qué resultado encaja mejor con lo que OpenAI pide a sus FDE?",
+    "options": [
+      {
+        "text": "Número de integraciones entregadas en el trimestre.",
+        "why": "Es actividad. No dice si alguien las usa."
+      },
+      {
+        "text": "Adopción en producción e impacto medible en el flujo de trabajo.",
+        "why": "La vacante habla de adopción, impacto y retroalimentación basada en evaluaciones.",
+        "correct": true
+      },
+      {
+        "text": "Horas facturadas al cliente.",
+        "why": "Es una medida de consultoría."
+      }
+    ],
+    "sourceIds": ["openai-fde-job"]
+  },
+  {
+    "id": "fde-riesgo",
+    "prompt": "Tu tercer cliente pide una función a la medida, parecida a las dos anteriores. ¿Qué haces?",
+    "options": [
+      {
+        "text": "La construyes aparte para no retrasar al cliente.",
+        "why": "Así se acumulan proyectos únicos que nadie puede mantener."
+      },
+      {
+        "text": "Dices que no: los FDE no hacen trabajo a la medida.",
+        "why": "Lo hacen, y mucho. La cuestión es qué pasa después con lo aprendido."
+      },
+      {
+        "text": "La resuelves y llevas el patrón al equipo de producto.",
+        "why": "Lo que se repite debería volverse producto. Si no, la empresa se convierte en consultora.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["a16z-palantirization"]
+  }
+]

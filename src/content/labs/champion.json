@@ -1,0 +1,60 @@
+{
+  "traits": [
+    {
+      "id": "power",
+      "question": "¿Tiene poder o influencia sobre la decisión?",
+      "hint": "Señal: cuando opina, quien aprueba le hace caso. El puesto por sí solo no lo prueba.",
+      "why": {
+        "yes": "Puede mover la decisión. Sin eso, el entusiasmo se queda en buenos deseos.",
+        "no": "Te puede orientar, pero no empujar la decisión. Úsalo para llegar a quien sí influye.",
+        "unknown": "Fíjate en la próxima reunión: ¿quién cambia de opinión cuando esta persona habla?"
+      }
+    },
+    {
+      "id": "stake",
+      "question": "¿Gana algo personal si esto sale bien?",
+      "hint": "Señal: te contó qué cambia para él o ella, no solo para la empresa.",
+      "why": {
+        "yes": "Tiene un motivo propio para insistir cuando el proyecto se complique.",
+        "no": "Sin nada que ganar, lo soltará en cuanto aparezca otra urgencia.",
+        "unknown": "Pregúntale qué cambiaría en su trabajo si esto funciona. Si no sabe decirlo, ya tienes una respuesta."
+      }
+    },
+    {
+      "id": "sells",
+      "question": "¿Vende por ti cuando no estás en la sala?",
+      "hint": "Señal: hizo algo que le costó, como conseguirte una reunión o defender el proyecto.",
+      "why": {
+        "yes": "Ya hizo algo que le costó. Es la prueba más difícil de fingir.",
+        "no": "Te cae bien y te escucha, pero nadie defiende el proyecto cuando sales de la sala.",
+        "unknown": "Pídele algo pequeño, como presentarte a alguien. Lo que haga vale más que lo que diga."
+      }
+    }
+  ],
+  "verdicts": {
+    "champion": {
+      "tone": "good",
+      "title": "Tienes un champion",
+      "why": "Reúne las tres señales: influye, gana algo y ya actuó por ti.",
+      "next": "Cuídalo: dale material que pueda defender sin ti en la sala."
+    },
+    "coach": {
+      "tone": "partial",
+      "title": "Es un coach",
+      "why": "Quiere que ganes y se mueve por ti, pero no influye en la decisión.",
+      "next": "Pídele que te acerque a quien sí decide."
+    },
+    "contact": {
+      "tone": "bad",
+      "title": "Todavía es un contacto",
+      "why": "Le falta interés propio o no ha hecho nada por el proyecto. Contar con esta persona es un riesgo.",
+      "next": "Averigua qué ganaría esa persona, o busca a otra que gane algo."
+    },
+    "unproven": {
+      "tone": "partial",
+      "title": "Aún no lo sabes",
+      "why": "Hay señales sin comprobar. Suponer que tienes un champion es peor que saber que te falta.",
+      "next": "Pide algo pequeño que le cueste, como una presentación, y observa."
+    }
+  }
+}

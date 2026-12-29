@@ -1,0 +1,308 @@
+{
+  "fields": [
+    {
+      "key": "opportunities",
+      "label": "Oportunidades calificadas",
+      "value": 150
+    },
+    {
+      "key": "deal",
+      "label": "Ticket promedio",
+      "unit": "$",
+      "value": 40000
+    },
+    {
+      "key": "win",
+      "label": "Win rate",
+      "unit": "%",
+      "max": 100,
+      "value": 28
+    },
+    {
+      "key": "days",
+      "label": "Ciclo de venta",
+      "unit": "días",
+      "value": 75
+    },
+    {
+      "key": "pipeline",
+      "label": "Pipeline abierto",
+      "unit": "$",
+      "value": 900000
+    },
+    {
+      "key": "target",
+      "label": "Meta del periodo",
+      "unit": "$",
+      "value": 300000
+    },
+    {
+      "key": "start",
+      "label": "Ingreso inicial",
+      "unit": "$",
+      "value": 100000
+    },
+    {
+      "key": "lost",
+      "label": "Bajas",
+      "unit": "$",
+      "value": 5000
+    },
+    {
+      "key": "reduced",
+      "label": "Reducciones",
+      "unit": "$",
+      "value": 2000
+    },
+    {
+      "key": "expansion",
+      "label": "Expansión",
+      "unit": "$",
+      "value": 8000
+    },
+    {
+      "key": "spend",
+      "label": "Gasto de ventas y marketing",
+      "unit": "$",
+      "value": 300000
+    },
+    {
+      "key": "customers",
+      "label": "Clientes nuevos",
+      "value": 10
+    },
+    {
+      "key": "cac",
+      "label": "CAC",
+      "unit": "$",
+      "value": 30000
+    },
+    {
+      "key": "arpa",
+      "label": "Ingreso mensual por cuenta",
+      "unit": "$",
+      "value": 5000
+    },
+    {
+      "key": "margin",
+      "label": "Margen bruto",
+      "unit": "%",
+      "max": 100,
+      "value": 75
+    },
+    {
+      "key": "churnRate",
+      "label": "Churn mensual",
+      "unit": "%",
+      "max": 100,
+      "value": 2
+    },
+    {
+      "key": "actual",
+      "label": "Venta real",
+      "unit": "$",
+      "value": 90000
+    },
+    {
+      "key": "forecast",
+      "label": "Pronóstico",
+      "unit": "$",
+      "value": 100000
+    }
+  ],
+  "metrics": [
+    {
+      "id": "velocity",
+      "name": "Velocidad",
+      "formula": "oportunidades × ticket × win rate ÷ días de ciclo",
+      "inputs": ["opportunities", "deal", "win", "days"],
+      "steps": "{opportunities} × {deal} × {win} % ÷ {days}",
+      "result": "${result} por día",
+      "digits": 0,
+      "readings": {
+        "same": {
+          "tone": "tip",
+          "title": "Mueve una palanca",
+          "why": "Baja el ciclo a la mitad y mira qué pasa. Ahí puede influir un FDE: pilotos cortos y seguridad resuelta a tiempo."
+        },
+        "up": {
+          "tone": "good",
+          "title": "Más ingreso por día que en el ejemplo",
+          "why": "Antes de celebrarlo, pregunta qué lo sostiene. Acortar el ciclo dura; inflar el número de oportunidades, no."
+        },
+        "down": {
+          "tone": "bad",
+          "title": "Menos ingreso por día que en el ejemplo",
+          "why": "Tres palancas multiplican y una divide. Un ciclo más largo pesa tanto como perder oportunidades."
+        }
+      }
+    },
+    {
+      "id": "coverage",
+      "name": "Cobertura",
+      "formula": "pipeline ÷ meta",
+      "inputs": ["pipeline", "target", "win"],
+      "steps": "{pipeline} ÷ {target}",
+      "result": "{result}x",
+      "digits": 1,
+      "readings": {
+        "enough": {
+          "tone": "good",
+          "title": "Alcanza para la meta",
+          "why": "Con {win} % de win rate necesitas al menos {required}x (100 ÷ {win}), y lo tienes. Ahora revisa que esas oportunidades sean reales."
+        },
+        "short": {
+          "tone": "bad",
+          "title": "No alcanza, aunque parezca mucho",
+          "why": "Con {win} % de win rate necesitas al menos {required}x (100 ÷ {win}). Hace falta más pipeline o cerrar una parte mayor."
+        }
+      }
+    },
+    {
+      "id": "nrr",
+      "name": "NRR",
+      "formula": "(inicial − bajas − reducciones + expansión) ÷ inicial",
+      "inputs": ["start", "lost", "reduced", "expansion"],
+      "steps": "({start} − {lost} − {reduced} + {expansion}) ÷ {start}",
+      "result": "{result} %",
+      "digits": 1,
+      "readings": {
+        "grows": {
+          "tone": "good",
+          "title": "Tus clientes actuales crecen",
+          "why": "Lo que compran de más supera lo que pierdes, aun sin ventas nuevas. Revisa el GRR: la expansión puede tapar una fuga."
+        },
+        "flat": {
+          "tone": "partial",
+          "title": "Ni creces ni encoges",
+          "why": "La expansión apenas compensa las bajas. Todo tu crecimiento depende de vender a clientes nuevos."
+        },
+        "shrinks": {
+          "tone": "bad",
+          "title": "Tus clientes actuales encogen",
+          "why": "Pierdes más de lo que expandes, así que cada venta nueva empieza por tapar ese hueco."
+        }
+      }
+    },
+    {
+      "id": "grr",
+      "name": "GRR",
+      "formula": "(inicial − bajas − reducciones) ÷ inicial",
+      "inputs": ["start", "lost", "reduced"],
+      "steps": "({start} − {lost} − {reduced}) ÷ {start}",
+      "result": "{result} %",
+      "digits": 1,
+      "readings": {
+        "whole": {
+          "tone": "good",
+          "title": "No perdiste nada",
+          "why": "Es el máximo posible: el GRR no cuenta la expansión, así que nunca pasa de 100 %."
+        },
+        "leaks": {
+          "tone": "partial",
+          "title": "Esta es tu fuga",
+          "why": "Lo que falta para 100 % es ingreso que ya tenías y se fue. Un buen NRR puede esconderlo. Pregunta por qué se fueron antes de vender más."
+        }
+      }
+    },
+    {
+      "id": "cac",
+      "name": "CAC",
+      "formula": "gasto de ventas y marketing ÷ clientes nuevos",
+      "inputs": ["spend", "customers"],
+      "steps": "{spend} ÷ {customers}",
+      "result": "${result} por cliente",
+      "digits": 0,
+      "readings": {
+        "same": {
+          "tone": "tip",
+          "title": "Pregunta qué incluye",
+          "why": "Si no cuenta las horas de los FDE en preventa, el costo real es mayor."
+        },
+        "up": {
+          "tone": "partial",
+          "title": "Cada cliente te cuesta más que en el ejemplo",
+          "why": "No siempre es malo: depende de cuánto deja ese cliente. Compáralo en LTV:CAC antes de recortar."
+        },
+        "down": {
+          "tone": "good",
+          "title": "Cada cliente te cuesta menos que en el ejemplo",
+          "why": "Comprueba que no bajó la calidad: un cliente barato que cancela pronto sale caro."
+        }
+      }
+    },
+    {
+      "id": "payback",
+      "name": "CAC payback",
+      "formula": "CAC ÷ (ingreso mensual por cuenta × margen bruto)",
+      "inputs": ["cac", "arpa", "margin"],
+      "steps": "{cac} ÷ ({arpa} × {margin} %)",
+      "result": "{result} meses",
+      "digits": 1,
+      "readings": {
+        "fast": {
+          "tone": "good",
+          "title": "Recuperas pronto lo invertido",
+          "why": "Doce meses o menos suele verse sano en SaaS. Después de ese punto, el cliente empieza a dejar ganancia."
+        },
+        "slow": {
+          "tone": "partial",
+          "title": "Tardas más de un año",
+          "why": "En ventas empresariales se acepta, pero necesitas dinero para aguantar y clientes que no se vayan antes."
+        }
+      }
+    },
+    {
+      "id": "ltv",
+      "name": "LTV:CAC",
+      "formula": "(ingreso mensual × margen ÷ churn mensual) ÷ CAC",
+      "inputs": ["arpa", "margin", "churnRate", "cac"],
+      "steps": "({arpa} × {margin} % ÷ {churnRate} %) ÷ {cac}",
+      "result": "{result} a 1",
+      "digits": 1,
+      "readings": {
+        "healthy": {
+          "tone": "good",
+          "title": "Pasa la guía de 3 a 1",
+          "why": "Cada cliente deja más de tres veces lo que costó. Es muy sensible al churn: súbelo un punto y compruébalo."
+        },
+        "tight": {
+          "tone": "partial",
+          "title": "Ganas, pero con poco margen",
+          "why": "Recuperas el costo sin llegar a la guía de 3 a 1. Bajar el churn a la mitad ayuda tanto como gastar la mitad en vender."
+        },
+        "loses": {
+          "tone": "bad",
+          "title": "Pierdes dinero con cada cliente",
+          "why": "El cliente se va antes de pagar lo que costó conseguirlo. Vender más solo agranda la pérdida."
+        }
+      }
+    },
+    {
+      "id": "forecast",
+      "name": "Precisión del pronóstico",
+      "formula": "100 % − |real − pronóstico| ÷ real",
+      "inputs": ["actual", "forecast"],
+      "steps": "100 % − |{actual} − {forecast}| ÷ {actual}",
+      "result": "{result} %",
+      "digits": 1,
+      "readings": {
+        "exact": {
+          "tone": "good",
+          "title": "Le atinaste",
+          "why": "Un acierto aislado puede ser suerte. Lo valioso es fallar poco durante varios periodos."
+        },
+        "over": {
+          "tone": "partial",
+          "title": "Prometiste de más",
+          "why": "Vendiste menos de lo pronosticado. Busca oportunidades que se contaron sin evidencia: ahí ayuda una tarjeta MEDDPICC."
+        },
+        "under": {
+          "tone": "partial",
+          "title": "Te quedaste corto",
+          "why": "Vendiste más de lo pronosticado. Suena bien, pero nadie se preparó para entregarlo, y un FDE lo nota primero."
+        }
+      }
+    }
+  ]
+}

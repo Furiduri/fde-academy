@@ -1,0 +1,94 @@
+{
+  "title": "¿De quién es esta tarea?",
+  "note": "Las fronteras cambian en cada empresa. Lo que importa es que puedas defender tu respuesta.",
+  "labels": {
+    "sales": "Sales Ops",
+    "revops": "RevOps",
+    "shared": "Depende de la empresa"
+  },
+  "tasks": [
+    {
+      "id": "territorios",
+      "text": "Repartir territorios y cuotas entre los vendedores",
+      "answer": "sales",
+      "why": {
+        "sales": "Es planeación del equipo de ventas. Nadie fuera de ventas cambia su trabajo por esto.",
+        "revops": "RevOps entra cuando algo cruza equipos. Aquí todos los afectados son vendedores.",
+        "shared": "Aunque exista RevOps, el reparto se decide con quien dirige ventas. No hay otro equipo que lo dispute."
+      }
+    },
+    {
+      "id": "definicion",
+      "text": "Acordar qué significa «cliente activo» para marketing, ventas y Customer Success",
+      "answer": "revops",
+      "why": {
+        "sales": "Sales Ops solo puede fijar la definición de ventas. Los otros dos equipos seguirían usando la suya.",
+        "revops": "La definición cruza tres equipos. Si cada uno usa la suya, ningún tablero cuadra.",
+        "shared": "Si queda en «depende», nadie la acuerda. Hace falta un dueño que no pertenezca a un solo equipo."
+      }
+    },
+    {
+      "id": "crm",
+      "text": "Administrar el CRM",
+      "answer": "shared",
+      "near": ["sales", "revops"],
+      "why": {
+        "sales": "Es cierto donde el CRM solo lo usa ventas. Deja de alcanzar cuando otros equipos trabajan ahí.",
+        "revops": "Es cierto donde el CRM reúne marketing, ventas y servicio. Si solo lo usa ventas, sobra.",
+        "shared": "Nació en Sales Ops, pero cuando el CRM guarda también marketing y servicio suele pasar a RevOps."
+      }
+    },
+    {
+      "id": "traspaso",
+      "text": "Rediseñar el traspaso de ventas a implementación para que no se pierda contexto",
+      "answer": "revops",
+      "why": {
+        "sales": "Puede ordenar lo que ventas entrega, pero no cambiar cómo lo recibe implementación. Arregla media puerta.",
+        "revops": "El problema vive entre dos equipos. A un FDE le afecta directo: hereda lo que ventas prometió.",
+        "shared": "Los traspasos fallan justo porque nadie es dueño del espacio entre equipos. Ese espacio es de RevOps."
+      }
+    },
+    {
+      "id": "comisiones",
+      "text": "Calcular las comisiones del mes",
+      "answer": "sales",
+      "why": {
+        "sales": "La compensación de vendedores es una tarea clásica de Sales Ops.",
+        "revops": "Le interesa el dato para medir el costo de vender, pero calcularlas es operación interna de ventas.",
+        "shared": "Finanzas las paga y las revisa, pero las reglas y el cálculo salen de la operación de ventas."
+      }
+    },
+    {
+      "id": "forecast",
+      "text": "Armar el pronóstico de ingresos",
+      "answer": "shared",
+      "near": ["sales", "revops"],
+      "why": {
+        "sales": "Es cierto para ventas nuevas. Pero «ingresos» también incluye a los clientes que renuevan o se van.",
+        "revops": "Es cierto si juntas ventas nuevas, renovaciones y expansión. Solo para ventas nuevas, basta Sales Ops.",
+        "shared": "El de ventas nuevas es de Sales Ops. Si incluye renovaciones y expansión, necesita la vista de RevOps."
+      }
+    },
+    {
+      "id": "churn",
+      "text": "Investigar por qué los clientes de una campaña cancelan más que el resto",
+      "answer": "revops",
+      "why": {
+        "sales": "Ve cómo se cerró la venta, pero no de qué campaña llegaron ni qué pasó después de la firma.",
+        "revops": "Une datos de marketing, ventas y retención. Ningún equipo lo ve completo por su cuenta.",
+        "shared": "La pregunta ya cruza tres equipos. No depende de la empresa: siempre pide juntar sus datos."
+      }
+    },
+    {
+      "id": "onboarding",
+      "text": "Preparar la inducción de un vendedor nuevo",
+      "answer": "sales",
+      "near": ["shared"],
+      "why": {
+        "sales": "Sirve a la eficiencia de ventas. Con un área de enablement, ella lo toma.",
+        "revops": "Puede explicarle cómo se conectan los equipos, pero enseñarle a vender aquí le toca a ventas.",
+        "shared": "Tienes un punto: con un área de enablement, cambia de manos. Aun así, sigue siendo tarea de ventas."
+      }
+    }
+  ]
+}

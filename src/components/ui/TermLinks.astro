@@ -1,0 +1,15 @@
+---
+// Links the first mention of each glossary term in its content. GlossaryDialog
+// listens for clicks on [data-term]; without it they are links to the glossary.
+import { splitTerms, termPath } from '@/data/terms';
+import { linkTerms } from '@/lib/terms';
+
+const html = linkTerms(
+  await Astro.slots.render('default'),
+  splitTerms,
+  ({ text, termId }) =>
+    `<a class="term" data-term="${termId}" aria-haspopup="dialog" href="${termPath(termId)}">${text}</a>`,
+);
+---
+
+<Fragment set:html={html} />

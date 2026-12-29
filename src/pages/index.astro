@@ -1,0 +1,94 @@
+---
+import DealRoute from '@/components/labs/DealRoute.vue';
+import ModuleRoute from '@/components/module/ModuleRoute.vue';
+import Section from '@/components/ui/Section.astro';
+import { caseFacts, caseTotals } from '@/data/case';
+import { moduleList, modulePath } from '@/data/modules';
+import { routeStages } from '@/data/route';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { formatNumber } from '@/lib/format';
+---
+
+<BaseLayout
+  title="Ventas para Forward Deployed Engineers"
+  description="Aprende prospección, RevOps y MEDDPICC desde el puesto de un Forward Deployed Engineer, con un caso completo, simulador y repaso."
+>
+  <section class="themed theme-dark pt-12 pb-16 sm:pt-20 sm:pb-24">
+    <div class="wrap">
+      <h1 class="max-w-4xl">Sigue una venta desde el primer correo hasta producción</h1>
+      <p class="mt-6 max-w-2xl text-xl text-muted">
+        Un Forward Deployed Engineer programa dentro de una venta. Recorre sus siete etapas y mira qué te toca en cada
+        una.
+      </p>
+      <div class="mt-10 md:mt-14">
+        <DealRoute client:load stages={routeStages} />
+      </div>
+    </div>
+  </section>
+
+  <Section
+    theme="light"
+    title="Cinco módulos, en este orden"
+    intro="Cada uno explica los conceptos, los aplica a un caso, te da un laboratorio y termina con un quiz."
+  >
+    <ol class="divide-y divide-line/50 border-y border-line/50">
+      {moduleList.map(({ slug, name, summary }, i) => (
+        <li>
+          <a
+            href={modulePath(slug)}
+            class="group grid gap-2 py-6 md:grid-cols-[4rem_1fr_1.6fr] md:items-baseline md:gap-8"
+          >
+            <span class="hidden font-heading text-4xl font-black text-accent md:block" aria-hidden="true">
+              {i + 1}
+            </span>
+            <span class="font-heading text-2xl font-bold group-hover:text-accent group-hover:underline">{name}</span>
+            <span class="text-lg text-muted">{summary}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </Section>
+
+  <Section theme="dark" title="El caso: Distribuidora Norte">
+    <div class="grid gap-10 lg:grid-cols-2 lg:gap-16">
+      <div class="space-y-4 text-lg text-muted">
+        <p>
+          Una distribuidora ficticia de abarrotes recibe {formatNumber(caseFacts.invoicesPerMonth)} facturas al mes. Su
+          equipo de cuentas por pagar las compara a mano contra los pedidos del ERP: {caseFacts.minutesPerInvoice}{' '}
+          minutos cada una, {formatNumber(caseTotals.hoursPerMonth)} horas al mes.
+        </p>
+        <p>
+          Tú llevas un asistente con IA que propone la conciliación. En cada módulo verás la misma venta desde otro
+          ángulo.
+        </p>
+      </div>
+      <dl class="space-y-4 text-lg">
+        <div>
+          <dt class="font-bold">Mariana, gerente de cuentas por pagar</dt>
+          <dd class="text-muted">Vive el problema todos los días.</dd>
+        </div>
+        <div>
+          <dt class="font-bold">Esteban, director de finanzas</dt>
+          <dd class="text-muted">Aprueba el gasto y pregunta por qué cambiar ahora.</dd>
+        </div>
+        <div>
+          <dt class="font-bold">Paula, líder de TI</dt>
+          <dd class="text-muted">Cuida el ERP y cree que su equipo podría construirlo.</dd>
+        </div>
+      </dl>
+    </div>
+  </Section>
+
+  <Section theme="green" title="¿Prefieres aprender decidiendo?">
+    <p class="max-w-2xl text-xl font-medium">
+      En el simulador llevas esta venta tú. Cada respuesta cambia lo que puedes demostrar y cuánto confían en ti.
+    </p>
+    <a class="btn btn-main mt-8" href="/simulador/">
+      Abrir el simulador
+    </a>
+  </Section>
+
+  <Section theme="dark" title="Tu avance">
+    <ModuleRoute client:visible />
+  </Section>
+</BaseLayout>

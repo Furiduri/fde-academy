@@ -1,0 +1,810 @@
+[
+  {
+    "id": "abm",
+    "term": "ABM (account-based marketing)",
+    "spanish": "Marketing por cuentas",
+    "aliases": ["account-based"],
+    "definition": "Tratar a cada cuenta de alto valor como un mercado propio, con mensajes hechos para ella.",
+    "module": "prospeccion",
+    "sourceIds": ["techtarget-abm"]
+  },
+  {
+    "id": "adoption",
+    "term": "Adoption",
+    "spanish": "Adopción",
+    "aliases": ["adopción"],
+    "definition": "Cuánta gente usa de verdad la solución en su trabajo diario. Un sistema en producción que nadie usa no tiene adopción.",
+    "module": "del-piloto-al-contrato",
+    "sourceIds": ["hubspot-pilot"]
+  },
+  {
+    "id": "ae",
+    "term": "AE (Account Executive)",
+    "spanish": "Ejecutivo de cuenta",
+    "definition": "Conduce la oportunidad calificada hasta el cierre.",
+    "module": "prospeccion",
+    "prompt": "¿Quién cierra la venta cuando otra persona la prospectó?",
+    "sourceIds": ["skok-predictable"]
+  },
+  {
+    "id": "api",
+    "term": "API",
+    "spanish": "Interfaz de programación",
+    "definition": "Forma documentada de que un sistema pida datos o acciones a otro. Si el ERP del cliente tiene API, integrarlo suele ser más simple.",
+    "module": "rol-fde"
+  },
+  {
+    "id": "arpa",
+    "term": "ARPA",
+    "spanish": "Ingreso promedio por cuenta",
+    "definition": "Ingreso recurrente dividido entre el número de cuentas, casi siempre por mes.",
+    "module": "revops",
+    "sourceIds": ["skok-metrics"]
+  },
+  {
+    "id": "privacy-notice",
+    "term": "Aviso de privacidad",
+    "spanish": "Privacy notice",
+    "definition": "Documento con el que una empresa informa qué datos personales recaba y para qué los usa. En México lo regula la ley de protección de datos.",
+    "module": "prospeccion",
+    "sourceIds": ["lfpdppp"]
+  },
+  {
+    "id": "bant",
+    "term": "BANT",
+    "spanish": "Presupuesto, autoridad, necesidad y plazo",
+    "definition": "Marco de calificación breve: Budget, Authority, Need y Timeframe. Se atribuye a IBM.",
+    "module": "prospeccion",
+    "prompt": "¿Qué significan las cuatro letras de BANT?",
+    "sourceIds": ["ibm-bant"]
+  },
+  {
+    "id": "baseline",
+    "term": "Baseline",
+    "spanish": "Línea base",
+    "aliases": ["línea base"],
+    "definition": "Medición de cómo está el proceso antes del cambio. Sin ella no puedes demostrar cuánto mejoró.",
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "bowtie",
+    "term": "Bowtie",
+    "spanish": "Modelo de moño",
+    "definition": "Embudo que no termina en la venta: después del compromiso se abre hacia adopción, impacto y expansión.",
+    "module": "revops",
+    "prompt": "¿Qué agrega el bowtie que el embudo clásico no muestra?",
+    "sourceIds": ["wbd-bowtie"]
+  },
+  {
+    "id": "buyer-persona",
+    "term": "Buyer persona",
+    "spanish": "Perfil de la persona compradora",
+    "definition": "Descripción de la persona que decide o influye dentro de la empresa.",
+    "module": "prospeccion",
+    "prompt": "¿En qué se distingue un buyer persona de un ICP?",
+    "sourceIds": ["close-icp"]
+  },
+  {
+    "id": "cac",
+    "term": "CAC",
+    "spanish": "Costo de adquirir un cliente",
+    "definition": "Gasto de ventas y marketing dividido entre los clientes nuevos del mismo periodo.",
+    "module": "revops",
+    "prompt": "¿Cómo se calcula el CAC?",
+    "sourceIds": ["skok-metrics"]
+  },
+  {
+    "id": "cac-payback",
+    "term": "CAC payback",
+    "spanish": "Recuperación del CAC",
+    "definition": "Meses que tarda el margen de un cliente en pagar lo que costó conseguirlo.",
+    "module": "revops",
+    "prompt": "¿Qué mide el CAC payback?",
+    "sourceIds": ["stripe-payback"]
+  },
+  {
+    "id": "cfo",
+    "term": "CFO (Chief Financial Officer)",
+    "spanish": "Director de finanzas",
+    "aliases": ["director de finanzas"],
+    "definition": "Responsable de las finanzas de la empresa. Suele revisar el caso de negocio antes de aprobar un gasto grande.",
+    "module": "revops"
+  },
+  {
+    "id": "champ",
+    "term": "CHAMP",
+    "spanish": "Retos, autoridad, dinero y prioridad",
+    "definition": "Marco de calificación que pone los retos del cliente antes que el presupuesto.",
+    "module": "prospeccion",
+    "sourceIds": ["trailhead-qualification", "hubspot-qualification"]
+  },
+  {
+    "id": "champion",
+    "term": "Champion",
+    "spanish": "Promotor interno",
+    "definition": "Persona del cliente con poder o influencia, interés propio en tu éxito y que vende por ti cuando no estás.",
+    "module": "meddpicc",
+    "prompt": "¿Qué tres rasgos tiene un champion?",
+    "sourceIds": ["meddicc-champion"]
+  },
+  {
+    "id": "churn",
+    "term": "Churn",
+    "spanish": "Cancelación",
+    "definition": "Clientes o ingreso que se pierden en un periodo.",
+    "module": "revops",
+    "sourceIds": ["skok-metrics"]
+  },
+  {
+    "id": "coach",
+    "term": "Coach",
+    "spanish": "Informante aliado",
+    "definition": "Quiere que ganes y te ayuda, pero no tiene poder ni influencia sobre la decisión.",
+    "module": "meddpicc",
+    "prompt": "¿Qué le falta a un coach para ser champion?",
+    "sourceIds": ["meddicc-champion"]
+  },
+  {
+    "id": "competition",
+    "term": "Competition",
+    "spanish": "Competencia",
+    "definition": "Todo lo que el cliente podría elegir en tu lugar: otro proveedor, construirlo por su cuenta o no hacer nada.",
+    "module": "meddpicc",
+    "sourceIds": ["hubspot-meddpicc"]
+  },
+  {
+    "id": "credit-note",
+    "term": "Credit note",
+    "spanish": "Nota de crédito",
+    "aliases": ["nota de crédito", "notas de crédito"],
+    "definition": "Documento que reduce lo que se debe de una factura, por ejemplo por una devolución. En el caso ficticio es lo que complica la conciliación.",
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "crm",
+    "term": "CRM",
+    "spanish": "Sistema de relación con clientes",
+    "definition": "Sistema donde la empresa registra sus cuentas, contactos y oportunidades de venta. De ahí salen el pipeline y el pronóstico.",
+    "module": "revops"
+  },
+  {
+    "id": "cro",
+    "term": "CRO (Chief Revenue Officer)",
+    "spanish": "Director de ingresos",
+    "aliases": ["director de ingresos"],
+    "definition": "Responsable del ingreso completo de la empresa. RevOps o Sales Ops suelen reportarle.",
+    "module": "revops",
+    "sourceIds": ["techtarget-revops"]
+  },
+  {
+    "id": "customer-success",
+    "term": "Customer Success",
+    "spanish": "Éxito del cliente",
+    "definition": "Equipo que acompaña al cliente después de la venta para que use el producto, obtenga resultados y renueve.",
+    "module": "revops"
+  },
+  {
+    "id": "deal",
+    "term": "Deal",
+    "spanish": "Venta en curso",
+    "definition": "Una oportunidad de venta concreta con un cliente, desde que se abre hasta que se gana o se pierde.",
+    "module": "meddpicc"
+  },
+  {
+    "id": "decision-criteria",
+    "term": "Decision Criteria",
+    "spanish": "Criterios de decisión",
+    "definition": "Requisitos técnicos, de negocio y financieros con los que el cliente compara opciones.",
+    "module": "meddpicc",
+    "sourceIds": ["gitlab", "hubspot-meddpicc"]
+  },
+  {
+    "id": "decision-process",
+    "term": "Decision Process",
+    "spanish": "Proceso de decisión",
+    "definition": "Pasos, personas y fechas con los que el cliente llega a un sí o un no.",
+    "module": "meddpicc",
+    "sourceIds": ["gitlab", "hubspot-meddpicc"]
+  },
+  {
+    "id": "delta",
+    "term": "Delta",
+    "spanish": "FDE en Palantir",
+    "definition": "Nombre interno del Forward Deployed Software Engineer en Palantir.",
+    "module": "rol-fde",
+    "prompt": "En Palantir, ¿qué es un Delta?",
+    "sourceIds": ["palantir-dev-delta"]
+  },
+  {
+    "id": "discovery",
+    "term": "Discovery",
+    "spanish": "Descubrimiento",
+    "definition": "Conversaciones y observación para entender el problema, su costo y cómo decide el cliente antes de proponer.",
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "dkim",
+    "term": "DKIM",
+    "spanish": "Firma digital del correo",
+    "definition": "Firma que permite comprobar que un correo salió de un dominio autorizado y no fue alterado. Gmail pide SPF o DKIM a todo remitente.",
+    "module": "prospeccion",
+    "sourceIds": ["gmail-senders"]
+  },
+  {
+    "id": "dmarc",
+    "term": "DMARC",
+    "spanish": "Política de autenticación de correo",
+    "definition": "Registro que indica qué hacer con correos que fallan SPF o DKIM. Gmail lo exige a quien envía más de 5,000 mensajes al día.",
+    "module": "prospeccion",
+    "prompt": "¿Qué pide Gmail a quien envía más de 5,000 mensajes al día?",
+    "sourceIds": ["gmail-senders"]
+  },
+  {
+    "id": "dpa",
+    "term": "DPA",
+    "spanish": "Contrato de tratamiento de datos",
+    "definition": "Acuerdo que regula cómo un encargado trata datos personales por cuenta del responsable.",
+    "module": "del-piloto-al-contrato",
+    "prompt": "¿Cuándo hace falta un DPA?",
+    "sourceIds": ["dpc-dpa"]
+  },
+  {
+    "id": "echo",
+    "term": "Echo",
+    "spanish": "Deployment Strategist en Palantir",
+    "aliases": ["Deployment Strategist"],
+    "definition": "Perfil que trabaja junto a los Deltas y se enfoca en la operación del cliente. Los dos roles se traslapan mucho.",
+    "module": "rol-fde",
+    "sourceIds": ["palantir-strategist"]
+  },
+  {
+    "id": "economic-buyer",
+    "term": "Economic Buyer",
+    "spanish": "Comprador económico",
+    "aliases": ["comprador económico"],
+    "definition": "Quien da el sí final y puede disponer de los fondos a su criterio.",
+    "module": "meddpicc",
+    "prompt": "¿Qué distingue al Economic Buyer de otras personas con autoridad?",
+    "sourceIds": ["gitlab", "hubspot-meddpicc"]
+  },
+  {
+    "id": "enablement",
+    "term": "Enablement",
+    "spanish": "Habilitación de ventas",
+    "definition": "Capacitación, materiales y herramientas para que el equipo de ventas venda mejor.",
+    "module": "revops"
+  },
+  {
+    "id": "erp",
+    "term": "ERP",
+    "spanish": "Sistema de gestión empresarial",
+    "definition": "Sistema central donde una empresa lleva finanzas, compras, inventario y pedidos. Muchas integraciones de un FDE empiezan aquí.",
+    "module": "rol-fde"
+  },
+  {
+    "id": "evals",
+    "term": "Evals",
+    "spanish": "Evaluaciones",
+    "definition": "Pruebas repetibles que miden la calidad de un sistema con IA sobre casos conocidos.",
+    "module": "rol-fde"
+  },
+  {
+    "id": "expansion",
+    "term": "Expansion",
+    "spanish": "Expansión",
+    "definition": "Ingreso adicional de un cliente que ya tienes: más usuarios, áreas o productos.",
+    "module": "del-piloto-al-contrato",
+    "sourceIds": ["stripe-nrr"]
+  },
+  {
+    "id": "fde",
+    "term": "FDE (Forward Deployed Engineer)",
+    "spanish": "Ingeniero desplegado con el cliente",
+    "definition": "Ingeniero que construye y pone en producción soluciones dentro del entorno del cliente y responde por el resultado.",
+    "module": "rol-fde",
+    "prompt": "¿Por qué responde un FDE que un consultor no?",
+    "sourceIds": ["svpg-fde"]
+  },
+  {
+    "id": "forecast",
+    "term": "Forecast",
+    "spanish": "Pronóstico de ventas",
+    "aliases": ["pronóstico"],
+    "definition": "Estimación de cuánto se venderá en un periodo a partir de las oportunidades abiertas.",
+    "module": "revops"
+  },
+  {
+    "id": "forecast-accuracy",
+    "term": "Forecast accuracy",
+    "spanish": "Precisión del pronóstico",
+    "aliases": ["precisión del pronóstico"],
+    "definition": "100 % menos el error relativo entre lo real y lo pronosticado. No existe si lo real es cero.",
+    "module": "revops",
+    "prompt": "¿Cuándo no sirve la fórmula de forecast accuracy?",
+    "sourceIds": ["netsuite-forecast", "hyndman-forecast"]
+  },
+  {
+    "id": "funnel",
+    "term": "Funnel",
+    "spanish": "Embudo de ventas",
+    "aliases": ["embudo"],
+    "definition": "Las etapas por las que pasa un posible cliente hasta comprar. En cada una quedan menos que en la anterior.",
+    "module": "revops"
+  },
+  {
+    "id": "go-live",
+    "term": "Go-live",
+    "spanish": "Salida a producción",
+    "definition": "Momento en que la solución empieza a usarse con trabajo real, no con pruebas.",
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "gpctba",
+    "term": "GPCTBA/C&I",
+    "spanish": "Metas, planes, retos, plazo, presupuesto y autoridad",
+    "definition": "Marco de HubSpot que agrega las consecuencias de no actuar y las implicaciones de lograrlo.",
+    "module": "prospeccion",
+    "sourceIds": ["hubspot-gpct"]
+  },
+  {
+    "id": "gross-margin",
+    "term": "Gross margin",
+    "spanish": "Margen bruto",
+    "aliases": ["margen bruto"],
+    "definition": "Parte del ingreso que queda después de pagar lo que cuesta entregar el servicio, como porcentaje.",
+    "module": "revops"
+  },
+  {
+    "id": "grr",
+    "term": "GRR",
+    "spanish": "Retención bruta de ingresos",
+    "definition": "Ingreso que conservas de tus clientes sin contar expansión. Nunca pasa de 100 %.",
+    "module": "revops",
+    "prompt": "¿Por qué el GRR no puede pasar de 100 %?",
+    "sourceIds": ["stripe-nrr"]
+  },
+  {
+    "id": "handoff",
+    "term": "Handoff",
+    "spanish": "Traspaso",
+    "aliases": ["traspaso"],
+    "definition": "Momento en que un equipo entrega un cliente o un proyecto a otro. Si el contexto no se escribe, se pierde ahí.",
+    "module": "revops"
+  },
+  {
+    "id": "icp",
+    "term": "ICP (Ideal Customer Profile)",
+    "spanish": "Perfil de cliente ideal",
+    "aliases": ["perfil de cliente ideal"],
+    "definition": "Descripción de la empresa a la que mejor le sirve lo que vendes.",
+    "module": "prospeccion",
+    "prompt": "¿Un ICP describe a una persona o a una empresa?",
+    "sourceIds": ["close-icp"]
+  },
+  {
+    "id": "identify-pain",
+    "term": "Identify Pain",
+    "spanish": "Identificar el dolor",
+    "definition": "Encontrar el problema que el cliente quiere resolver, a quién afecta y qué pasa si no se resuelve.",
+    "module": "meddpicc",
+    "sourceIds": ["gitlab", "hubspot-meddpicc"]
+  },
+  {
+    "id": "inbound",
+    "term": "Inbound",
+    "spanish": "Prospección entrante",
+    "definition": "El cliente se acerca primero.",
+    "module": "prospeccion",
+    "sourceIds": ["salesforce-inbound"]
+  },
+  {
+    "id": "land-expand",
+    "term": "Land and expand",
+    "spanish": "Entrar y crecer",
+    "definition": "Empezar con un contrato pequeño y crecer dentro de la cuenta cuando el valor queda demostrado.",
+    "module": "del-piloto-al-contrato",
+    "prompt": "¿Qué tiene que pasar entre «land» y «expand»?",
+    "sourceIds": ["hubspot-land"]
+  },
+  {
+    "id": "lead",
+    "term": "Lead",
+    "spanish": "Contacto por calificar",
+    "definition": "Persona o empresa que podría comprar, pero que nadie ha calificado todavía.",
+    "module": "prospeccion"
+  },
+  {
+    "id": "ltv",
+    "term": "LTV",
+    "spanish": "Valor de vida del cliente",
+    "definition": "Margen que deja un cliente durante el tiempo que se queda. La versión simple es ARPA × margen ÷ churn.",
+    "module": "revops",
+    "sourceIds": ["skok-metrics"]
+  },
+  {
+    "id": "map",
+    "term": "MAP (mutual action plan)",
+    "spanish": "Plan de acción mutuo",
+    "aliases": ["plan de acción mutuo"],
+    "definition": "Documento compartido con objetivo, responsables, fechas y entregables de ambos lados hasta la firma.",
+    "module": "del-piloto-al-contrato",
+    "prompt": "¿A qué fecha debe anclarse un mutual action plan?",
+    "sourceIds": ["salesforce-map"]
+  },
+  {
+    "id": "meddic",
+    "term": "MEDDIC",
+    "spanish": "Marco de calificación",
+    "definition": "Metrics, Economic Buyer, Decision Criteria, Decision Process, Identify Pain y Champion. Surgió en el equipo de ventas de PTC en los 90.",
+    "module": "meddpicc",
+    "prompt": "¿Qué letras agrega MEDDPICC a MEDDIC?",
+    "sourceIds": ["court-meddpicc"]
+  },
+  {
+    "id": "meddicc",
+    "term": "MEDDICC",
+    "spanish": "MEDDIC con competencia",
+    "definition": "MEDDIC más Competition. También es el nombre de una empresa que enseña el marco.",
+    "module": "meddpicc",
+    "sourceIds": ["meddicc-method"]
+  },
+  {
+    "id": "meddpicc",
+    "term": "MEDDPICC",
+    "spanish": "Marco de calificación de ocho letras",
+    "definition": "MEDDIC más Paper Process y Competition. Revisa ocho puntos de una venta compleja y pide evidencia de cada uno.",
+    "module": "meddpicc",
+    "sourceIds": ["hubspot-meddpicc"]
+  },
+  {
+    "id": "meddppicc",
+    "term": "MEDDPPICC",
+    "spanish": "MEDDPICC con socios",
+    "definition": "Variante que usa GitLab: agrega una P de Partner, el socio que participa en la venta.",
+    "module": "meddpicc",
+    "sourceIds": ["gitlab"]
+  },
+  {
+    "id": "metrics",
+    "term": "Metrics",
+    "spanish": "Métricas",
+    "definition": "El resultado que el cliente espera, medido en números que él mismo reconoce.",
+    "module": "meddpicc",
+    "sourceIds": ["gitlab", "hubspot-meddpicc"]
+  },
+  {
+    "id": "msa",
+    "term": "MSA",
+    "spanish": "Contrato marco",
+    "definition": "Fija las reglas generales de la relación entre dos empresas.",
+    "module": "del-piloto-al-contrato",
+    "prompt": "¿Qué va en el MSA y qué en el SOW?",
+    "sourceIds": ["ironclad-msa"]
+  },
+  {
+    "id": "nrr",
+    "term": "NRR",
+    "spanish": "Retención neta de ingresos",
+    "definition": "Ingreso de tus clientes de hace un periodo, menos bajas y reducciones, más expansión, entre el ingreso inicial.",
+    "module": "revops",
+    "prompt": "¿Qué significa un NRR mayor a 100 %?",
+    "sourceIds": ["stripe-nrr"]
+  },
+  {
+    "id": "outbound",
+    "term": "Outbound",
+    "spanish": "Prospección saliente",
+    "definition": "El vendedor inicia la conversación.",
+    "module": "prospeccion",
+    "sourceIds": ["salesforce-inbound"]
+  },
+  {
+    "id": "paper-process",
+    "term": "Paper Process",
+    "spanish": "Proceso de papeleo",
+    "definition": "Pasos entre la decisión y la firma: legal, seguridad, compras y orden de compra.",
+    "module": "meddpicc",
+    "prompt": "Ya te dijeron que sí. ¿Qué letra de MEDDPICC sigue viva?",
+    "sourceIds": ["gitlab", "hubspot-meddpicc"]
+  },
+  {
+    "id": "pilot",
+    "term": "Pilot",
+    "spanish": "Piloto",
+    "aliases": ["piloto"],
+    "definition": "Prueba con usuarios y trabajo reales, por tiempo limitado y con criterios de éxito acordados antes de empezar.",
+    "module": "del-piloto-al-contrato",
+    "sourceIds": ["hubspot-pilot"]
+  },
+  {
+    "id": "pipeline",
+    "term": "Pipeline",
+    "spanish": "Oportunidades abiertas",
+    "definition": "Conjunto de ventas en curso y su valor.",
+    "module": "revops"
+  },
+  {
+    "id": "coverage",
+    "term": "Pipeline coverage",
+    "spanish": "Cobertura de pipeline",
+    "aliases": ["cobertura"],
+    "definition": "Pipeline dividido entre la meta. Con un win rate de 25 % hace falta al menos 4x.",
+    "module": "revops",
+    "prompt": "Con un win rate de 25 %, ¿cuánta cobertura necesitas?",
+    "sourceIds": ["outreach-coverage"]
+  },
+  {
+    "id": "velocity",
+    "term": "Pipeline velocity",
+    "spanish": "Velocidad del pipeline",
+    "aliases": ["velocidad del pipeline"],
+    "definition": "Ingreso diario que genera el pipeline: oportunidades × ticket × win rate ÷ días de ciclo.",
+    "module": "revops",
+    "prompt": "¿Qué cuatro palancas mueven la velocidad del pipeline?",
+    "sourceIds": ["outreach-velocity"]
+  },
+  {
+    "id": "plg",
+    "term": "PLG (product-led growth)",
+    "spanish": "Crecimiento guiado por el producto",
+    "aliases": ["product-led"],
+    "definition": "El propio producto atrae, convierte y retiene.",
+    "module": "prospeccion",
+    "sourceIds": ["pendo-plg"]
+  },
+  {
+    "id": "poc",
+    "term": "POC (proof of concept)",
+    "spanish": "Prueba de concepto",
+    "definition": "Experimento que valida valor, datos, viabilidad técnica y riesgos antes de invertir más.",
+    "module": "del-piloto-al-contrato",
+    "prompt": "¿Qué pregunta responde un POC y cuál un piloto?",
+    "sourceIds": ["aws-poc"]
+  },
+  {
+    "id": "presales",
+    "term": "Presales",
+    "spanish": "Preventa",
+    "aliases": ["preventa"],
+    "definition": "Trabajo técnico que se hace antes de la firma: demostraciones, pruebas y respuestas a dudas del cliente.",
+    "module": "rol-fde"
+  },
+  {
+    "id": "product-manager",
+    "term": "Product Manager",
+    "spanish": "Responsable de producto",
+    "aliases": ["equipo de producto"],
+    "definition": "Decide qué se construye en el producto para todos los clientes, y en qué orden. El FDE le lleva lo que ve repetirse en campo.",
+    "module": "rol-fde"
+  },
+  {
+    "id": "ptc",
+    "term": "PTC",
+    "spanish": "Empresa donde surgió MEDDIC",
+    "definition": "Empresa estadounidense de software para diseño industrial. Su equipo de ventas desarrolló en los años 90 las prácticas que dieron origen a MEDDIC.",
+    "module": "meddpicc",
+    "sourceIds": ["court-meddpicc"]
+  },
+  {
+    "id": "purchase-order",
+    "term": "Purchase order",
+    "spanish": "Orden de compra",
+    "aliases": ["orden de compra"],
+    "definition": "Documento con el que el cliente autoriza formalmente la compra. Sin ella, muchas empresas no pueden pagar.",
+    "module": "meddpicc"
+  },
+  {
+    "id": "qualification",
+    "term": "Qualification",
+    "spanish": "Calificación",
+    "aliases": ["calificar"],
+    "definition": "Decidir si vale la pena seguir con una oportunidad, según su problema, su capacidad de compra y su momento.",
+    "module": "prospeccion"
+  },
+  {
+    "id": "quota",
+    "term": "Quota",
+    "spanish": "Cuota de ventas",
+    "aliases": ["cuota"],
+    "definition": "Meta de venta que se asigna a una persona o a un equipo para un periodo.",
+    "module": "revops"
+  },
+  {
+    "id": "reconciliation",
+    "term": "Reconciliation",
+    "spanish": "Conciliación",
+    "aliases": ["conciliación", "conciliar"],
+    "definition": "Comparar dos registros, como facturas y pedidos, para encontrar y explicar las diferencias.",
+    "module": "del-piloto-al-contrato"
+  },
+  {
+    "id": "referral",
+    "term": "Referral",
+    "spanish": "Referido",
+    "aliases": ["referido"],
+    "definition": "Cliente potencial que llega presentado por alguien que ya confía en ti.",
+    "module": "prospeccion"
+  },
+  {
+    "id": "revops",
+    "term": "RevOps (Revenue Operations)",
+    "spanish": "Operaciones de ingresos",
+    "definition": "Función que alinea procesos, datos y herramientas de marketing, ventas y servicio alrededor del ingreso.",
+    "module": "revops",
+    "prompt": "¿Qué equipos abarca RevOps que Sales Ops no?",
+    "sourceIds": ["techtarget-revops", "forrester-revops"]
+  },
+  {
+    "id": "rgpd",
+    "term": "RGPD",
+    "spanish": "Reglamento europeo de protección de datos",
+    "aliases": ["GDPR"],
+    "definition": "Regula cómo se tratan los datos personales en la Unión Europea. En inglés, GDPR. Su artículo 28 pide un contrato con el encargado.",
+    "module": "del-piloto-al-contrato",
+    "sourceIds": ["dpc-dpa"]
+  },
+  {
+    "id": "roi",
+    "term": "ROI",
+    "spanish": "Retorno de la inversión",
+    "definition": "Beneficios menos costos, entre los costos. Un ROI de 50 % significa que recuperaste lo invertido y la mitad más.",
+    "module": "del-piloto-al-contrato",
+    "sourceIds": ["forrester-tei"]
+  },
+  {
+    "id": "saas",
+    "term": "SaaS",
+    "spanish": "Software como servicio",
+    "definition": "Software que se usa por internet y se paga por suscripción. Por eso importan tanto la retención y el churn.",
+    "module": "revops"
+  },
+  {
+    "id": "sales-cycle",
+    "term": "Sales cycle",
+    "spanish": "Ciclo de venta",
+    "aliases": ["ciclo de venta"],
+    "definition": "Días que pasan desde que se abre una oportunidad hasta que se cierra.",
+    "module": "revops",
+    "sourceIds": ["outreach-velocity"]
+  },
+  {
+    "id": "sales-engineer",
+    "term": "Sales Engineer",
+    "spanish": "Ingeniero de ventas",
+    "definition": "Demuestra el producto y resuelve dudas técnicas para ayudar a cerrar la venta.",
+    "module": "rol-fde"
+  },
+  {
+    "id": "sales-ops",
+    "term": "Sales Ops",
+    "spanish": "Operaciones de ventas",
+    "definition": "Función que hace más eficiente al equipo de ventas: territorios, pronóstico, compensación y herramientas.",
+    "module": "revops",
+    "sourceIds": ["techtarget-revops", "hbr-sales-ops"]
+  },
+  {
+    "id": "sdr",
+    "term": "SDR / BDR",
+    "spanish": "Representante de desarrollo de ventas",
+    "definition": "Prospecta y califica; después entrega la oportunidad a quien cierra. Cada empresa usa las siglas a su manera.",
+    "module": "prospeccion",
+    "sourceIds": ["skok-predictable"]
+  },
+  {
+    "id": "sec",
+    "term": "SEC",
+    "spanish": "Regulador bursátil de Estados Unidos",
+    "definition": "Autoridad a la que las empresas que cotizan en bolsa entregan sus informes financieros. Por eso sirven para comprobar cifras de ventas.",
+    "module": "meddpicc"
+  },
+  {
+    "id": "sequence",
+    "term": "Sequence",
+    "spanish": "Secuencia de correos",
+    "aliases": ["secuencia"],
+    "definition": "Serie planeada de mensajes a la misma persona, que se detiene cuando contesta.",
+    "module": "prospeccion",
+    "sourceIds": ["hunter"]
+  },
+  {
+    "id": "soc2",
+    "term": "SOC 2",
+    "spanish": "Informe de controles de seguridad",
+    "definition": "Informe de un contador público sobre los controles de un proveedor. El tipo 1 mira un momento; el tipo 2, un periodo.",
+    "module": "del-piloto-al-contrato",
+    "prompt": "¿En qué se distingue un SOC 2 tipo 1 de uno tipo 2?",
+    "sourceIds": ["techtarget-soc2"]
+  },
+  {
+    "id": "solutions-architect",
+    "term": "Solutions Architect",
+    "spanish": "Arquitecto de soluciones",
+    "definition": "Asesora al cliente sobre cómo diseñar la solución. Por lo general recomienda más de lo que programa.",
+    "module": "rol-fde"
+  },
+  {
+    "id": "sow",
+    "term": "SOW",
+    "spanish": "Alcance del trabajo",
+    "definition": "Describe un proyecto concreto: qué se entrega, cuándo y por cuánto.",
+    "module": "del-piloto-al-contrato",
+    "sourceIds": ["ironclad-msa"]
+  },
+  {
+    "id": "spf",
+    "term": "SPF",
+    "spanish": "Servidores autorizados para enviar",
+    "definition": "Registro del dominio que dice qué servidores pueden enviar correo en su nombre. Gmail pide SPF o DKIM a todo remitente.",
+    "module": "prospeccion",
+    "sourceIds": ["gmail-senders"]
+  },
+  {
+    "id": "spiced",
+    "term": "SPICED",
+    "spanish": "Situación, dolor, impacto, evento crítico y decisión",
+    "definition": "Marco de Winning by Design. «CE» es una sola pieza: Critical Event.",
+    "module": "prospeccion",
+    "prompt": "¿Qué significa «CE» en SPICED?",
+    "sourceIds": ["wbd-spiced"]
+  },
+  {
+    "id": "spin",
+    "term": "SPIN",
+    "spanish": "Situación, problema, implicación y beneficio",
+    "definition": "Orden de preguntas de Neil Rackham: de los hechos al problema, sus consecuencias y el valor de resolverlo.",
+    "module": "prospeccion",
+    "prompt": "¿Cuáles son los cuatro tipos de pregunta de SPIN?",
+    "sourceIds": ["routledge-spin"]
+  },
+  {
+    "id": "svpg",
+    "term": "SVPG (Silicon Valley Product Group)",
+    "spanish": "Firma de Marty Cagan",
+    "definition": "Firma de asesoría en gestión de producto fundada por Marty Cagan. Este sitio la cita para explicar en qué se distingue un FDE.",
+    "module": "rol-fde",
+    "sourceIds": ["svpg-fde"]
+  },
+  {
+    "id": "tei",
+    "term": "TEI (Total Economic Impact)",
+    "spanish": "Impacto económico total",
+    "definition": "Método de Forrester para evaluar una inversión: además del ROI, considera valor presente, tiempo de recuperación y riesgo.",
+    "module": "del-piloto-al-contrato",
+    "sourceIds": ["forrester-tei"]
+  },
+  {
+    "id": "territory",
+    "term": "Territory",
+    "spanish": "Territorio de ventas",
+    "aliases": ["territorio"],
+    "definition": "Grupo de cuentas, zona o industria que se asigna a un vendedor.",
+    "module": "revops"
+  },
+  {
+    "id": "ticket",
+    "term": "Ticket promedio",
+    "spanish": "Average deal size",
+    "definition": "Valor medio de una venta: el ingreso ganado entre el número de ventas.",
+    "module": "revops"
+  },
+  {
+    "id": "trigger",
+    "term": "Trigger event",
+    "spanish": "Evento detonante",
+    "aliases": ["evento detonante"],
+    "definition": "Cambio en una empresa que vuelve urgente un problema: un nuevo directivo, financiamiento, una fusión o una regulación.",
+    "module": "prospeccion",
+    "prompt": "Da tres ejemplos de trigger event.",
+    "sourceIds": ["hubspot-triggers"]
+  },
+  {
+    "id": "win-rate",
+    "term": "Win rate",
+    "spanish": "Tasa de cierre",
+    "aliases": ["tasa de cierre"],
+    "definition": "Proporción de oportunidades ganadas. Hay que aclarar si se divide entre las creadas o entre las cerradas.",
+    "module": "revops",
+    "prompt": "¿Qué debes preguntar antes de comparar dos win rates?",
+    "sourceIds": ["outreach-velocity"]
+  }
+]

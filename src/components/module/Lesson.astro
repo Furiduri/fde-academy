@@ -1,0 +1,33 @@
+---
+import TermLinks from '@/components/ui/TermLinks.astro';
+import { modules, type ModuleSlug } from '@/data/modules';
+
+interface Props {
+  in: ModuleSlug;
+  id: string;
+}
+
+const { in: slug, id } = Astro.props;
+const lesson = modules[slug].lessons.find((item) => item.id === id);
+if (!lesson) throw new Error(`${slug} has no lesson "${id}"`);
+---
+
+<article id={id} class="border-t border-line/50 pt-8 first:border-t-0 first:pt-0">
+  <h3>{lesson.title}</h3>
+  <div class="mt-4 max-w-[68ch] space-y-4 text-lg [&_:is(ul,ol)]:space-y-2 [&_:is(ul,ol)]:pl-6 [&_ol]:list-decimal [&_ul]:list-disc">
+    <TermLinks>
+      <slot />
+    </TermLinks>
+  </div>
+  <slot name="wide" />
+  {Astro.slots.has('why') && (
+    <div class="mt-6 max-w-[68ch] border-l-4 border-brand-base pl-5">
+      <p class="font-heading font-bold">Por qué te importa como FDE</p>
+      <div class="mt-1 text-muted">
+        <TermLinks>
+          <slot name="why" />
+        </TermLinks>
+      </div>
+    </div>
+  )}
+</article>

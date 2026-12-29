@@ -1,0 +1,25 @@
+{
+  "scores": ["No sé", "Indicio", "Confirmado", "Demostrado"],
+  "statuses": {
+    "unsupported": {
+      "tone": "bad",
+      "title": "Todavía no cuenta",
+      "why": "Pusiste un puntaje sin escribir cómo lo sabes. Sin evidencia es una opinión, y en la tarjeta vale cero."
+    },
+    "hint": {
+      "tone": "partial",
+      "title": "Es un indicio",
+      "why": "Tienes una pista, no una confirmación. El siguiente paso es preguntarlo directamente."
+    },
+    "confirmed": {
+      "tone": "partial",
+      "title": "Te lo confirmaron",
+      "why": "Alguien del cliente te lo dijo. Falta un hecho que lo pruebe sin que tú lo cuentes."
+    },
+    "proven": {
+      "tone": "good",
+      "title": "Está demostrado",
+      "why": "Tienes un hecho verificable. Revísalo si cambia la gente o la fecha: la evidencia también caduca."
+    }
+  }
+}

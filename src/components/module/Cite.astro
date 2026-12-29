@@ -1,0 +1,31 @@
+---
+// Numbered reference to the source list at the end of a module page. Vendor
+// data is labelled right here, next to the claim it supports.
+import { modules, type ModuleSlug } from '@/data/modules';
+import { getSource, type SourceId } from '@/data/sources';
+
+interface Props {
+  in: ModuleSlug;
+  ids: SourceId[];
+}
+
+const { in: slug, ids } = Astro.props;
+const refs = ids.map((id) => {
+  const position = modules[slug].sourceIds.indexOf(id);
+  if (position < 0) throw new Error(`${slug} cites "${id}" but does not list it in modules.ts`);
+  return { id, number: position + 1, source: getSource(id) };
+});
+---
+
+<sup class="whitespace-nowrap text-sm">
+  {refs.map(({ id, number, source }) => (
+    <a
+      href={`#fuente-${id}`}
+      class="ml-0.5 px-0.5 font-semibold text-accent underline underline-offset-2"
+      aria-label={`Fuente ${number}: ${source.publisher}${source.trust === 'vendor' ? ', dato de proveedor' : ''}`}
+    >
+      {number}
+      {source.trust === 'vendor' && ' (proveedor)'}
+    </a>
+  ))}
+</sup>

@@ -1,0 +1,22 @@
+---
+import { getSource, KIND_LABELS, type SourceId } from '@/data/sources';
+import TrustTag from './TrustTag.astro';
+
+interface Props {
+  id: SourceId;
+}
+
+const source = getSource(Astro.props.id);
+---
+
+<div>
+  <a class="link" href={source.url} rel="noopener">
+    {source.title}
+  </a>
+  <p class="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
+    <span>{source.publisher}</span>
+    <TrustTag trust={source.trust} />
+    <span>{KIND_LABELS[source.kind]}</span>
+  </p>
+  {source.note && <p class="mt-1 text-muted">{source.note}</p>}
+</div>

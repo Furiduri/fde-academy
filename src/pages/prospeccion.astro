@@ -1,0 +1,225 @@
+---
+import FunnelPlanner from '@/components/labs/FunnelPlanner.vue';
+import IcpRanker from '@/components/labs/IcpRanker.vue';
+import Cite from '@/components/module/Cite.astro';
+import Lesson from '@/components/module/Lesson.astro';
+import TableScroll from '@/components/ui/TableScroll.astro';
+import { funnelLab, icpLab } from '@/data/labs';
+import ModuleLayout from '@/layouts/ModuleLayout.astro';
+
+const slug = 'prospeccion';
+---
+
+<ModuleLayout
+  slug={slug}
+  caseTitle="Así llegó el primer correo a Distribuidora Norte"
+  labTitle="Laboratorio: elige y calcula"
+  labIntro="Primero decide a qué cuentas dedicarles tiempo. Después calcula cuánto esfuerzo pide tu meta."
+>
+  <Lesson in={slug} id="icp">
+    <p>
+      El <strong>ICP</strong> describe a la empresa a la que mejor le sirves. El <strong>buyer persona</strong>, a quien
+      decide o influye dentro de ella
+      <Cite in={slug} ids={['close-icp']} />. Van en ese orden: la persona correcta en la empresa equivocada no compra.
+    </p>
+    <p>Un ICP útil se puede comprobar desde fuera y deja a alguien fuera.</p>
+    <ul>
+      <li>
+        <strong>Vago:</strong> empresas medianas que quieren innovar.
+      </li>
+      <li>
+        <strong>Útil:</strong> distribuidoras con más de 2,000 facturas al mes, un ERP con API y un equipo que concilia
+        a mano.
+      </li>
+    </ul>
+    <p slot="why">Tú sabes qué condiciones técnicas hacen viable un despliegue. Sin ti, el ICP las ignora.</p>
+  </Lesson>
+
+  <Lesson in={slug} id="metodos">
+    <ul>
+      <li>
+        <strong>Inbound:</strong> el cliente llega a ti. <strong>Outbound:</strong> tú inicias. Los referidos suelen
+        contarse como inbound
+        <Cite in={slug} ids={['salesforce-inbound']} />.
+      </li>
+      <li>
+        <strong>Product-led:</strong> el producto mismo atrae y convierte
+        <Cite in={slug} ids={['pendo-plg']} />.
+      </li>
+      <li>
+        <strong>Account-based:</strong> cada cuenta de alto valor recibe un trato propio
+        <Cite in={slug} ids={['techtarget-abm']} />.
+      </li>
+      <li>
+        <strong>Referidos:</strong> alguien que ya confía en ti te presenta.
+      </li>
+    </ul>
+    <p>
+      Se combinan. Para ventas grandes, que son las que justifican un FDE, lo habitual es outbound con enfoque por
+      cuenta, apoyado en referidos. Es criterio nuestro, no una regla.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="roles">
+    <p>
+      <em>Predictable Revenue</em> popularizó separar cuatro funciones: calificar lo que entra, prospectar hacia fuera,
+      cerrar y cuidar al cliente
+      <Cite in={slug} ids={['skok-predictable']} />. Hoy esos puestos suelen llamarse SDR o BDR, Account Executive y
+      Customer Success.
+    </p>
+    <p>
+      Su técnica de correo, <em>Cold Calling 2.0</em>, no vende en el primer mensaje: pide a un directivo que indique
+      con quién hablar. El 8 a 10 % de respuesta que reporta es histórico, no una meta para hoy.
+    </p>
+    <p slot="why">Cada traspaso pierde contexto. Pide las notas de discovery antes de tu primera reunión técnica.</p>
+  </Lesson>
+
+  <Lesson in={slug} id="senales">
+    <p>
+      Un <strong>trigger event</strong> es un cambio que vuelve urgente un problema: un directivo nuevo, financiamiento,
+      una fusión, expansión, una regulación, contrataciones o despidos
+      <Cite in={slug} ids={['hubspot-triggers']} />.
+    </p>
+    <p>
+      El encaje dice si <em>deberían</em> comprarte. El evento dice si podrían hacerlo <em>ahora</em>.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="calificar">
+    <p>Calificar es decidir si vale la pena seguir. Hay varios marcos; ninguno sustituye la conversación.</p>
+    <TableScroll slot="wide" label="Marcos de calificación">
+      <table class="prose-table mt-6">
+        <thead>
+          <tr>
+            <th scope="col">Marco</th>
+            <th scope="col">Qué revisa</th>
+            <th scope="col">Cuándo te sirve</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">BANT</th>
+            <td>
+              Presupuesto, autoridad, necesidad y plazo
+              <Cite in={slug} ids={['ibm-bant']} />
+            </td>
+            <td>Ventas simples, filtro rápido</td>
+          </tr>
+          <tr>
+            <th scope="row">CHAMP</th>
+            <td>
+              Retos, autoridad, dinero y prioridad
+              <Cite in={slug} ids={['trailhead-qualification', 'hubspot-qualification']} />
+            </td>
+            <td>Cuando quieres empezar por el problema</td>
+          </tr>
+          <tr>
+            <th scope="row">GPCTBA/C&I</th>
+            <td>
+              Metas, planes, retos, plazo, presupuesto, autoridad, consecuencias e implicaciones
+              <Cite in={slug} ids={['hubspot-gpct']} />
+            </td>
+            <td>Venta consultiva con varias reuniones</td>
+          </tr>
+          <tr>
+            <th scope="row">SPICED</th>
+            <td>
+              Situación, dolor, impacto, evento crítico y decisión
+              <Cite in={slug} ids={['wbd-spiced']} />
+            </td>
+            <td>Suscripciones, también después de la firma</td>
+          </tr>
+          <tr>
+            <th scope="row">SPIN</th>
+            <td>
+              Preguntas de situación, problema, implicación y beneficio
+              <Cite in={slug} ids={['routledge-spin']} />
+            </td>
+            <td>Para guiar la conversación, más que para calificar</td>
+          </tr>
+          <tr>
+            <th scope="row">
+              <a class="link" href="/meddpicc/">
+                MEDDPICC
+              </a>
+            </th>
+            <td>Ocho puntos de una venta compleja</td>
+            <td>Contratos grandes con varios decisores</td>
+          </tr>
+        </tbody>
+      </table>
+    </TableScroll>
+    <Fragment slot="why">
+      Estas preguntas, adaptadas del manual de GitLab
+      <Cite in={slug} ids={['gitlab']} />, funcionan con cualquier marco: ¿qué pasa si no lo resuelven antes de cierta
+      fecha?, ¿quién lo sufre y a quién le toca arreglarlo?, ¿ya compraron algo de este tamaño?
+    </Fragment>
+  </Lesson>
+
+  <Lesson in={slug} id="benchmarks">
+    <p>
+      Dos informes de 2025 parecen contradecirse. Belkins reporta 0.45 % de respuesta sobre 7.5 millones de correos
+      <Cite in={slug} ids={['belkins']} />. Hunter, 4.5 % sobre 31 millones
+      <Cite in={slug} ids={['hunter']} />. ¿Diez veces mejor?
+    </p>
+    <p>
+      No. Belkins divide respuestas únicas entre correos enviados. Hunter las mide por secuencia, que puede tener varios
+      correos a la misma persona. Son denominadores distintos, y las dos empresas venden prospección.
+    </p>
+    <p>
+      Hunter también reporta que tres mensajes obtienen más respuesta que uno (6.8 % contra 3.3 %) y que los grupos de
+      21 a 50 destinatarios superan a los de más de 500 (6.2 % contra 2.4 %). Es una pista a favor de listas pequeñas y
+      bien elegidas, no una ley.
+    </p>
+    <p slot="why">
+      Revisar el denominador es un reflejo de ingeniería. Llévalo a las reuniones de ventas: vas a encontrar errores.
+    </p>
+  </Lesson>
+
+  <Lesson in={slug} id="reglas">
+    <p>
+      <strong>Correo.</strong> Gmail pide SPF o DKIM a todos. Si envías más de 5,000 mensajes al día a cuentas
+      personales, exige SPF, DKIM, DMARC y baja en un clic para marketing. La tasa de spam debe quedar debajo de 0.30 %,
+      e idealmente de 0.10 %<Cite in={slug} ids={['gmail-senders']} />. Yahoo pide menos de 0.3 % y atender las bajas en
+      dos días
+      <Cite in={slug} ids={['yahoo-senders']} />.
+    </p>
+    <p>
+      <strong>Datos personales en México.</strong> La ley vigente se publicó el 20 de marzo de 2025 y la autoridad es la
+      Secretaría Anticorrupción y Buen Gobierno. Admite el consentimiento tácito como regla general si diste a conocer
+      tu aviso de privacidad, también cuando los datos vienen de un tercero, y reconoce el derecho a oponerse
+      <Cite in={slug} ids={['lfpdppp']} />.
+    </p>
+    <p>
+      No des por hecho que un perfil de LinkedIn o una lista extraída de internet cuenta como fuente de acceso público.
+      Esto es información general, no asesoría legal.
+    </p>
+  </Lesson>
+
+  <Fragment slot="case">
+    <p>
+      <strong>La señal.</strong> Distribuidora Norte publicó dos vacantes de analista de cuentas por pagar y estrenó
+      director de finanzas.
+    </p>
+    <p>
+      <strong>La hipótesis.</strong> Están contratando para tapar un proceso manual que ya no aguanta.
+    </p>
+    <p>
+      <strong>El mensaje.</strong> Cuatro líneas, sin mencionar la palabra «plataforma»:
+    </p>
+  </Fragment>
+  <blockquote slot="case-wide" class="panel mt-6 max-w-2xl space-y-3 text-lg">
+    <p>Hola, Mariana:</p>
+    <p>
+      Vi que buscan dos analistas para cuentas por pagar. En distribuidoras con varios almacenes, lo que más tarda suele
+      ser conciliar notas de crédito contra pedidos.
+    </p>
+    <p>¿Les pasa también, o el cuello de botella está en otra parte?</p>
+  </blockquote>
+
+  {/* Grid gap, not margins: islands are display: contents and ignore them. */}
+  <div slot="lab" class="grid grid-cols-[minmax(0,1fr)] gap-8">
+    <IcpRanker client:visible lab={icpLab} />
+    <FunnelPlanner client:visible lab={funnelLab} />
+  </div>
+</ModuleLayout>

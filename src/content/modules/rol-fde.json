@@ -1,0 +1,84 @@
+{
+  "slug": "rol-fde",
+  "name": "El rol",
+  "headline": "Qué hace un Forward Deployed Engineer",
+  "summary": "Escribe código de producción, pero su medida es otra: que el cliente cambie su forma de trabajar y el resultado se note.",
+  "outcomes": [
+    "Explicar el rol sin confundirlo con consultoría ni con preventa.",
+    "Ubicar en qué momento de la venta entra un FDE.",
+    "Reconocer una vacante FDE que en realidad es otra cosa."
+  ],
+  "lessons": [
+    {
+      "id": "origen",
+      "title": "De dónde viene el rol"
+    },
+    {
+      "id": "diferencias",
+      "title": "En qué se distingue de otros puestos"
+    },
+    {
+      "id": "ciclo",
+      "title": "Dónde entra en el ciclo de venta"
+    },
+    {
+      "id": "exito",
+      "title": "Cómo se mide que hizo bien su trabajo"
+    },
+    {
+      "id": "limites",
+      "title": "El riesgo de volverse consultora"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "I work with your team to get this running in production, not just to advise.",
+      "es": "Trabajo con tu equipo para ponerlo en producción, no solo para asesorar."
+    },
+    {
+      "en": "Could you walk me through how you do this today?",
+      "es": "¿Me muestras paso a paso cómo lo hacen hoy?"
+    },
+    {
+      "en": "What would make this a success for you?",
+      "es": "¿Qué tendría que pasar para que lo consideres un éxito?"
+    },
+    {
+      "en": "Let me check that and get back to you by Thursday.",
+      "es": "Déjame revisarlo y te respondo a más tardar el jueves."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Construir todo lo que pide el cliente, tal como lo pide.",
+      "better": "Buscar el problema detrás de la petición y proponer lo más pequeño que lo resuelva."
+    },
+    {
+      "wrong": "Dejar el código funcionando y pasar al siguiente cliente.",
+      "better": "Medir si la gente lo usa. Sin adopción no hubo entrega."
+    },
+    {
+      "wrong": "Guardar para ti lo que aprendes en campo.",
+      "better": "Llevarlo al equipo de producto: lo que se repite en tres clientes debería ser parte del producto."
+    }
+  ],
+  "practice": {
+    "title": "Lee tres vacantes con ojos de FDE",
+    "steps": [
+      "Busca tres vacantes con el título Forward Deployed Engineer.",
+      "Marca cada responsabilidad como construir, vender, implementar o asesorar.",
+      "Si construir no llega a la mitad, escribe qué puesto describe en realidad.",
+      "Prepara dos preguntas para la entrevista que aclaren la duda."
+    ]
+  },
+  "sourceIds": [
+    "palantir-dev-delta",
+    "palantir-strategist",
+    "pragmatic-fde",
+    "svpg-fde",
+    "firstround-fde",
+    "openai-fde-job",
+    "a16z-margin",
+    "a16z-palantirization"
+  ]
+}

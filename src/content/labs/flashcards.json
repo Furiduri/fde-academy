@@ -1,0 +1,24 @@
+{
+  "readings": {
+    "missed": {
+      "tone": "bad",
+      "title": "Queda en la caja 1",
+      "why": "La verás otra vez al final de hoy y mañana. Intentar recordarla antes de leer es lo que la fija."
+    },
+    "retried": {
+      "tone": "partial",
+      "title": "Ya salió, pero no sube",
+      "why": "Acabas de leer la respuesta. Subirá cuando la recuerdes otro día."
+    },
+    "started": {
+      "tone": "good",
+      "title": "Entra en la caja 1",
+      "why": "Vuelve mañana. Si la recuerdas entonces, tardará más en regresar."
+    },
+    "raised": {
+      "tone": "good",
+      "title": "Pasa a la caja {box}",
+      "why": "Vuelve en {days} días, cuando empiece a costarte recordarla."
+    }
+  }
+}

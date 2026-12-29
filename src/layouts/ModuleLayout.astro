@@ -1,0 +1,158 @@
+---
+// Same rhythm for every module: lessons, fictional case, lab, English,
+// mistakes and quiz, real world practice, sources.
+import EnglishPhrases from '@/components/module/EnglishPhrases.vue';
+import ModuleRoute from '@/components/module/ModuleRoute.vue';
+import QuizCard from '@/components/module/QuizCard.vue';
+import Section from '@/components/ui/Section.astro';
+import SourceItem from '@/components/ui/SourceItem.astro';
+import TermLinks from '@/components/ui/TermLinks.astro';
+import { moduleList, modulePath, modules, type ModuleSlug } from '@/data/modules';
+import { quizzes } from '@/data/quizzes';
+import BaseLayout from './BaseLayout.astro';
+
+interface Props {
+  slug: ModuleSlug;
+  caseTitle: string;
+  labTitle: string;
+  labIntro: string;
+}
+
+const { slug, caseTitle, labTitle, labIntro } = Astro.props;
+const content = modules[slug];
+const next = moduleList[moduleList.indexOf(content) + 1];
+const nextStep = next
+  ? { href: modulePath(next.slug), label: `Seguir con ${next.name}` }
+  : { href: '/simulador/', label: 'Ponerlo en práctica en el simulador' };
+---
+
+<BaseLayout title={content.headline} description={content.summary}>
+  <section class="themed theme-dark pt-8 pb-16 sm:pb-24" data-print-hide>
+    <div class="wrap">
+      <ModuleRoute client:load current={slug} />
+      <div class="mt-10 grid gap-10 lg:grid-cols-[3fr_2fr] lg:gap-16">
+        <div>
+          <h1>{content.headline}</h1>
+          <p class="mt-6 max-w-xl text-xl text-muted">{content.summary}</p>
+        </div>
+        <div class="lg:pt-2">
+          <h2 class="text-xl sm:text-xl">Al terminar podrás</h2>
+          <ul class="mt-4 space-y-3 text-muted">
+            {content.outcomes.map((outcome) => (
+              <li class="flex gap-3">
+                <span aria-hidden="true" class="mt-2 size-2.5 shrink-0 rotate-45 bg-brand-neon" />
+                {outcome}
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="themed theme-light py-16 sm:py-24" data-print-hide>
+    <div class="wrap grid gap-10 lg:grid-cols-[14rem_minmax(0,1fr)] lg:gap-16">
+      <nav aria-label="En este módulo" class="lg:sticky lg:top-24 lg:self-start">
+        <h2 class="text-xl sm:text-xl">Lecciones</h2>
+        <ul class="mt-3">
+          {[
+            ...content.lessons,
+            { id: 'caso', title: 'Caso' },
+            { id: 'laboratorio', title: 'Laboratorio' },
+            { id: 'quiz', title: 'Quiz' },
+            { id: 'tarea', title: 'Tarea' },
+          ].map(({ id, title }) => (
+            <li>
+              <a
+                class="flex min-h-11 items-center py-1 leading-snug text-muted hover:text-accent hover:underline"
+                href={`#${id}`}
+              >
+                {title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="min-w-0 space-y-12">
+        <slot />
+      </div>
+    </div>
+  </section>
+
+  <Section theme="dark" id="caso" title={caseTitle}>
+    <div class="max-w-[68ch] space-y-4 text-lg text-muted [&_strong]:text-fg">
+      <TermLinks>
+        <slot name="case" />
+      </TermLinks>
+    </div>
+    <slot name="case-wide" />
+    <p class="mt-8 text-muted">Caso ficticio, creado para este sitio.</p>
+  </Section>
+
+  <Section theme="light" id="laboratorio" title={labTitle} intro={labIntro} printHide={slug !== 'meddpicc'}>
+    <slot name="lab" />
+  </Section>
+
+  <Section
+    theme="dark"
+    title="Dilo en inglés"
+    intro="Muchas entrevistas y clientes FDE trabajan en inglés. Escucha cada frase, repítela en voz alta y luego dila sin leer."
+  >
+    <EnglishPhrases client:visible phrases={content.phrases} />
+  </Section>
+
+  <Section theme="light" title="Errores comunes" intro="Consejo práctico de GCatcode, no una cita.">
+    <dl class="max-w-4xl divide-y divide-line/50">
+      {content.mistakes.map(({ wrong, better }) => (
+        <div class="grid gap-2 py-5 md:grid-cols-2 md:gap-10">
+          <dt class="text-muted">
+            <span class="font-bold text-error">En vez de: </span>
+            <TermLinks>{wrong}</TermLinks>
+          </dt>
+          <dd>
+            <span class="font-bold text-accent">Mejor: </span>
+            <TermLinks>{better}</TermLinks>
+          </dd>
+        </div>
+      ))}
+    </dl>
+    <div id="quiz" class="mt-16">
+      <h2>Comprueba lo que aprendiste</h2>
+      <p class="mt-3 mb-8 text-lg text-muted">Con 80 % o más, el módulo queda completo en tu ruta.</p>
+      <QuizCard client:visible questions={quizzes[slug]} saveAs={slug} />
+    </div>
+  </Section>
+
+  <Section
+    theme="green"
+    id="tarea"
+    title={`Tarea: ${content.practice.title.charAt(0).toLowerCase()}${content.practice.title.slice(1)}`}
+    intro="Para hacer por tu cuenta, fuera de este sitio. Es opcional: no se califica ni cuenta para completar el módulo."
+  >
+    <ol class="max-w-3xl list-decimal space-y-3 pl-6 text-lg font-medium">
+      {content.practice.steps.map((step) => (
+        <li>
+          <TermLinks>{step}</TermLinks>
+        </li>
+      ))}
+    </ol>
+    <a class="btn btn-main mt-10" href={nextStep.href}>
+      {nextStep.label}
+    </a>
+  </Section>
+
+  <Section theme="dark" id="fuentes" title="Fuentes de este módulo">
+    <ol class="grid list-decimal gap-x-14 gap-y-6 pl-6 md:grid-cols-2">
+      {content.sourceIds.map((id) => (
+        <li id={`fuente-${id}`} class="pl-1 target:outline-2 target:outline-offset-8 target:outline-accent">
+          <SourceItem id={id} />
+        </li>
+      ))}
+    </ol>
+    <p class="mt-10">
+      <a class="link" href="/recursos/#criterios">
+        Cómo clasificamos las fuentes
+      </a>
+    </p>
+  </Section>
+</BaseLayout>

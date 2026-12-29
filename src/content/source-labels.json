@@ -1,0 +1,21 @@
+{
+  "trust": {
+    "official": {
+      "label": "Oficial",
+      "meaning": "Leyes, tribunales, reguladores, documentación del propio servicio o una empresa que se describe a sí misma."
+    },
+    "reference": {
+      "label": "Referencia",
+      "meaning": "Editoriales, medios especializados y empresas o autores reconocidos en el tema. Muchos también venden software o formación."
+    },
+    "vendor": {
+      "label": "Proveedor",
+      "meaning": "Datos o definiciones de una empresa que gana si le crees. Úsalos como pista, no como norma."
+    }
+  },
+  "kind": {
+    "primary": "Fuente primaria",
+    "secondary": "Fuente secundaria",
+    "disputed": "Dato disputado"
+  }
+}

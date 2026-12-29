@@ -1,0 +1,45 @@
+---
+import DealSimulator from '@/components/labs/DealSimulator.vue';
+import ModuleRoute from '@/components/module/ModuleRoute.vue';
+import Section from '@/components/ui/Section.astro';
+import { simulatorLab } from '@/data/simulator';
+import { TRUST_TO_SIGN } from '@/lib/simulator';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Simulador de venta"
+  description="Lleva la venta de Distribuidora Norte del primer correo a la firma y descubre qué te faltó averiguar."
+>
+  <section class="themed theme-dark pt-8 pb-16 sm:pb-24">
+    <div class="wrap">
+      <ModuleRoute client:load current="simulador" />
+      <h1 class="mt-10">Lleva tú la venta</h1>
+      <p class="mt-5 max-w-2xl text-xl text-muted">
+        Eres el FDE asignado a Distribuidora Norte. Son entre seis y ocho decisiones. Todas las opciones suenan
+        razonables: después de cada una verás qué causó y por qué.
+      </p>
+      <div class="mt-10" data-needs-js>
+        <DealSimulator client:load lab={simulatorLab} />
+      </div>
+      <noscript>
+        <p class="mt-10 text-lg">El simulador necesita JavaScript. Estas son las situaciones, para que las pienses:</p>
+        <ul class="mt-4 list-disc space-y-3 pl-6">
+          {simulatorLab.scenes.map((scene) => (
+            <li>
+              <strong>{scene.stage}.</strong> {scene.situation} {scene.line}
+            </li>
+          ))}
+        </ul>
+      </noscript>
+    </div>
+  </section>
+  <Section theme="light" title="Cómo se decide el final">
+    <p class="max-w-2xl text-lg">
+      Firman si la confianza es de {TRUST_TO_SIGN} o más y te falta averiguar una letra como máximo. Algunas buenas
+      decisiones solo funcionan si antes reuniste la evidencia que las sostiene. Si la confianza llega a cero, pierdes.
+      En cualquier otro caso, la venta queda en pausa. Es un modelo simple para practicar: en la vida real nadie lleva
+      ese marcador.
+    </p>
+  </Section>
+</BaseLayout>

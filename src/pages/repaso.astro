@@ -1,0 +1,35 @@
+---
+import FlashcardDeck from '@/components/labs/FlashcardDeck.vue';
+import MixedExam from '@/components/labs/MixedExam.vue';
+import ModuleRoute from '@/components/module/ModuleRoute.vue';
+import Section from '@/components/ui/Section.astro';
+import { reviewCards } from '@/data/glossary';
+import { reviewReadings } from '@/data/labs';
+import { allQuestions } from '@/data/quizzes';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+---
+
+<BaseLayout
+  title="Repaso"
+  description="Tarjetas con repetición espaciada y un examen mixto para fijar lo aprendido en los cinco módulos."
+>
+  <section class="themed theme-dark pt-8 pb-16 sm:pb-24">
+    <div class="wrap">
+      <ModuleRoute client:load current="repaso" />
+      <h1 class="mt-10">Que no se te olvide</h1>
+      <p class="mt-5 max-w-2xl text-xl text-muted">
+        Contesta en voz alta antes de ver la respuesta. Las tarjetas que dominas aparecen cada vez menos.
+      </p>
+      <div class="mt-10">
+        <FlashcardDeck client:load cards={reviewCards} readings={reviewReadings} />
+      </div>
+    </div>
+  </section>
+  <Section
+    theme="light"
+    title="Examen mixto"
+    intro="Diez preguntas al azar de todos los módulos. No cambia tu avance: sirve para encontrar huecos."
+  >
+    <MixedExam client:visible pool={allQuestions} />
+  </Section>
+</BaseLayout>

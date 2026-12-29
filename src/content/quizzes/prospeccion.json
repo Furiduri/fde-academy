@@ -1,0 +1,122 @@
+[
+  {
+    "id": "pro-icp",
+    "prompt": "¿Cuál de estos es un ICP y no un buyer persona?",
+    "options": [
+      {
+        "text": "Distribuidoras con más de 2,000 facturas al mes y un ERP con API.",
+        "why": "Describe empresas y se puede comprobar desde fuera.",
+        "correct": true
+      },
+      {
+        "text": "Gerente de cuentas por pagar que reporta a finanzas.",
+        "why": "Es una persona: buyer persona."
+      },
+      {
+        "text": "Cualquier empresa que quiera usar IA.",
+        "why": "No excluye a nadie, así que no ayuda a elegir."
+      }
+    ],
+    "sourceIds": ["close-icp"]
+  },
+  {
+    "id": "pro-prioridad",
+    "prompt": "Una cuenta encaja perfecto, pero no hay ninguna señal de que algo haya cambiado. ¿Qué conviene?",
+    "options": [
+      {
+        "text": "Descartarla.",
+        "why": "El encaje no caduca. Solo falta el momento."
+      },
+      {
+        "text": "Escribirle cada tres días hasta que conteste.",
+        "why": "Insistir sin motivo gasta tu reputación con una buena cuenta."
+      },
+      {
+        "text": "Mantener contacto ligero y vigilar eventos que lo vuelvan urgente.",
+        "why": "Un nuevo directivo, una fusión o una regulación pueden abrir la puerta.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["hubspot-triggers"]
+  },
+  {
+    "id": "pro-benchmark",
+    "prompt": "Belkins publica 0.45 % de respuesta y Hunter, 4.5 %. ¿Qué concluyes?",
+    "options": [
+      {
+        "text": "Hunter tiene correos diez veces mejores.",
+        "why": "Los números no miden lo mismo: no puedes compararlos."
+      },
+      {
+        "text": "Cada uno divide entre algo distinto: correos enviados contra secuencias.",
+        "why": "Antes de comparar dos tasas, mira el denominador.",
+        "correct": true
+      },
+      {
+        "text": "Uno de los dos miente.",
+        "why": "Ambos pueden ser correctos con su propia definición."
+      }
+    ],
+    "sourceIds": ["belkins", "hunter"]
+  },
+  {
+    "id": "pro-spin",
+    "prompt": "«¿Qué pasa con tus proveedores cuando un pago se atrasa?» es, en SPIN, una pregunta de…",
+    "options": [
+      {
+        "text": "Situación.",
+        "why": "Esas piden hechos: cuántas facturas, qué sistema."
+      },
+      {
+        "text": "Problema.",
+        "why": "El problema ya está dicho: los pagos se atrasan. Aquí preguntas por el efecto."
+      },
+      {
+        "text": "Implicación.",
+        "why": "Explora la consecuencia del problema.",
+        "correct": true
+      }
+    ],
+    "sourceIds": ["routledge-spin"]
+  },
+  {
+    "id": "pro-correo",
+    "prompt": "Vas a enviar 6,000 correos de marketing al día a cuentas personales de Gmail. ¿Qué necesitas?",
+    "options": [
+      {
+        "text": "SPF, DKIM, DMARC y baja en un clic.",
+        "why": "Es lo que Google pide por encima de 5,000 mensajes diarios.",
+        "correct": true
+      },
+      {
+        "text": "Solo SPF o DKIM.",
+        "why": "Eso basta por debajo del umbral, no por encima."
+      },
+      {
+        "text": "Un aviso legal en el pie.",
+        "why": "No sustituye la autenticación ni la baja en un clic."
+      }
+    ],
+    "sourceIds": ["gmail-senders"]
+  },
+  {
+    "id": "pro-ley",
+    "prompt": "Según la ley mexicana de datos personales vigente, si obtienes los datos de un tercero:",
+    "options": [
+      {
+        "text": "No tienes obligaciones, porque no los pediste tú.",
+        "why": "La ley contempla el aviso de privacidad también en ese caso."
+      },
+      {
+        "text": "También debes dar a conocer el aviso de privacidad.",
+        "why": "Aplica aunque los datos no vengan directo de la persona. Consulta los detalles con un abogado.",
+        "correct": true
+      },
+      {
+        "text": "Necesitas siempre consentimiento por escrito.",
+        "why": "El escrito es para datos sensibles. La regla general admite el consentimiento tácito si hay aviso."
+      }
+    ],
+    "sourceIds": ["lfpdppp"]
+  }
+]

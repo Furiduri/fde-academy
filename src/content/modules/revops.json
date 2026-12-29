@@ -1,0 +1,89 @@
+{
+  "slug": "revops",
+  "name": "RevOps",
+  "headline": "Sales Ops y RevOps: quién cuida los números",
+  "summary": "Sales Ops hace más eficiente al equipo de ventas. RevOps cuida el ingreso completo, desde el primer clic hasta la renovación.",
+  "outcomes": [
+    "Distinguir Sales Ops de RevOps por alcance, métricas y a quién reportan.",
+    "Leer un embudo y un bowtie, y saber qué parte te toca.",
+    "Calcular las métricas que un director de ingresos mira cada semana."
+  ],
+  "lessons": [
+    {
+      "id": "sales-ops",
+      "title": "Sales Ops nació para lo que nadie quería hacer"
+    },
+    {
+      "id": "comparar",
+      "title": "Las dos funciones, lado a lado"
+    },
+    {
+      "id": "cuando",
+      "title": "Cuándo necesita cada una una empresa"
+    },
+    {
+      "id": "bowtie",
+      "title": "Del embudo al bowtie"
+    },
+    {
+      "id": "metricas",
+      "title": "Las métricas que mueven decisiones"
+    }
+  ],
+  "phrases": [
+    {
+      "en": "Which team owns this definition?",
+      "es": "¿Qué equipo es dueño de esta definición?"
+    },
+    {
+      "en": "Our net revenue retention is above one hundred percent.",
+      "es": "Nuestra retención neta de ingresos supera el cien por ciento."
+    },
+    {
+      "en": "Is that number closed-won, or total pipeline?",
+      "es": "¿Ese número son ventas ganadas o todo el pipeline?"
+    },
+    {
+      "en": "Let us agree on how we measure win rate first.",
+      "es": "Primero acordemos cómo medimos la tasa de cierre."
+    }
+  ],
+  "mistakes": [
+    {
+      "wrong": "Cambiar el nombre de Sales Ops a RevOps y seguir igual.",
+      "better": "Ampliar el alcance: marketing, servicio y Customer Success con las mismas definiciones."
+    },
+    {
+      "wrong": "Comparar win rates sin preguntar la fórmula.",
+      "better": "Decir siempre si divides entre oportunidades creadas o entre cerradas."
+    },
+    {
+      "wrong": "Tratar la cobertura de 3x como ley.",
+      "better": "Calcularla con tu propia tasa de cierre: 100 ÷ win rate."
+    }
+  ],
+  "practice": {
+    "title": "Dibuja el bowtie de un producto que uses",
+    "steps": [
+      "Elige un servicio al que estés suscrito.",
+      "Escribe qué viviste en cada una de las siete etapas.",
+      "Marca dónde se perdió información entre un equipo y otro.",
+      "Propón una métrica para vigilar ese punto y di quién sería su dueño."
+    ]
+  },
+  "sourceIds": [
+    "hbr-sales-ops",
+    "techtarget-revops",
+    "forrester-revops",
+    "gartner-2025",
+    "gartner-2026",
+    "wbd-bowtie",
+    "outreach-velocity",
+    "outreach-coverage",
+    "skok-metrics",
+    "stripe-payback",
+    "stripe-nrr",
+    "netsuite-forecast",
+    "hyndman-forecast"
+  ]
+}

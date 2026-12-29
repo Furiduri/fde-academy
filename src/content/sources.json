@@ -1,0 +1,397 @@
+{
+  "palantir-dev-delta": {
+    "title": "Dev versus Delta: roles de ingeniería en Palantir",
+    "publisher": "Palantir",
+    "url": "https://blog.palantir.com/dev-versus-delta-demystifying-engineering-roles-at-palantir-ad44c2a6e87",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "palantir-strategist": {
+    "title": "Un día en la vida de un Deployment Strategist",
+    "publisher": "Palantir",
+    "url": "https://blog.palantir.com/a-day-in-the-life-of-a-palantir-deployment-strategist-951cb59a5a96",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "openai-fde-job": {
+    "title": "Vacante de Forward Deployed Engineer",
+    "publisher": "OpenAI",
+    "url": "https://openai.com/careers/forward-deployed-engineer-(fde)-sf-san-francisco/",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "pragmatic-fde": {
+    "title": "Forward Deployed Engineers",
+    "publisher": "The Pragmatic Engineer",
+    "url": "https://newsletter.pragmaticengineer.com/p/forward-deployed-engineers",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "svpg-fde": {
+    "title": "Forward Deployed Engineers",
+    "publisher": "Silicon Valley Product Group, Marty Cagan",
+    "url": "https://www.svpg.com/forward-deployed-engineers/",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "firstround-fde": {
+    "title": "So You Want to Hire a Forward Deployed Engineer",
+    "publisher": "First Round Review",
+    "url": "https://review.firstround.com/so-you-want-to-hire-a-forward-deployed-engineer/",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "a16z-margin": {
+    "title": "Trading Margin for Moat",
+    "publisher": "a16z, Joe Schmidt",
+    "url": "https://a16z.com/services-led-growth/",
+    "kind": "secondary",
+    "trust": "reference",
+    "note": "Artículo de opinión de un fondo de inversión."
+  },
+  "a16z-palantirization": {
+    "title": "The Palantirization of Everything",
+    "publisher": "a16z",
+    "url": "https://a16z.com/the-palantirization-of-everything/",
+    "kind": "secondary",
+    "trust": "reference",
+    "note": "Artículo de opinión de un fondo de inversión."
+  },
+  "close-icp": {
+    "title": "Ideal Customer Profile vs. Buyer Persona",
+    "publisher": "Close",
+    "url": "https://close.com/blog/ideal-customer-profile-vs-buyer-persona",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "salesforce-inbound": {
+    "title": "Inbound vs. Outbound Sales",
+    "publisher": "Salesforce",
+    "url": "https://www.salesforce.com/blog/sales/inbound-vs-outbound-sales/",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "pendo-plg": {
+    "title": "Product-led growth (glosario)",
+    "publisher": "Pendo",
+    "url": "https://www.pendo.io/glossary/product-led-growth/",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "techtarget-abm": {
+    "title": "What is account-based marketing?",
+    "publisher": "TechTarget",
+    "url": "https://www.techtarget.com/news/What-is-account-based-marketing-A-guide-to-ABM-strategy/850314/",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "skok-predictable": {
+    "title": "Predictable Revenue",
+    "publisher": "For Entrepreneurs, David Skok",
+    "url": "https://forentrepreneurs.com/predictable-revenue",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "ibm-bant": {
+    "title": "Plantilla BANT para socios (EMEA)",
+    "publisher": "IBM",
+    "url": "https://public.dhe.ibm.com/partnerworld/pub/swg/emea_bant_template.pdf",
+    "kind": "primary",
+    "trust": "official",
+    "note": "Prueba que IBM lo usaba en 2012, no que lo haya inventado."
+  },
+  "trailhead-qualification": {
+    "title": "Get to Know Lead Qualification",
+    "publisher": "Salesforce Trailhead",
+    "url": "https://trailhead.salesforce.com/content/learn/modules/lead-qualification-quick-look/get-to-know-lead-qualification",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "hubspot-qualification": {
+    "title": "Ultimate Guide to Sales Qualification",
+    "publisher": "HubSpot",
+    "url": "https://blog.hubspot.com/sales/ultimate-guide-to-sales-qualification",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "hubspot-gpct": {
+    "title": "GPCTBA/C&I, el marco de calificación de HubSpot",
+    "publisher": "HubSpot",
+    "url": "https://blog.hubspot.com/sales/gpct-sales-qualification",
+    "kind": "primary",
+    "trust": "reference"
+  },
+  "wbd-spiced": {
+    "title": "SPICED",
+    "publisher": "Winning by Design",
+    "url": "https://winningbydesign.com/spiced",
+    "kind": "primary",
+    "trust": "reference"
+  },
+  "routledge-spin": {
+    "title": "SPIN Selling",
+    "publisher": "Routledge, Neil Rackham",
+    "url": "https://www.routledge.com/SPIN-Selling/Rackham/p/book/9780566076893",
+    "kind": "secondary",
+    "trust": "reference",
+    "note": "Las cifras de la investigación las declara la editorial."
+  },
+  "hubspot-triggers": {
+    "title": "Types of Trigger Events and How to Track Them",
+    "publisher": "HubSpot",
+    "url": "https://blog.hubspot.com/sales/types-of-trigger-events-and-how-to-track-them",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "belkins": {
+    "title": "Cold Email Response Rates (datos de 2025)",
+    "publisher": "Belkins",
+    "url": "https://belkins.io/blog/cold-email-response-rates",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "hunter": {
+    "title": "The State of Cold Email (datos de 2025)",
+    "publisher": "Hunter",
+    "url": "https://hunter.io/the-state-of-cold-email",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "gitlab": {
+    "title": "MEDDPPICC en el manual de ventas",
+    "publisher": "GitLab",
+    "url": "https://handbook.gitlab.com/handbook/sales/meddppicc/",
+    "kind": "primary",
+    "trust": "reference",
+    "note": "Práctica interna de una empresa."
+  },
+  "gmail-senders": {
+    "title": "Directrices para remitentes de correo",
+    "publisher": "Google",
+    "url": "https://support.google.com/a/answer/81126?hl=en",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "yahoo-senders": {
+    "title": "Sender Best Practices",
+    "publisher": "Yahoo",
+    "url": "https://senders.yahooinc.com/best-practices/",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "lfpdppp": {
+    "title": "Ley Federal de Protección de Datos Personales en Posesión de los Particulares",
+    "publisher": "Cámara de Diputados, México",
+    "url": "https://www.diputados.gob.mx/LeyesBiblio/pdf/LFPDPPP.pdf",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "hbr-sales-ops": {
+    "title": "Why Sales Ops Is So Hard to Get Right (copia archivada)",
+    "publisher": "Harvard Business Review",
+    "url": "https://web.archive.org/web/20240428161037/https://hbr.org/2014/12/why-sales-ops-is-so-hard-to-get-right",
+    "kind": "secondary",
+    "trust": "reference",
+    "note": "Relato atribuido a Neil Rackham; no cita un documento de Xerox."
+  },
+  "techtarget-revops": {
+    "title": "Revenue operations vs. sales operations",
+    "publisher": "TechTarget",
+    "url": "https://www.techtarget.com/enterprise-software/answer/Revenue-operations-vs-sales-operations-Whats-the-difference",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "forrester-revops": {
+    "title": "The Revenue Operations Charter Is Born",
+    "publisher": "Forrester",
+    "url": "https://www.forrester.com/blogs/the-revenue-operations-charter-is-born/",
+    "kind": "primary",
+    "trust": "reference"
+  },
+  "gartner-2025": {
+    "title": "Predicción de RevOps «para 2025» (copia archivada)",
+    "publisher": "Gartner",
+    "url": "https://web.archive.org/web/20260210134907/https://www.gartner.com/en/sales/topics/sales-operations",
+    "kind": "disputed",
+    "trust": "reference",
+    "note": "Es una predicción, no una medición."
+  },
+  "gartner-2026": {
+    "title": "Predicción de RevOps «para 2026» (copia archivada)",
+    "publisher": "Gartner",
+    "url": "https://web.archive.org/web/20250107023025/https://www.gartner.com/en/sales/topics/revenue-operations",
+    "kind": "disputed",
+    "trust": "reference",
+    "note": "La misma predicción, con otra fecha."
+  },
+  "wbd-bowtie": {
+    "title": "The Bowtie",
+    "publisher": "Winning by Design",
+    "url": "https://winningbydesign.com/bowtie/",
+    "kind": "primary",
+    "trust": "reference"
+  },
+  "outreach-velocity": {
+    "title": "Pipeline Velocity",
+    "publisher": "Outreach",
+    "url": "https://www.outreach.ai/resources/blog/pipeline-velocity",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "outreach-coverage": {
+    "title": "Sales Pipeline Coverage Ratio",
+    "publisher": "Outreach",
+    "url": "https://www.outreach.ai/resources/blog/sales-pipeline-coverage-ratio",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "skok-metrics": {
+    "title": "SaaS Metrics 2.0: definiciones",
+    "publisher": "For Entrepreneurs, David Skok",
+    "url": "https://www.forentrepreneurs.com/saas-metrics-2-definitions-2/",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "stripe-payback": {
+    "title": "What Is the CAC Payback Period?",
+    "publisher": "Stripe",
+    "url": "https://stripe.com/resources/more/what-is-the-cac-payback-period",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "stripe-nrr": {
+    "title": "Net Revenue Retention",
+    "publisher": "Stripe",
+    "url": "https://stripe.com/resources/more/net-revenue-retention",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "netsuite-forecast": {
+    "title": "Demand Planning KPIs and Metrics",
+    "publisher": "Oracle NetSuite",
+    "url": "https://www.netsuite.com/portal/resource/articles/accounting/demand-planning-kpis-metrics.shtml",
+    "kind": "secondary",
+    "trust": "reference",
+    "note": "La fórmula viene de planeación de demanda."
+  },
+  "hyndman-forecast": {
+    "title": "Forecasting: Principles and Practice",
+    "publisher": "OTexts, Hyndman y Athanasopoulos",
+    "url": "https://otexts.com/fpp2/toolbox.html",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "court-meddpicc": {
+    "title": "Opinión del caso 24-1836 sobre la marca MEDDPICC",
+    "publisher": "Tribunal federal de EE. UU., copia alojada por MEDDICC",
+    "url": "https://meddicc.com/hubfs/Summary%20Judgment%20Opinion%20-%20MEDDICC-C.pdf",
+    "kind": "primary",
+    "trust": "official",
+    "note": "La copia la publica la parte que ganó. No verificamos si hubo apelación."
+  },
+  "meddicc-origin": {
+    "title": "Who Created MEDDIC?",
+    "publisher": "MEDDICC",
+    "url": "https://meddicc.com/resources/who-created-meddic",
+    "kind": "disputed",
+    "trust": "vendor"
+  },
+  "salesforce-meddic": {
+    "title": "MEDDIC Sales",
+    "publisher": "Salesforce",
+    "url": "https://www.salesforce.com/blog/meddic-sales/",
+    "kind": "disputed",
+    "trust": "reference"
+  },
+  "hubspot-meddpicc": {
+    "title": "MEDDPICC Methodology",
+    "publisher": "HubSpot",
+    "url": "https://blog.hubspot.com/sales/meddpicc-methodology",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "meddicc-method": {
+    "title": "MEDDPICC Sales Methodology and Process",
+    "publisher": "MEDDICC",
+    "url": "https://meddicc.com/meddpicc-sales-methodology-and-process",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "meddicc-champion": {
+    "title": "Champion",
+    "publisher": "MEDDICC",
+    "url": "https://meddicc.com/what-is-meddpicc/champion",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "sec-ptc-1995": {
+    "title": "Informe anual de PTC, año fiscal 1995",
+    "publisher": "SEC de EE. UU.",
+    "url": "https://www.sec.gov/Archives/edgar/data/857005/000095010995005433/0000950109-95-005433.txt",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "sec-ptc-1998": {
+    "title": "Informe anual de PTC, año fiscal 1998",
+    "publisher": "SEC de EE. UU.",
+    "url": "https://www.sec.gov/Archives/edgar/data/857005/000102140899002458/0001021408-99-002458-d1.html",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "aws-poc": {
+    "title": "Ciclo de vida de IA generativa: arquitectura y prueba de concepto",
+    "publisher": "AWS Prescriptive Guidance",
+    "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/gen-ai-lifecycle-operational-excellence/dev-architecting.html",
+    "kind": "primary",
+    "trust": "reference"
+  },
+  "hubspot-pilot": {
+    "title": "Enterprise Software Evaluation",
+    "publisher": "HubSpot",
+    "url": "https://blog.hubspot.com/sales/enterprise-software-evaluation",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "salesforce-map": {
+    "title": "Mutual Action Plan",
+    "publisher": "Salesforce",
+    "url": "https://www.salesforce.com/blog/sales/mutual-action-plan/",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "techtarget-soc2": {
+    "title": "SOC 2",
+    "publisher": "TechTarget",
+    "url": "https://www.techtarget.com/searchsecurity/definition/Soc-2-Service-Organization-Control-2",
+    "kind": "secondary",
+    "trust": "reference"
+  },
+  "dpc-dpa": {
+    "title": "Data Processing Agreements",
+    "publisher": "Data Protection Commission, Irlanda",
+    "url": "https://www.dataprotection.ie/en/dpc-guidance/data-processing-agreements",
+    "kind": "primary",
+    "trust": "official"
+  },
+  "ironclad-msa": {
+    "title": "MSA vs. SOW",
+    "publisher": "Ironclad",
+    "url": "https://ironcladapp.com/journal/contracts/msa-vs-sow",
+    "kind": "secondary",
+    "trust": "vendor"
+  },
+  "forrester-tei": {
+    "title": "Total Economic Impact (ejemplo de estudio)",
+    "publisher": "Forrester",
+    "url": "https://tei.forrester.com/go/instruqt/virtualitlab",
+    "kind": "primary",
+    "trust": "reference"
+  },
+  "hubspot-land": {
+    "title": "Land and Expand",
+    "publisher": "HubSpot",
+    "url": "https://blog.hubspot.com/sales/land-and-expand",
+    "kind": "secondary",
+    "trust": "reference"
+  }
+}

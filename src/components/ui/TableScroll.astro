@@ -1,0 +1,13 @@
+---
+import TermLinks from './TermLinks.astro';
+
+interface Props {
+  label: string;
+}
+---
+
+<div class="overflow-x-auto" tabindex="0" role="region" aria-label={Astro.props.label}>
+  <TermLinks>
+    <slot />
+  </TermLinks>
+</div>

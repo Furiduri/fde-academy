@@ -41,7 +41,7 @@ const listOf = (labels: string[]): string =>
     <TransitionGroup tag="ol" move-class="transition-transform duration-500" class="mt-8 divide-y divide-line/50">
       <li v-for="(row, i) in ranking" :key="row.account.id" class="grid gap-x-6 gap-y-3 py-5 md:grid-cols-[1fr_1fr]">
         <div>
-          <h4 class="text-xl font-bold">{{ i + 1 }}. {{ row.account.name }}</h4>
+          <h3 class="text-xl sm:text-xl">{{ i + 1 }}. {{ row.account.name }}</h3>
           <p class="text-muted">{{ row.account.summary }}</p>
           <VerdictTag :tone="lab.advice[row.advice].tone" :label="lab.advice[row.advice].title" class="mt-3" />
           <p class="mt-1"><TermText :text="lab.advice[row.advice].why" /></p>
@@ -71,7 +71,7 @@ const listOf = (labels: string[]): string =>
       </summary>
       <div class="mt-3 grid gap-8 md:grid-cols-2">
         <div v-for="group in signals" :key="group.title">
-          <h4 class="text-lg font-bold">{{ group.title }}</h4>
+          <h3 class="text-lg sm:text-lg">{{ group.title }}</h3>
           <dl class="mt-3 space-y-3">
             <div v-for="signal in group.items" :key="signal.label">
               <dt class="font-semibold">{{ signal.label }}</dt>

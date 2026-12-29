@@ -3,6 +3,10 @@
   "name": "RevOps",
   "headline": "Sales Ops y RevOps: quién cuida los números",
   "summary": "Sales Ops hace más eficiente al equipo de ventas. RevOps cuida el ingreso completo, desde el primer clic hasta la renovación.",
+  "seo": {
+    "title": "Sales Ops vs. RevOps: diferencias y métricas",
+    "description": "En qué se distinguen Sales Ops y RevOps, cuándo necesita cada una una empresa y cómo leer NRR, CAC y cobertura de pipeline. Con calculadora y quiz."
+  },
   "outcomes": [
     "Distinguir Sales Ops de RevOps por alcance, métricas y a quién reportan.",
     "Leer un embudo y un bowtie, y saber qué parte te toca.",

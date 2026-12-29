@@ -75,25 +75,36 @@ src/
 | `pr-policy.yml`                            | Issue link (not for Dependabot) and one `type:*` label    |
 | `review-gate.yml`, `review-gate-rerun.yml` | Red until the maintainer views every changed file         |
 | `adr-status.yml`                           | Fails while an ADR is in `Propuesta`                      |
+| `firebase-hosting-pull-request.yml`        | Preview per PR, only when the built site can change       |
+| `firebase-hosting-merge.yml`               | Deploys `main` to production                              |
 
 ## Deploy
 
-**Hosting and domain are not decided yet**, so there is no deploy workflow, no
-staging and no production ([open questions](docs/product/open-questions.md)).
-The output is plain static files:
+Static files on Firebase Hosting, project `fde-academy-gctacode`, served at
+<https://fde-academy.gcatcode.com>
+([ADR-0002](docs/adr/0002-firebase-hosting-en-subdominio-propio.md)). There is no
+manual step: a push to `main` deploys to production and a pull request gets a
+preview URL. To undo a deploy, use the release history in the Firebase console.
 
-1. Set the domain, without a trailing slash, and build:
+| Variable or secret                              | Where                        | Effect                                                        |
+| ----------------------------------------------- | ---------------------------- | ------------------------------------------------------------- |
+| `SITE_URL`                                      | `firebase-hosting-merge.yml` | Enables canonical URLs, sitemap, structured data and indexing |
+| `FIREBASE_SERVICE_ACCOUNT_FDE_ACADEMY_GCTACODE` | GitHub Actions secret        | Lets the workflows deploy                                     |
 
-   ```bash
-   SITE_URL=https://example.com npm run build
-   ```
+Never set `SITE_URL` in previews: without it, every page is `noindex`.
 
-2. Publish `dist/` on any static host. Serve `404.html` for unknown paths.
-3. Check that `/robots.txt` allows indexing, `/sitemap-index.xml` exists, pages
-   have a canonical URL and no `noindex`.
+To try the hosting rules locally: `npm run build`, then
+`firebase emulators:start --only hosting --project demo-fde-academy`. It covers
+redirects and the 404 page, but does not send the custom headers: check those on a
+preview URL.
 
-| Variable   | Required      | Effect                                       |
-| ---------- | ------------- | -------------------------------------------- |
-| `SITE_URL` | In production | Enables canonical URLs, sitemap and indexing |
+### Search engines
+
+- `title` and `description` of a module live under `seo` in
+  `src/content/modules/<slug>.json`; other pages pass them to `BaseLayout`. The
+  build fails over 60 and 160 characters (`src/lib/seo.ts`).
+- Pages that must stay out of search results pass `indexable={false}`.
+- Social image: `public/og-image.png`, a 1200 × 630 screenshot of
+  `docs/identity/og-image.html`.
 
 The site has no database, secrets or connections to other services.

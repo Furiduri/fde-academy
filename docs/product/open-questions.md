@@ -1,11 +1,9 @@
 # Open questions
 
-| Question                                                  | Effect while open                                                                                          | Since      |
-| --------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------- | ---------- |
-| Production domain (a `gcatcode.com` subdomain or its own) | The build emits `noindex`, a closed `robots.txt`, and no canonical URLs or sitemap until `SITE_URL` is set | 2026-12-28 |
-| Hosting                                                   | There is no deploy workflow                                                                                | 2026-12-28 |
-| English version                                           | The site is Spanish only                                                                                   | 2026-12-28 |
-| Social sharing image                                      | No `og:image`; it needs an absolute URL, so it depends on the domain                                       | 2026-12-28 |
+| Question                                                 | Effect while open                                            | Since      |
+| -------------------------------------------------------- | ------------------------------------------------------------ | ---------- |
+| DNS record and certificate of `fde-academy.gcatcode.com` | The production build names a domain that does not answer yet | 2026-12-28 |
+| English version                                          | The site is Spanish only                                     | 2026-12-28 |
 
 ## Known issues
 

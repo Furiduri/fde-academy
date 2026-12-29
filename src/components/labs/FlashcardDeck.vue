@@ -89,7 +89,7 @@ async function grade(remembered: boolean): Promise<void> {
       </div>
     </div>
     <aside aria-label="Cajas de repaso">
-      <h3 class="text-xl sm:text-xl">Tus cajas</h3>
+      <h2 class="text-xl sm:text-xl">Tus cajas</h2>
       <p class="mt-2 text-muted">Cada acierto sube la tarjeta de caja. Un error la regresa a la primera.</p>
       <ul class="mt-4 space-y-2">
         <li v-for="box in boxes" :key="box.days" class="flex justify-between gap-4 border-b border-line/50 pb-2">

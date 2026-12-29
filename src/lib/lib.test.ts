@@ -30,6 +30,7 @@ import {
   type Scene,
 } from './simulator';
 import { emptyStore, parseStore } from './store';
+import { pageDescription, pageTitle, structuredData, toScriptJson } from './seo';
 import { parseTheme, toggleTheme } from './theme';
 import { createSplitter, linkTerms, namesOf, searchTerms, type TermEntry } from './terms';
 
@@ -454,6 +455,31 @@ describe('terms', () => {
     expect(found('cac')).toEqual(['cac', 'payback']);
     expect(found('payback')).toEqual(['payback']);
     expect(found('ae')).toEqual(['ae']);
+  });
+});
+
+describe('seo', () => {
+  const site = new URL('https://example.com');
+  const page = { title: 'RevOps', description: 'About RevOps', path: '/revops/' };
+  const types = (data: Record<string, unknown>) => (data['@graph'] as { '@type': string }[]).map((n) => n['@type']);
+
+  it('rejects titles and descriptions that search results would cut', () => {
+    expect(pageTitle('a'.repeat(46))).toHaveLength(60);
+    expect(() => pageTitle('a'.repeat(47))).toThrow('60');
+    expect(pageDescription('a'.repeat(160))).toHaveLength(160);
+    expect(() => pageDescription('a'.repeat(161))).toThrow('160');
+  });
+  it('describes the home, a tool and a lesson', () => {
+    expect(types(structuredData({ ...page, path: '/' }, site))).toEqual(['WebSite']);
+    expect(types(structuredData(page, site))).toEqual(['WebSite', 'BreadcrumbList']);
+    const lesson = structuredData({ ...page, teaches: ['x'] }, site);
+    expect(types(lesson)).toEqual(['WebSite', 'BreadcrumbList', 'LearningResource']);
+    expect(JSON.stringify(lesson)).toContain('"url":"https://example.com/revops/"');
+  });
+  it('cannot close the script tag it is written in', () => {
+    const json = toScriptJson({ a: '</script>' });
+    expect(json).not.toContain('<');
+    expect(JSON.parse(json)).toEqual({ a: '</script>' });
   });
 });
 

@@ -3,6 +3,10 @@
   "name": "Prospección",
   "headline": "Encontrar a quien de verdad tiene el problema",
   "summary": "Prospectar no es mandar más correos. Es decidir a quién sí, a quién todavía no y con qué hipótesis tocas la puerta.",
+  "seo": {
+    "title": "Método de prospección B2B para ingenieros",
+    "description": "Aprende a definir el ICP, elegir un marco de calificación como BANT y calcular cuántos contactos necesitas. Con caso práctico, laboratorio y quiz."
+  },
   "outcomes": [
     "Separar el perfil de cliente ideal de la persona con la que hablas.",
     "Elegir un marco de calificación según la venta.",

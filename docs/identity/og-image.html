@@ -1,0 +1,72 @@
+<!doctype html>
+<!-- Source of public/og-image.png. See "Search engines" in README.md. -->
+<html lang="es-MX">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: Outfit;
+        src: url('../../node_modules/@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2');
+        font-weight: 100 900;
+      }
+      @font-face {
+        font-family: Inter;
+        src: url('../../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2');
+        font-weight: 100 900;
+      }
+      body {
+        position: relative;
+        box-sizing: border-box;
+        width: 1200px;
+        height: 630px;
+        margin: 0;
+        padding: 64px 72px;
+        overflow: hidden;
+        background: #09090b;
+        color: #fafafa;
+        font-family: Inter, sans-serif;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+        font: 700 36px Outfit;
+      }
+      header img {
+        width: 72px;
+        height: 72px;
+      }
+      h1 {
+        margin: 60px 0 0;
+        font: 800 78px/1.06 Outfit;
+        letter-spacing: -0.03em;
+      }
+      p {
+        margin: 26px 0 0;
+        color: #d4d4d8;
+        font-size: 32px;
+      }
+      svg {
+        position: absolute;
+        bottom: 56px;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <img src="../../src/assets/logo-gcatcode.svg" alt="" />
+      FDE Academy de GCatcode
+    </header>
+    <h1>Ventas B2B para<br />Forward Deployed Engineers</h1>
+    <p>Prospección, RevOps y MEDDPICC, con un caso y simulador</p>
+    <svg width="1200" height="80" fill="none" stroke-width="6">
+      <path stroke="#52525b" d="M560 14H820V64H1200" />
+      <path stroke="#7ed957" d="M0 64H300V14H560" />
+      <circle cx="150" cy="64" r="13" fill="#7ed957" />
+      <circle cx="430" cy="14" r="13" fill="#7ed957" />
+      <circle cx="690" cy="14" r="12" fill="#09090b" stroke="#a1a1aa" stroke-width="4" />
+      <circle cx="960" cy="64" r="12" fill="#09090b" stroke="#a1a1aa" stroke-width="4" />
+    </svg>
+  </body>
+</html>

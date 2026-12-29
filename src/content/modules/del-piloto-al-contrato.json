@@ -3,6 +3,10 @@
   "name": "Del piloto al contrato",
   "headline": "Del piloto al contrato firmado",
   "summary": "Aquí el FDE pesa más que nadie: un buen piloto mal acordado se queda en demostración. Uno bien acordado se vuelve contrato.",
+  "seo": {
+    "title": "Del piloto al contrato: POC, plan y ROI",
+    "description": "Cómo pasar de un piloto a un contrato firmado: POC, plan de acción mutuo, revisión legal y de seguridad, y caso de negocio con ROI. Con calculadora."
+  },
   "outcomes": [
     "Llevar un discovery que termine con un número.",
     "Escribir criterios de éxito antes de programar.",

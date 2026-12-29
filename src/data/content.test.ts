@@ -209,6 +209,7 @@ const schemas: Record<string, z.ZodType> = {
           name: text,
           headline: text,
           summary: text,
+          seo: z.strictObject({ title: text, description: text }),
           outcomes: texts,
           lessons: z.array(z.strictObject({ id: text, title: text })),
           phrases: z.array(z.strictObject({ en: text, es: text })),

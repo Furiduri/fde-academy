@@ -3,6 +3,10 @@
   "name": "El rol",
   "headline": "Qué hace un Forward Deployed Engineer",
   "summary": "Escribe código de producción, pero su medida es otra: que el cliente cambie su forma de trabajar y el resultado se note.",
+  "seo": {
+    "title": "Qué hace un Forward Deployed Engineer (FDE)",
+    "description": "Qué hace un Forward Deployed Engineer, en qué se distingue de un Sales Engineer o un consultor, y cómo se mide su trabajo. Con caso, laboratorio y quiz."
+  },
   "outcomes": [
     "Explicar el rol sin confundirlo con consultoría ni con preventa.",
     "Ubicar en qué momento de la venta entra un FDE.",

@@ -24,6 +24,8 @@ export interface Module {
   name: string;
   headline: string;
   summary: string;
+  /** Title and description for search results. */
+  seo: { title: string; description: string };
   outcomes: string[];
   lessons: { id: string; title: string }[];
   phrases: Phrase[];

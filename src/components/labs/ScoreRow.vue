@@ -33,7 +33,7 @@ const next = computed(() => {
       letter.mark
     }}</span>
     <div>
-      <h4 class="text-xl font-bold">{{ letter.name }}</h4>
+      <h3 class="text-xl sm:text-xl">{{ letter.name }}</h3>
       <p class="text-muted">{{ letter.spanish }}</p>
       <SegmentGroup v-model="score" class="mt-3" :label="`Puntaje de ${letter.name}`" :options="options" />
       <p class="mt-2" aria-hidden="true">{{ lab.scores[score] }}</p>

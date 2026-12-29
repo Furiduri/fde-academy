@@ -2,6 +2,9 @@
 import '@fontsource-variable/inter';
 import '@fontsource-variable/outfit';
 import '@/styles/global.css';
+import interFont from '@fontsource-variable/inter/files/inter-latin-wght-normal.woff2?url';
+import outfitFont from '@fontsource-variable/outfit/files/outfit-latin-wght-normal.woff2?url';
+import { pageDescription, pageTitle, SITE_NAME, structuredData, toScriptJson } from '@/lib/seo';
 import { THEME_KEY, THEMES } from '@/lib/theme';
 import GlossaryDialog from '@/components/labs/GlossaryDialog.vue';
 import Footer from '@/components/ui/Footer.astro';
@@ -12,11 +15,23 @@ interface Props {
   description: string;
   /** The glossary button. Off on the glossary page itself. */
   glossary?: boolean;
+  /** Skills taught, for structured data. Only on lesson pages. */
+  teaches?: string[];
+  /** False keeps the page out of search results. */
+  indexable?: boolean;
 }
 
-const { title, description, glossary = true } = Astro.props;
-const fullTitle = `${title} | FDE Academy de GCatcode`;
-const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : undefined;
+const { title, glossary = true, teaches, indexable = true } = Astro.props;
+const fullTitle = pageTitle(title);
+const description = pageDescription(Astro.props.description);
+const path = Astro.url.pathname;
+// Without a production domain (previews, local builds) nothing is indexable.
+const search = Astro.site &&
+  indexable && {
+    canonical: new URL(path, Astro.site).href,
+    image: new URL('/og-image.png', Astro.site).href,
+    data: toScriptJson(structuredData({ title, description, path, teaches }, Astro.site)),
+  };
 ---
 
 <!doctype html>
@@ -28,20 +43,31 @@ const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site).href : un
     <meta name="description" content={description} />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_MX" />
-    <meta property="og:site_name" content="FDE Academy" />
+    <meta property="og:site_name" content={SITE_NAME} />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
-    {canonical ? (
+    {search ? (
       <>
-        <link rel="canonical" href={canonical} />
-        <meta property="og:url" content={canonical} />
+        <link rel="canonical" href={search.canonical} />
+        <meta name="robots" content="index, follow, max-image-preview:large" />
+        <meta property="og:url" content={search.canonical} />
+        <meta property="og:image" content={search.image} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content="FDE Academy de GCatcode: ventas B2B para Forward Deployed Engineers" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <script is:inline type="application/ld+json" set:html={search.data} />
       </>
     ) : (
       <meta name="robots" content="noindex" />
     )}
+    {[interFont, outfitFont].map((href) => (
+      <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />
+    ))}
     <meta name="theme-color" content="#09090b" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" type="image/png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline define:vars={{ THEME_KEY, THEMES }}>
       // Before the first paint, so the page never flashes in the other mode.

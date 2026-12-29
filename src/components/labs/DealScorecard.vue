@@ -82,7 +82,7 @@ const print = (): void => window.print();
           Sin evidencia escrita, no cuentan: {{ summary.unsupported.map((id) => letters[id].name).join(', ') }}.
         </p>
         <template v-if="summary.gaps.length">
-          <h4 class="mt-6 text-xl font-bold">Tus siguientes preguntas</h4>
+          <h3 class="mt-6 text-xl sm:text-xl">Tus siguientes preguntas</h3>
           <ul class="mt-2 space-y-2">
             <li v-for="id in summary.gaps.slice(0, 3)" :key="id">
               <strong>{{ letters[id].name }}:</strong> {{ letters[id].question }}

@@ -26,7 +26,7 @@ const nextStep = next
   : { href: '/simulador/', label: 'Ponerlo en práctica en el simulador' };
 ---
 
-<BaseLayout title={content.headline} description={content.summary}>
+<BaseLayout {...content.seo} teaches={content.outcomes}>
   <section class="themed theme-dark pt-8 pb-16 sm:pb-24" data-print-hide>
     <div class="wrap">
       <ModuleRoute client:load current={slug} />

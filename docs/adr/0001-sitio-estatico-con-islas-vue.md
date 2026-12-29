@@ -1,6 +1,6 @@
 # ADR-0001: Sitio estático con islas Vue y avance guardado en el navegador
 
-- **Estado:** Propuesta
+- **Estado:** Aceptada
 - **Fecha:** 2026-12-28
 
 ## Contexto

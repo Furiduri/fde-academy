@@ -1,0 +1,38 @@
+name: Deploy to Firebase Hosting on merge
+
+# Deploys every push to main to the live channel (https://fde-academy.gcatcode.com).
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: firebase-live
+  # Never cancel a production deploy halfway; queue the next one instead.
+  cancel-in-progress: false
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci && npm run build
+        env:
+          # The only place that names the production domain. It turns on canonical
+          # URLs, the sitemap and indexing.
+          SITE_URL: https://fde-academy.gcatcode.com
+      # Pinned by commit SHA (v0.11.0); firebase-tools pinned too (the action defaults to latest).
+      - uses: FirebaseExtended/action-hosting-deploy@500ac625ca2dd40cbd15f7659af953801858032a # v0.11.0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_FDE_ACADEMY_GCTACODE }}
+          channelId: live
+          projectId: fde-academy-gctacode
+          firebaseToolsVersion: 15.36.0

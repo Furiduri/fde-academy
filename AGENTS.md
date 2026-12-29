@@ -12,6 +12,7 @@ It uses the GCatcode brand. There is no backend: progress lives in the browser.
 
 - **Stack.** Astro 7 (static), Vue 3 islands, Tailwind CSS 4, Fontsource fonts, Vitest. Node >= 22.23.4
 - **Repository.** `Furiduri/fde-academy`, base branch `main`.
+- **Hosting.** Firebase Hosting, project `fde-academy-gctacode`, at `https://fde-academy.gcatcode.com`. Every push to `main` deploys to production.
 
 ## Language rules
 
@@ -107,9 +108,10 @@ Report every command you ran and every one you did not.
 | Every `.json` in `src/content` matches its schema                                         | `src/data/content.test.ts`                                     |
 | Every acronym in the texts is in the glossary                                             | `src/data/data.test.ts`                                        |
 | Quizzes have one correct answer; the simulator has no dead ends and reaches every outcome | `src/data/data.test.ts`                                        |
+| Titles and descriptions fit in search results                                             | `src/lib/seo.ts`, at build time                                |
 | No ADR left in Propuesta on `main`                                                        | `.github/workflows/adr-status.yml`                             |
 
-Not enforced: there is no deploy workflow (hosting is undecided), no check that
-source URLs stay online (several publishers block automated requests), and no
-automated accessibility or browser test. The workflows have not run on GitHub
-yet. Rules without a check are validated manually; say so when you do.
+Not enforced: no check that source URLs stay online (several publishers block
+automated requests), and no automated accessibility or browser test. The preview
+workflow has a path filter: never mark it as a required check. Rules without a
+check are validated manually; say so when you do.

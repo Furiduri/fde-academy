@@ -6,10 +6,11 @@ regla principal: **un ADR aceptado no se edita, se supera con uno nuevo.**
 
 ## Índice
 
-| #                                            | Decisión                                                       | Estado   | Fecha      |
-| -------------------------------------------- | -------------------------------------------------------------- | -------- | ---------- |
-| [0000](0000-proceso-de-adr.md)               | Proceso de registro de decisiones de arquitectura              | Aceptada | 2026-12-28 |
-| [0001](0001-sitio-estatico-con-islas-vue.md) | Sitio estático con islas Vue y avance guardado en el navegador | Aceptada | 2026-12-28 |
+| #                                                     | Decisión                                                       | Estado   | Fecha      |
+| ----------------------------------------------------- | -------------------------------------------------------------- | -------- | ---------- |
+| [0000](0000-proceso-de-adr.md)                        | Proceso de registro de decisiones de arquitectura              | Aceptada | 2026-12-28 |
+| [0001](0001-sitio-estatico-con-islas-vue.md)          | Sitio estático con islas Vue y avance guardado en el navegador | Aceptada | 2026-12-28 |
+| [0002](0002-firebase-hosting-en-subdominio-propio.md) | Firebase Hosting en un subdominio de gcatcode.com              | Aceptada | 2026-12-28 |
 
 ## Cómo leer un ADR
 
@@ -21,4 +22,4 @@ regla principal: **un ADR aceptado no se edita, se supera con uno nuevo.**
 
 ## Pendientes
 
-- Hosting y dominio: ver `docs/product/open-questions.md`.
+- Ninguno.

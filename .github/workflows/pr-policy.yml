@@ -9,12 +9,15 @@ permissions:
   issues: read
   pull-requests: read
 
+# Dependabot PRs have no issue to link: they skip the Closes/Refs checks but
+# still need exactly one type:* label (dependabot.yml applies it).
 jobs:
   policy:
     name: PR policy
     runs-on: ubuntu-latest
     steps:
       - name: Body links an issue with Closes or Refs
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           PR_BODY: ${{ github.event.pull_request.body }}
         run: |
@@ -24,6 +27,7 @@ jobs:
           fi
 
       - name: Refs requires a pending-work comment on the issue
+        if: github.event.pull_request.user.login != 'dependabot[bot]'
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR_BODY: ${{ github.event.pull_request.body }}

@@ -98,7 +98,7 @@ Report every command you ran and every one you did not.
 
 | Rule                                                                                      | Check                                                          |
 | ----------------------------------------------------------------------------------------- | -------------------------------------------------------------- |
-| PR links an issue (`Closes`/`Refs #N`) and has exactly one `type:*` label                 | `.github/workflows/pr-policy.yml`                              |
+| PR links an issue (`Closes`/`Refs #N`; Dependabot exempt) and has one `type:*` label      | `.github/workflows/pr-policy.yml`                              |
 | Every changed file reviewed by the maintainer                                             | `.github/workflows/review-gate.yml` (`All files viewed`)       |
 | Lint, format, types, tests, build                                                         | `.github/workflows/ci.yml` (`npm run verify`)                  |
 | Secrets                                                                                   | `.github/workflows/secrets.yml` (gitleaks)                     |

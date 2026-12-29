@@ -72,7 +72,7 @@ src/
 | ------------------------------------------ | --------------------------------------------------------- |
 | `ci.yml`                                   | `npm run verify` on every pull request and push to `main` |
 | `secrets.yml`                              | Gitleaks on new commits, full history every week          |
-| `pr-policy.yml`                            | Issue link and exactly one `type:*` label                 |
+| `pr-policy.yml`                            | Issue link (not for Dependabot) and one `type:*` label    |
 | `review-gate.yml`, `review-gate-rerun.yml` | Red until the maintainer views every changed file         |
 | `adr-status.yml`                           | Fails while an ADR is in `Propuesta`                      |
 
